@@ -59,6 +59,88 @@ export function collect() {
   return { guides, guidelines, templates, registryFiles, registryDeps };
 }
 
+const SITE = "https://opalui.sikasio.com";
+
+/** llms.txt, llms-full.txt and the Opal skill, all from the same guides. */
+function writeTextFiles(data: ReturnType<typeof collect>) {
+  const docsSrc = fs.readFileSync(path.join(ROOT, "src/lib/docs/components.ts"), "utf8");
+  const titles = Object.fromEntries([...docsSrc.matchAll(/slug: "([^"]+)", title: "([^"]+)", group: "([^"]+)", description: "([^"]+)"/g)].map((m) => [m[1], { title: m[2], group: m[3], description: m[4] }]));
+  const names = Object.keys(data.guides);
+  const intro = [
+    "# Opal UI",
+    "",
+    "> Opal UI by Sikasio is a free, open source kit of React components for CRM and admin dashboards: KPI tiles, charts, tables, a pipeline board, toasts, drawers and flow diagrams. Installed with the shadcn CLI. React 19, Tailwind CSS 4, Motion. Right to left ready.",
+    "",
+    `MCP server: ${SITE}/mcp (tools: list_components, get_component, get_guidelines, get_template, search, fetch).`,
+    "",
+  ];
+  const list = names.map((n) => `- [${titles[n]?.title ?? n}](${SITE}/components/${n}): ${titles[n]?.description ?? ""} Install: \`npx shadcn@latest add ${SITE}/r/${n}.json\``);
+  const llms = [
+    ...intro,
+    "## Docs",
+    "",
+    `- [Introduction](${SITE}/components)`,
+    `- [Installation](${SITE}/components/installation)`,
+    `- [MCP and AI](${SITE}/components/mcp)`,
+    `- [Full text for AI](${SITE}/llms-full.txt)`,
+    "",
+    "## Components",
+    "",
+    ...list,
+    "",
+    "## Templates",
+    "",
+    `- [Sales CRM](${SITE}/templates/sales)`,
+    `- [Operations admin](${SITE}/dashboard)`,
+    "",
+  ].join("\n");
+  const guidelines = fs.readFileSync(path.join(ROOT, "ai/guidelines.md"), "utf8").trim();
+  const full = [
+    ...intro,
+    guidelines,
+    "",
+    ...names.map((n) => `# ${titles[n]?.title ?? n} (\`${n}\`)\n\n${titles[n]?.description ?? ""}\n\nInstall: \`npx shadcn@latest add ${SITE}/r/${n}.json\`\n\n${data.guides[n].body}\n`),
+    ...Object.values(data.templates).filter(Boolean),
+    "",
+  ].join("\n");
+  fs.writeFileSync(path.join(ROOT, "public/llms.txt"), llms);
+  fs.writeFileSync(path.join(ROOT, "public/llms-full.txt"), full);
+
+  const skill = path.join(ROOT, "skills/opal-ui");
+  fs.rmSync(path.join(skill, "references"), { recursive: true, force: true });
+  fs.mkdirSync(path.join(skill, "references/components"), { recursive: true });
+  fs.writeFileSync(path.join(skill, "references/guidelines.md"), guidelines + "\n");
+  for (const n of names) fs.writeFileSync(path.join(skill, `references/components/${n}.md`), `# ${titles[n]?.title ?? n}\n\nInstall: \`npx shadcn@latest add ${SITE}/r/${n}.json\`\n\n${data.guides[n].body}\n`);
+  for (const [t, body] of Object.entries(data.templates)) if (body) fs.writeFileSync(path.join(skill, `references/template-${t}.md`), body + "\n");
+  fs.writeFileSync(
+    path.join(skill, "SKILL.md"),
+    [
+      "---",
+      "name: opal-ui",
+      "description: Build React dashboard and CRM screens with Opal UI components (KPI tiles, charts, tables, pipeline board, toasts, drawers, flow diagrams). Use when the user mentions Opal or Opal UI, or asks for a dashboard in a project that has components/ui from opalui.sikasio.com or styles/opal.css.",
+      "---",
+      "",
+      "# Opal UI",
+      "",
+      "Opal UI is a kit of React components installed with the shadcn CLI. The code lands in `components/ui/<name>.tsx` and the user owns it.",
+      "",
+      "## How to work",
+      "",
+      "1. Read `references/guidelines.md` (setup section first). Install the theme before any component: `npx shadcn@latest add " + SITE + "/r/opal-theme.json`, then import `styles/opal.css` after Tailwind.",
+      "2. Pick components from the list below. Before using one, read `references/components/<name>.md` and use only the props it lists.",
+      "3. Use Opal's colour tokens and surfaces (`pane`, `well`, `tile-*`), never raw colours. Use logical classes (`ms-`, `pe-`, `start-`) so right to left works.",
+      "4. For a full screen, follow `references/template-sales.md` or `references/template-operations.md`.",
+      "",
+      "If the Opal MCP server is connected (" + SITE + "/mcp), its tools give the same content.",
+      "",
+      "## Components",
+      "",
+      ...names.map((n) => `- \`${n}\`: ${titles[n]?.description ?? ""}`),
+      "",
+    ].join("\n"),
+  );
+}
+
 function main() {
   const data = collect();
   // A component without a guide would be invisible to every AI. Stop the build instead.
@@ -79,6 +161,7 @@ function main() {
     "",
   ];
   fs.writeFileSync(path.join(ROOT, "src/lib/ai/generated.ts"), lines.join("\n"));
+  writeTextFiles(data);
   console.log(`ai: ${Object.keys(data.guides).length} guides, ${Object.keys(data.registryFiles).length} registry items`);
 }
 

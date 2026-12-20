@@ -14,7 +14,7 @@ export default function DocsLayout({ children }: LayoutProps<"/components">) {
       <SmoothScroll />
       <SiteHeader />
       <div className="mx-auto flex w-full max-w-[90rem] flex-1 gap-8 px-4 pb-16 sm:px-6">
-        <aside className="thin-scroll sticky top-[88px] hidden max-h-[calc(100dvh-104px)] w-52 flex-none self-start overflow-y-auto pb-2 lg:block">
+        <aside className="sticky top-[88px] hidden w-64 flex-none self-start pb-2 lg:block">
           <DocsNav groups={groups} items={docs.map(({ slug, title, group }) => ({ slug, title, group }))} />
         </aside>
         <main id="main" className="min-w-0 flex-1">

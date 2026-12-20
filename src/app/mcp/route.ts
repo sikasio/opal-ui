@@ -7,4 +7,13 @@ const handler = createMcpHandler(registerOpalTools, {
   instructions: OPAL_INSTRUCTIONS,
 });
 
-export { handler as GET, handler as POST, handler as DELETE };
+/** People who open /mcp in a browser get the setup page; AI clients get the server. */
+export function GET(req: Request) {
+  const accept = req.headers.get("accept") ?? "";
+  if (accept.includes("text/html") && !accept.includes("text/event-stream")) {
+    return Response.redirect(new URL("/components/mcp", req.url), 307);
+  }
+  return handler(req);
+}
+
+export { handler as POST, handler as DELETE };

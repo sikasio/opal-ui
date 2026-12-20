@@ -56,3 +56,12 @@ describe("opal mcp", () => {
     expect(r.prompts.map((p: { name: string }) => p.name)).toContain("build-with-opal");
   });
 });
+
+describe("browsers", () => {
+  it("sends people who open /mcp to the setup page", async () => {
+    const { GET } = await import("@/app/mcp/route");
+    const res = await GET(new Request("https://opalui.sikasio.com/mcp", { headers: { accept: "text/html,application/xhtml+xml" } }));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("https://opalui.sikasio.com/components/mcp");
+  });
+});

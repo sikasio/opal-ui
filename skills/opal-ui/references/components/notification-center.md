@@ -1,0 +1,45 @@
+# Notification center
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/notification-center.json`
+
+## Use it for
+
+The bell in a header with an unread count and a panel of notices.
+
+## Not for
+
+One-off results of an action (use `toast`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ id; title; body?; time; icon?; tone?; read? }[]` | required | Notices, newest first |
+| `onRead` | `(id: string) => void` | required | Mark one as read |
+| `onReadAll` | `() => void` | required | Mark all as read |
+| `title` | `string` |  | Panel title |
+| `empty` | `ReactNode` |  | Shown when there are no notices |
+| `align` | `"start" \| "end"` |  | Which side the panel opens to |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { NotificationCenter } from "@/components/ui/notification-center";
+
+export function Bell() {
+  const [items, setItems] = useState([{ id: "n1", title: "New lead from the website", time: "2m" }]);
+  return (
+    <NotificationCenter
+      items={items}
+      onRead={(id) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, read: true } : x)))}
+      onReadAll={() => setItems((xs) => xs.map((x) => ({ ...x, read: true })))}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do keep `read` in your state so the count is right.
+- Do use `align="end"` when the bell sits at the end of the header.

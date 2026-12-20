@@ -1,0 +1,1380 @@
+# Opal UI
+
+> Opal UI by Sikasio is a free, open source kit of React components for CRM and admin dashboards: KPI tiles, charts, tables, a pipeline board, toasts, drawers and flow diagrams. Installed with the shadcn CLI. React 19, Tailwind CSS 4, Motion. Right to left ready.
+
+MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_component, get_guidelines, get_template, search, fetch).
+
+# Opal UI guidelines
+
+Opal UI by Sikasio is a kit of React components for CRM and admin dashboards. Components are copied into the project with the shadcn CLI, so the user owns the code. Follow these rules when building with Opal.
+
+## setup
+
+Opal needs React 19, Tailwind CSS 4 and the shadcn CLI. Install the theme first, every time, before any component. Without it, components render unstyled.
+
+1. If the project has no `components.json`, run `npx shadcn@latest init`.
+2. Install the theme: `npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json`
+3. Import it right after Tailwind in the global stylesheet:
+
+```css
+@import "tailwindcss";
+@import "../styles/opal.css";
+```
+
+4. Pick a palette and a theme on `<html>`: `<html lang="en" data-palette="opal" data-theme="light">`. Palettes: `opal`, `mono`, `pastel`, `ocean`, `sage`, `teal`. Themes: `light`, `dark`.
+5. Add components by name: `npx shadcn@latest add https://opalui.sikasio.com/r/<name>.json`. They land in `components/ui/<name>.tsx` and import as `@/components/ui/<name>`. Each brings its own npm dependencies (usually `motion` and `@phosphor-icons/react`).
+
+## colors
+
+Use Opal's tokens. Never use raw hex values, Tailwind palette colours like `bg-blue-500`, or gradients you made up.
+
+- Text: `text-ink` (main), `text-muted-foreground` (secondary), `text-faint` (hints).
+- Surfaces: `bg-surface`, `bg-surface-2`, `bg-well`; borders `border-line` and `border-line-2`.
+- Brand: `bg-brand`, `bg-brand-soft`, `text-primary`.
+- The four KPI tones: `sky`, `mint`, `lemon`, `coral` (`bg-sky`, `bg-mint`, `bg-lemon`, `bg-coral`). Use them for KPI tiles, chips and flow diagram nodes, one tone per meaning.
+- Status: `success`, `warning`, `danger`, `info` and their `-soft` versions (`bg-success-soft text-success`).
+- Dark pill and dock: `bg-pill text-on-pill`.
+- Charts: series colours `var(--op-c1)` to `var(--op-c5)` in that order.
+- In inline styles and SVG, use the CSS variables: `var(--op-sky)`, `var(--op-text)`, `var(--op-line)`.
+
+## surfaces
+
+Opal is soft glass on a light mesh background.
+
+- `pane` for cards that sit on the page, `float` for things that float above it (drawers, popovers), `well` for inset areas inside a card.
+- Prefer the `panel` component for any titled card instead of building one.
+- Corners are round: cards around 24px, inner items smaller by the gap between them. Pills and buttons are fully rounded.
+- No heavy borders or drop shadows of your own; the utilities already carry the rim and shadow.
+
+## motion
+
+- Components already animate: numbers count up, bars grow, cards land in order, the toast rises. Do not wrap them in extra animations or add another animation library.
+- When you add motion of your own, use Motion (`motion/react`) with the curve `[0.22, 1, 0.36, 1]`, about 0.3 to 0.6 seconds, and animate only `transform` and `opacity`.
+- Pass `index` (KPI tile) or keep list order so entrances stagger in reading order.
+- Reduced motion is handled inside the components. Respect it in your own code with `useReducedMotion()`.
+
+## rtl
+
+- Opal works in Arabic and other right to left languages. Set `dir="rtl"` and `lang="ar"` on `<html>` and layouts, charts and animations flip.
+- Use logical classes in your own code: `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`. Never `ml-`, `mr-`, `left-`, `right-` for layout.
+- `toast`, `detail-drawer`, `flow-diagram`, `segmented-control` and `bar-chart` also take their own `dir`, so one part of a page can read the other way.
+- Keep numbers, prices and codes left to right inside RTL text with `<span dir="ltr">`.
+
+## layout
+
+A typical Opal screen, top to bottom:
+
+1. `page-header` with an eyebrow, the title, one line of description and the main actions.
+2. A row of three or four `kpi-tile`s, each a different tone, with a small chart.
+3. A grid of `panel`s: a chart (`bar-chart` or `area-chart`) next to a ranking (`bar-list`, `gauge`).
+4. The main list in a `data-table` or a `pipeline-board`, with `search-input` and `segmented-control` above it.
+5. Details open in a `detail-drawer`; confirmations use `confirm-dialog`; results show as a `toast`.
+
+Navigation is `side-dock` (icon rail) or `nav-pills` (top bar). Empty lists show an `empty-state`. Keep one primary action per screen.
+
+# Activity feed (`activity-feed`)
+
+A vertical timeline of recent calls, emails and changes.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/activity-feed.json`
+
+## Use it for
+
+A timeline of recent events on a record or a dashboard: calls, emails, changes.
+
+## Not for
+
+Unread alerts (use `notification-center`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ id; icon; tone?; title; meta?; time }[]` | required | Events, newest first; `tone` is a CSS colour such as `var(--op-sky)` |
+
+## Example
+
+```tsx
+import { ActivityFeed } from "@/components/ui/activity-feed";
+import { Phone, EnvelopeSimple } from "@phosphor-icons/react";
+
+export function DealActivity() {
+  return (
+    <ActivityFeed
+      items={[
+        { id: "1", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-sky)", title: "Call with Hana", meta: "Asked for annual terms", time: "8:15" },
+        { id: "2", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: "Proposal sent", time: "Mon" },
+      ]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do use Opal tones for `tone`.
+- Do keep `title` short and put details in `meta`.
+
+# Area chart (`area-chart`)
+
+A soft area chart for one or two series, with a hover tooltip.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/area-chart.json`
+
+## Use it for
+
+One or two series over time, such as revenue this year against last year.
+
+## Not for
+
+Comparing many categories (use `bar-list`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `labels` | `string[]` | required | X axis labels |
+| `series` | `{ name; values; color? }[]` | required | One or two series, same length as `labels` |
+| `format` | `(n: number) => string` |  | Formats values in the tooltip |
+| `height` | `number` |  | Chart height in pixels |
+
+## Example
+
+```tsx
+import { AreaChart } from "@/components/ui/area-chart";
+
+export function Revenue() {
+  return (
+    <AreaChart
+      labels={["Jan", "Feb", "Mar", "Apr"]}
+      series={[{ name: "This year", values: [12, 18, 15, 24] }, { name: "Last year", values: [9, 11, 14, 16] }]}
+      format={(n) => `$${n}k`}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do keep to one or two series.
+- Do leave `color` empty to get Opal's chart colours; set it only with `var(--op-c1)` to `var(--op-c5)`.
+
+# Avatar (`avatar`)
+
+A photo or initials on a tint from the name, and a stack of overlapping avatars.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/avatar.json`
+
+## Use it for
+
+A person in a table, card or feed; a stack for teams.
+
+## Not for
+
+Logos or icons.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `name` | `string` | required | Used for the initials, the tint and the label |
+| `src` | `string \| null` |  | Photo; initials show without it |
+| `size` | `"sm" \| "md" \| "lg"` |  | Size |
+| `names` | `string[]` | required (stack) | People in an `AvatarStack` |
+| `max` | `number` |  | How many show before a +N |
+
+## Example
+
+```tsx
+import { Avatar, AvatarStack } from "@/components/ui/avatar";
+
+export function Owner() {
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar name="Hana Saleh" size="sm" />
+      <AvatarStack names={["Omar Haddad", "Mona Adel", "Youssef Ali", "Dina Fathy"]} max={3} />
+    </div>
+  );
+}
+```
+
+## Do and don't
+
+- Do always pass `name`, even with a photo.
+- Don't set the tint yourself; it comes from the name.
+
+# Bar chart (`bar-chart`)
+
+Pill bars with a striped fill, an average line and a glowing lens that follows your pointer.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
+
+## Use it for
+
+Values per day, week or month, with an average line and a hover lens.
+
+## Not for
+
+Ranked categories (use `bar-list`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `points` | `{ label; short?; value; details? }[]` | required | One bar each; `short` is the axis label, `details` fill the tooltip |
+| `valueLabel` | `string` |  | Name of the value in the tooltip |
+| `avgLabel` | `(avg: number) => string` |  | Text for the average line |
+| `height` | `number` |  | Chart height |
+| `dir` | `"ltr" \| "rtl"` |  | Reading direction |
+
+## Example
+
+```tsx
+import { BarChart } from "@/components/ui/bar-chart";
+
+export function NewDeals() {
+  return (
+    <BarChart
+      valueLabel="New deals"
+      avgLabel={(a) => `Average ${a.toFixed(0)}`}
+      points={[{ label: "Monday", short: "Mon", value: 12 }, { label: "Tuesday", short: "Tue", value: 18 }, { label: "Wednesday", short: "Wed", value: 9 }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do give `short` labels when the full ones are long.
+- Don't use more than about fourteen bars.
+
+# Bar list (`bar-list`)
+
+Ranked horizontal bars that grow in one after another.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-list.json`
+
+## Use it for
+
+Ranked lists with a bar per row: lead sources, top products, best sellers.
+
+## Not for
+
+Values over time (use `bar-chart` or `area-chart`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ label; value; display? }[]` | required | Rows, largest first; `display` replaces the shown number |
+| `max` | `number` |  | Value of a full bar; the largest item by default |
+
+## Example
+
+```tsx
+import { BarList } from "@/components/ui/bar-list";
+
+export function LeadSources() {
+  return <BarList items={[{ label: "Referrals", value: 412 }, { label: "Website", value: 287 }, { label: "Events", value: 96, display: "96 leads" }]} />;
+}
+```
+
+## Do and don't
+
+- Do sort items from largest to smallest.
+- Don't use it for more than about eight rows.
+
+# Confirm dialog (`confirm-dialog`)
+
+One dialog for every confirmation, with an optional required reason.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/confirm-dialog.json`
+
+## Use it for
+
+Every "are you sure?" moment: deleting, closing a deal as lost, refunding. It can require a short reason.
+
+## Not for
+
+Forms with many fields (use `detail-drawer`) or plain messages (use `toast`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `options` | `ConfirmOptions \| null` | required | Opens the dialog when set, closes when `null` |
+| `onClose` | `() => void` | required | Set `options` back to `null` here |
+
+`ConfirmOptions`: `title`, `description`, `confirmLabel`, `cancelLabel?`, `tone?` (`"default" | "danger"`), `reasonLabel?` (shows a required reason field), `reasonPlaceholder?`, `reasonError?`, `onConfirm(reason)`.
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { ConfirmDialog, type ConfirmOptions } from "@/components/ui/confirm-dialog";
+
+export function CloseDeal({ onLost }: { onLost: (reason: string) => void }) {
+  const [o, setO] = useState<ConfirmOptions | null>(null);
+  return (
+    <>
+      <button
+        onClick={() =>
+          setO({ title: "Close this deal as lost?", description: "It leaves the pipeline. You can reopen it later.", confirmLabel: "Close as lost", tone: "danger", reasonLabel: "Reason", onConfirm: onLost })
+        }
+      >
+        Close deal
+      </button>
+      <ConfirmDialog options={o} onClose={() => setO(null)} />
+    </>
+  );
+}
+```
+
+## Do and don't
+
+- Do use one `ConfirmDialog` per screen and open it by setting `options`.
+- Do use `tone: "danger"` for destructive actions.
+- Don't close it yourself after `onConfirm`; it calls `onClose`.
+
+# Count up (`count-up`)
+
+A number that counts up to its value.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/count-up.json`
+
+## Use it for
+
+A plain number that counts up to its value, inside your own text or card.
+
+## Not for
+
+A full metric card (use `kpi-tile`) or numbers that change every second.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | required | The final number |
+| `format` | `(n: number) => string` |  | Formats the number while it counts |
+| `duration` | `number` |  | Seconds the count takes |
+| `delay` | `number` |  | Seconds before it starts |
+
+## Example
+
+```tsx
+import { CountUp } from "@/components/ui/count-up";
+
+export function Total() {
+  return <p className="text-3xl font-semibold">Total: <CountUp value={1284} format={(n) => Math.round(n).toLocaleString()} /></p>;
+}
+```
+
+## Do and don't
+
+- Do pass a `format` for money and large numbers.
+- Don't animate the same number again on every render; keep `value` stable.
+
+# Data table (`data-table`)
+
+A clean table with sortable columns, row hover and an empty message.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/data-table.json`
+
+## Use it for
+
+The main list of records: deals, orders, people, with sorting.
+
+## Not for
+
+Very large data sets that need server paging; wrap it with your own paging.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `rows` | `T[]` | required | The records |
+| `columns` | `Column<T>[]` | required | Columns, see below |
+| `empty` | `ReactNode` |  | Shown when `rows` is empty; use `empty-state` |
+| `onRowClick` | `(row: T) => void` |  | Opens a record, often in a `detail-drawer` |
+
+`Column<T>`: `key`, `header`, `cell?(row)`, `sort?(row)` (makes the column sortable), `align?` (`"start" | "end"`), `className?`.
+
+## Example
+
+```tsx
+import { DataTable } from "@/components/ui/data-table";
+import { StatusPill } from "@/components/ui/status-pill";
+
+type Deal = { id: string; name: string; value: number; stage: string };
+
+export function Deals({ rows }: { rows: Deal[] }) {
+  return (
+    <DataTable
+      rows={rows}
+      columns={[
+        { key: "name", header: "Deal", sort: (r) => r.name },
+        { key: "stage", header: "Stage", cell: (r) => <StatusPill tone="info">{r.stage}</StatusPill> },
+        { key: "value", header: "Value", align: "end", sort: (r) => r.value, cell: (r) => `$${r.value.toLocaleString()}` },
+      ]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do add `sort` to columns people compare.
+- Do use `align: "end"` for numbers.
+- Don't build your own table for lists of records.
+
+# Detail drawer (`detail-drawer`)
+
+A glass panel that slides in from any edge to show one record.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/detail-drawer.json`
+
+## Use it for
+
+Showing or editing one record without leaving the list: a deal, an order, a person.
+
+## Not for
+
+Short confirmations (use `confirm-dialog`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | required | Shows the drawer |
+| `onClose` | `() => void` | required | Called on Escape, the close button and the backdrop |
+| `title` | `ReactNode` | required | Header title |
+| `description` | `ReactNode` |  | Line under the title |
+| `children` | `ReactNode` | required | Body, scrolls |
+| `footer` | `ReactNode` |  | Buttons at the bottom |
+| `side` | `"start" \| "end" \| "left" \| "right" \| "top" \| "bottom"` | `"end"` | Edge it slides from; start and end follow the reading direction |
+| `dir` | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Reading direction of the panel |
+| `size` | `number \| string` | 460px / 560px | Width for side drawers, height for top and bottom |
+| `closeOnBackdrop` | `boolean` | `true` | Close when the backdrop is clicked |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { DetailDrawer } from "@/components/ui/detail-drawer";
+
+export function DealDrawer() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setOpen(true)}>Open Atlas Freight</button>
+      <DetailDrawer open={open} onClose={() => setOpen(false)} title="Atlas Freight" description="Negotiation" footer={<button onClick={() => setOpen(false)}>Mark as won</button>}>
+        <p>Value: $42,750</p>
+      </DetailDrawer>
+    </>
+  );
+}
+```
+
+## Do and don't
+
+- Do open it from `onRowClick` of a `data-table`.
+- Do set `closeOnBackdrop={false}` for forms with unsaved input.
+- Use `side="bottom"` for a sheet on mobile.
+
+# Empty state (`empty-state`)
+
+What a list shows when there is nothing in it.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/empty-state.json`
+
+## Use it for
+
+What a list, table or search shows when it has no items.
+
+## Not for
+
+Errors or loading states.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | required | A Phosphor icon |
+| `title` | `string` | required | What is empty |
+| `description` | `string` |  | What to do next |
+| `action` | `ReactNode` |  | A button to fix it |
+
+## Example
+
+```tsx
+import { EmptyState } from "@/components/ui/empty-state";
+import { Tray } from "@phosphor-icons/react";
+
+export function NoDeals() {
+  return <EmptyState icon={<Tray className="size-6" />} title="No deals yet" description="Deals you add show up here." action={<button>Add a deal</button>} />;
+}
+```
+
+## Do and don't
+
+- Do say what to do next in `description` and offer one `action`.
+- Don't leave a list blank; show this instead.
+
+# Flow diagram (`flow-diagram`)
+
+Nodes joined by rounded lines, with a soft pulse travelling along each live connection.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/flow-diagram.json`
+
+## Use it for
+
+Showing how things move between steps, live: order stages, a sync between tools, an automation.
+
+## Not for
+
+Charts of numbers over time.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `nodes` | `FlowNode[]` | required | Positioned on a `width` × `height` grid |
+| `edges` | `FlowEdge[]` | required | Lines between node ids |
+| `width, height` | `number` | 640, 320 | The drawing grid; it scales to fit |
+| `pulse` | `boolean` | `true` | Pulses along active lines |
+| `pulseDuration` | `number` | `2.6` | Seconds per pulse; smaller is faster |
+| `pulseLength` | `number` | `12` | Pulse length |
+| `pulseGlow` | `boolean` | `true` | Soft glow on pulses |
+| `pulseStagger` | `number` | `0.35` | Delay between lines |
+| `lineStyle` | `"solid" \| "dashed"` | `"solid"` | Line style |
+| `lineWidth` | `number` | `1.5` | Line width |
+| `radius` | `number` | `14` | Corner roundness |
+| `animateIn` | `boolean` | `true` | Draw the lines in |
+| `hubStyle` | `"minimal" \| "soft" \| "ring" \| "glow"` | `"minimal"` | Look of hub nodes |
+| `onNodeClick` | `(node) => void` |  | Makes nodes buttons |
+| `dir` | `"ltr" \| "rtl"` |  | `rtl` mirrors the layout |
+
+`FlowNode`: `id`, `x`, `y`, `label`, `sublabel?`, `icon?`, `tone?` (CSS colour), `kind?` (`"pill" | "hub" | "card"`), `meta?` (count chip), `badge?`, `ink?` (text colour on the tone). `FlowEdge`: `from`, `to`, `tone?`, `active?`, `reverse?`, `axis?`.
+
+## Example
+
+```tsx
+import { FlowDiagram } from "@/components/ui/flow-diagram";
+
+export function OrderFlow() {
+  return (
+    <FlowDiagram
+      width={640}
+      height={200}
+      nodes={[
+        { id: "new", x: 90, y: 100, label: "New", tone: "var(--op-sky)", meta: 7 },
+        { id: "hub", x: 320, y: 100, label: "Assigned", kind: "hub" },
+        { id: "done", x: 550, y: 100, label: "Completed", tone: "var(--op-mint)", meta: 18 },
+      ]}
+      edges={[{ from: "new", to: "hub", active: true }, { from: "hub", to: "done", active: true }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do set `active` only on lines that have something moving.
+- Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
+- Do pass `dir="rtl"` on Arabic pages.
+
+# Gauge (`gauge`)
+
+A half circle score from 0 to 100 that sweeps up into place.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/gauge.json`
+
+## Use it for
+
+One score from 0 to 100: pipeline health, satisfaction, completion.
+
+## Not for
+
+Values outside 0 to 100 or comparisons between many items (use `bar-list`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | required | Score from 0 to 100 |
+| `delta` | `number` |  | Change as a fraction |
+| `label` | `string` | required | What the score is |
+| `caption` | `string` |  | Small text under the score |
+
+## Example
+
+```tsx
+import { Gauge } from "@/components/ui/gauge";
+
+export function Health() {
+  return <Gauge value={72} delta={0.05} label="Pipeline health" caption="Based on 42 open deals" />;
+}
+```
+
+## Do and don't
+
+- Do keep `value` between 0 and 100.
+- Don't use several gauges side by side for the same thing.
+
+# KPI tile (`kpi-tile`)
+
+A coloured card for one number: it counts up, shows the change and a small chart.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/kpi-tile.json`
+
+## Use it for
+
+One headline number on a dashboard: new leads, revenue, open orders. Put three or four in a row, each in a different tone.
+
+## Not for
+
+Long lists, tables or text. For a plain number without a card, use `count-up`.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `tone` | `"sky" \| "mint" \| "lemon" \| "coral"` | `"sky"` | Card colour |
+| `label` | `string` | required | What the number is |
+| `hint` | `string` | | Small info tooltip next to the label |
+| `value` | `number` | required | The number; it counts up |
+| `format` | `(n: number) => string` | | Formats the number, such as currency |
+| `delta` | `number` | | Change as a fraction: `0.214` shows 21.4%, negative shows red |
+| `deltaPoints` | `boolean` | `false` | Shows the change as percentage points |
+| `note` | `string` | | Text after the change, such as "vs yesterday" |
+| `chart` | `ReactNode` | | A mini chart: `MiniBars`, `Sparkline`, `MiniRing` or `Equaliser` |
+| `footer` | `ReactNode` | | A link or action at the bottom |
+| `index` | `number` | `0` | Position in the row, staggers the entrance |
+
+Mini charts: `MiniBars values={number[]}`, `Sparkline values={number[]}`, `MiniRing share={0..1}`, `Equaliser values={number[]}`.
+
+## Example
+
+```tsx
+import { KpiTile, MiniBars, Sparkline } from "@/components/ui/kpi-tile";
+
+export function Kpis() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <KpiTile index={0} tone="sky" label="New leads today" value={48} delta={0.214} note="vs yesterday" chart={<MiniBars values={[31, 39, 48]} />} />
+      <KpiTile index={1} tone="mint" label="Revenue" value={42750} format={(n) => `$${n.toLocaleString()}`} delta={-0.03} chart={<Sparkline values={[12, 18, 15, 22]} />} />
+    </div>
+  );
+}
+```
+
+## Do and don't
+
+- Do give each tile in a row its own tone and pass `index` in order.
+- Do pass `delta` as a fraction, not a percent.
+- Don't put more than one number in a tile or change its background colour.
+
+# Live pill (`live-pill`)
+
+A mint pill with a pulsing dot for live numbers.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/live-pill.json`
+
+## Use it for
+
+A live number in a header or panel: visitors now, orders in progress.
+
+## Not for
+
+Numbers that are not live; use `count-up` or `kpi-tile`.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | required | The live number |
+| `label` | `string` | required | What it counts |
+
+## Example
+
+```tsx
+import { LivePill } from "@/components/ui/live-pill";
+
+export function Online({ count }: { count: number }) {
+  return <LivePill value={count} label="online now" />;
+}
+```
+
+## Do and don't
+
+- Do use it only for numbers that really update.
+- Don't show more than one per area.
+
+# Nav pills (`nav-pills`)
+
+Pill navigation whose highlight stretches toward the new item, then settles.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/nav-pills.json`
+
+## Use it for
+
+Top navigation between sections of an app or a page.
+
+## Not for
+
+Filters inside a list (use `segmented-control`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ value; label; href?; badge? }[]` | required | The links; `badge` shows a count |
+| `value` | `string \| null` | required | The active item |
+| `onSelect` | `(value: string) => void` |  | Called when an item without `href` is chosen |
+| `label` | `string` |  | Accessible name of the navigation |
+| `linkAs` | `ElementType` |  | Link component for `href` items, such as Next.js `Link` |
+
+## Example
+
+```tsx
+import Link from "next/link";
+import { NavPills } from "@/components/ui/nav-pills";
+
+export function TopNav({ current }: { current: string }) {
+  return (
+    <NavPills
+      label="Main"
+      value={current}
+      linkAs={Link}
+      items={[{ value: "overview", label: "Overview", href: "/" }, { value: "deals", label: "Deals", href: "/deals", badge: 3 }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do pass `linkAs={Link}` in Next.js so links stay client side.
+- Don't mix items with and without `href` in one bar.
+
+# Notification center (`notification-center`)
+
+A bell with an unread badge that opens a panel of notices.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/notification-center.json`
+
+## Use it for
+
+The bell in a header with an unread count and a panel of notices.
+
+## Not for
+
+One-off results of an action (use `toast`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ id; title; body?; time; icon?; tone?; read? }[]` | required | Notices, newest first |
+| `onRead` | `(id: string) => void` | required | Mark one as read |
+| `onReadAll` | `() => void` | required | Mark all as read |
+| `title` | `string` |  | Panel title |
+| `empty` | `ReactNode` |  | Shown when there are no notices |
+| `align` | `"start" \| "end"` |  | Which side the panel opens to |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { NotificationCenter } from "@/components/ui/notification-center";
+
+export function Bell() {
+  const [items, setItems] = useState([{ id: "n1", title: "New lead from the website", time: "2m" }]);
+  return (
+    <NotificationCenter
+      items={items}
+      onRead={(id) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, read: true } : x)))}
+      onReadAll={() => setItems((xs) => xs.map((x) => ({ ...x, read: true })))}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do keep `read` in your state so the count is right.
+- Do use `align="end"` when the bell sits at the end of the header.
+
+# Page header (`page-header`)
+
+A page title that rises in, with an eyebrow, description and actions.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/page-header.json`
+
+## Use it for
+
+The top of every screen: a small eyebrow, the title, a line of description and the main actions.
+
+## Not for
+
+Section titles inside a page (use the `panel` title).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | required | Page title; a string rises in letter by letter |
+| `eyebrow` | `ReactNode` |  | Small text above the title |
+| `description` | `ReactNode` |  | One line under the title |
+| `actions` | `ReactNode` |  | Buttons on the end side |
+
+## Example
+
+```tsx
+import { PageHeader } from "@/components/ui/page-header";
+
+export function DealsHeader() {
+  return <PageHeader eyebrow="Sales" title="Deals" description="Every open deal and where it stands." actions={<button>New deal</button>} />;
+}
+```
+
+## Do and don't
+
+- Do use one per screen, at the top.
+- Do keep one primary action in `actions`.
+
+# Palette picker (`palette-picker`)
+
+Swatch cards to pick a colour palette, with a sliding selection ring.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/palette-picker.json`
+
+## Use it for
+
+Letting users pick the colour palette in settings.
+
+## Not for
+
+Light and dark (use `theme-toggle`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `options` | `{ id; label; colors }[]` | required | Palettes; `id` is a `data-palette` value |
+| `value` | `string` | required | The current palette id |
+| `onChange` | `(id: string) => void` | required | Set `data-palette` on `<html>` here |
+| `label` | `string` |  | Accessible name |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { PalettePicker } from "@/components/ui/palette-picker";
+
+export function Appearance() {
+  const [v, setV] = useState("opal");
+  return (
+    <PalettePicker
+      value={v}
+      onChange={(id) => {
+        document.documentElement.dataset.palette = id;
+        setV(id);
+      }}
+      options={[{ id: "opal", label: "Opal", colors: ["#a99ff8", "#7fe0d6", "#ffd98a"] }, { id: "ocean", label: "Ocean", colors: ["#2a6f9a", "#8fd9ff", "#7fe0d6"] }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do use the real palette ids: opal, mono, pastel, ocean, sage, teal.
+- Do save the choice so it survives a reload.
+
+# Panel (`panel`)
+
+A glass card with an optional title, description and action.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/panel.json`
+
+## Use it for
+
+Any titled card on a dashboard: a chart, a list, a table.
+
+## Not for
+
+A single number (use `kpi-tile`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` |  | Card title |
+| `description` | `ReactNode` |  | One line under the title |
+| `action` | `ReactNode` |  | A link or button in the corner |
+| `children` | `ReactNode` | required | The content |
+| `bodyClassName` | `string` |  | Classes for the content area |
+
+## Example
+
+```tsx
+import { Panel } from "@/components/ui/panel";
+
+export function RecentOrders() {
+  return (
+    <Panel title="Recent orders" description="The last 24 hours" action={<a href="/orders">See all</a>}>
+      <p>…</p>
+    </Panel>
+  );
+}
+```
+
+## Do and don't
+
+- Do use `panel` instead of building your own card.
+- Don't nest panels inside panels; use `well` for inset areas.
+
+# Pipeline board (`pipeline-board`)
+
+A deals pipeline: drag cards between stages and the totals update.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/pipeline-board.json`
+
+## Use it for
+
+A sales pipeline or any board of stages where cards are dragged between columns.
+
+## Not for
+
+Read-only lists (use `data-table`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `columns` | `{ id; title; tone? }[]` | required | Stages in order |
+| `cards` | `{ id; column; title; subtitle?; value?; footer? }[]` | required | Cards; `column` is a column id |
+| `onMove` | `(cardId, columnId) => void` | required | Update your data here; the board is controlled |
+| `format` | `(n: number) => string` |  | Formats card values and column totals |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { PipelineBoard, type PipelineCard } from "@/components/ui/pipeline-board";
+
+export function Pipeline() {
+  const [cards, setCards] = useState<PipelineCard[]>([{ id: "d1", column: "lead", title: "Atlas Freight", value: 42750 }]);
+  return (
+    <PipelineBoard
+      columns={[{ id: "lead", title: "Lead" }, { id: "won", title: "Won", tone: "var(--op-mint)" }]}
+      cards={cards}
+      onMove={(id, column) => setCards((cs) => cs.map((c) => (c.id === id ? { ...c, column } : c)))}
+      format={(n) => `$${n.toLocaleString()}`}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do update state in `onMove`; without it cards snap back.
+- Do pass `format` for money.
+
+# Rating (`rating`)
+
+Five stars filled to the value, with an optional review count.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rating.json`
+
+## Use it for
+
+Showing an average star rating, such as for a provider or product.
+
+## Not for
+
+Letting the user pick a rating; this one only displays.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | required | Rating from 0 to 5, decimals fill partly |
+| `count` | `number` |  | Number of reviews shown next to it |
+
+## Example
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+export function ProviderScore() {
+  return <Rating value={4.6} count={128} />;
+}
+```
+
+## Do and don't
+
+- Do pass the real average with decimals.
+- Don't use it as an input.
+
+# Rise text (`rise-text`)
+
+Text whose letters rise out of a mask one after another, like the dashboard titles.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rise-text.json`
+
+## Use it for
+
+Headlines that rise in letter by letter or word by word.
+
+## Not for
+
+Body text or text that changes often.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `text` | `string` | required | The text |
+| `as` | `ElementType` |  | Element to render, such as `"h1"` |
+| `by` | `"letter" \| "word"` | `"letter"` | Animate each letter or each word |
+| `delay` | `number` |  | Seconds before it starts |
+
+## Example
+
+```tsx
+import { RiseText } from "@/components/ui/rise-text";
+
+export function Hero() {
+  return <RiseText as="h1" text="Good morning, Hana" className="text-4xl font-semibold" />;
+}
+```
+
+## Do and don't
+
+- Do use `by="word"` for long lines and Arabic.
+- Don't use it on more than one or two lines per screen.
+
+# Search input (`search-input`)
+
+A round search field with a clear button.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/search-input.json`
+
+## Use it for
+
+Filtering a list or table as the user types.
+
+## Not for
+
+Site-wide search with results in a menu.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | required | Current text |
+| `onChange` | `(v: string) => void` | required | Called on every change and on clear |
+| `placeholder` | `string` |  | Hint text |
+| `label` | `string` |  | Accessible name |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { SearchInput } from "@/components/ui/search-input";
+
+export function DealSearch() {
+  const [q, setQ] = useState("");
+  return <SearchInput label="Search deals" placeholder="Search by name or company" value={q} onChange={setQ} />;
+}
+```
+
+## Do and don't
+
+- Do give it a `label` when there is no visible label.
+- Do filter on the client for short lists and debounce for server calls.
+
+# Segmented control (`segmented-control`)
+
+Equal width tabs with a sliding highlight and counts.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/segmented-control.json`
+
+## Use it for
+
+Switching between a few views or filters of the same list: All, Open, Won, Lost.
+
+## Not for
+
+Page navigation (use `nav-pills` or `side-dock`) or more than about five options.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | required | The selected segment |
+| `onChange` | `(v) => void` | required | Called with the new value |
+| `segments` | `{ value; label; count? }[]` | required | The options; `count` shows a small number |
+| `label` | `string` | required | Accessible name of the group |
+| `size` | `"sm" \| "md"` | `"md"` | Height |
+| `dir` | `"ltr" \| "rtl"` |  | Reading direction, follows the page when not set |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+
+export function DealFilter() {
+  const [v, setV] = useState("open");
+  return (
+    <SegmentedControl
+      label="Deal status"
+      value={v}
+      onChange={setV}
+      segments={[{ value: "all", label: "All", count: 42 }, { value: "open", label: "Open", count: 18 }, { value: "won", label: "Won" }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do keep it controlled with `value` and `onChange`.
+- Do give it a `label` for screen readers.
+- Don't use it for more than five or six options.
+
+# Side dock (`side-dock`)
+
+The dark icon rail: a light circle slides to the active item, with badges and tooltips.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/side-dock.json`
+
+## Use it for
+
+The main app navigation as a dark icon rail, vertical on desktop and horizontal on mobile.
+
+## Not for
+
+Secondary navigation inside a page (use `nav-pills`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ value; label; icon; href?; badge? }[]` | required | Items; `icon` is a Phosphor icon component, `label` shows as a tooltip |
+| `value` | `string` | required | The active item |
+| `onSelect` | `(value: string) => void` |  | Called for items without `href` |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout |
+| `label` | `string` |  | Accessible name |
+
+## Example
+
+```tsx
+import { SideDock } from "@/components/ui/side-dock";
+import { House, Handshake, Users } from "@phosphor-icons/react";
+
+export function AppDock({ current }: { current: string }) {
+  return (
+    <SideDock
+      label="Main"
+      value={current}
+      items={[{ value: "home", label: "Overview", icon: House, href: "/" }, { value: "deals", label: "Deals", icon: Handshake, href: "/deals", badge: 3 }, { value: "people", label: "People", icon: Users, href: "/people" }]}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do pass icon components, not elements.
+- Do keep it to about seven items.
+
+# Status pill (`status-pill`)
+
+Tinted labels with a dot or an icon, for badges and table cells.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-pill.json`
+
+## Use it for
+
+Short status labels: in tables, on cards and next to titles (Paid, Pending, Lost).
+
+## Not for
+
+Buttons or long text. Clickable filters belong in `segmented-control`.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `tone` | `"brand" \| "success" \| "warning" \| "danger" \| "info" \| "neutral"` | required | Colour and meaning |
+| `icon` | `Phosphor icon component` |  | Shows an icon instead of the dot |
+| `children` | `ReactNode` | required | The label |
+
+## Example
+
+```tsx
+import { StatusPill, StatusDot } from "@/components/ui/status-pill";
+import { CheckCircle } from "@phosphor-icons/react";
+
+export function OrderStatus() {
+  return (
+    <div className="flex gap-2">
+      <StatusPill tone="success" icon={CheckCircle}>Paid</StatusPill>
+      <StatusPill tone="warning">Pending</StatusPill>
+      <StatusDot tone="danger">Overdue</StatusDot>
+    </div>
+  );
+}
+```
+
+## Do and don't
+
+- Do map each status to one tone and keep it the same across the app.
+- Don't pass raw colours; pick a tone.
+- `StatusDot` is the quieter version, text with a dot and no background.
+
+# Theme toggle (`theme-toggle`)
+
+Light and dark switch: the new theme spreads out of the button as a soft wave.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/theme-toggle.json`
+
+## Use it for
+
+The light and dark switch in a header.
+
+## Not for
+
+Choosing a palette (use `palette-picker`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `theme` | `"light" \| "dark"` | required | The current theme |
+| `onChange` | `(next) => void` | required | Called with the next theme; set `data-theme` on `<html>` here |
+| `label` | `(next) => string` |  | Accessible label for each state |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+
+export function HeaderTheme() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  return (
+    <ThemeToggle
+      theme={theme}
+      onChange={(next) => {
+        document.documentElement.dataset.theme = next;
+        setTheme(next);
+      }}
+    />
+  );
+}
+```
+
+## Do and don't
+
+- Do set `data-theme` on `<html>` in `onChange`; Opal colours read it.
+- Do save the choice (a cookie) so the page loads in the right theme.
+
+# Toast (`toast`)
+
+Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/toast.json`
+
+## Use it for
+
+Short results of an action: "Saved", "Invoice sent to Dana", "Upload failed". Also loading states that resolve, with `toast.promise`.
+
+## Not for
+
+Questions or choices (use `confirm-dialog`) or a history of events (use `notification-center`).
+
+## Props
+
+Mount `<OpalToaster />` once near the root, then call `toast` anywhere.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-center"` | Where toasts stack |
+| `dir` | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Reading direction; auto follows the page |
+| `expand` | `boolean` | `true` | Stack toasts in a column instead of piling them |
+| `visibleToasts` | `number` | `4` | How many show at once |
+| `duration` | `number` | `4000` | Milliseconds before a toast closes |
+| `gap` | `number` | `10` | Space between stacked toasts |
+| `id` | `string` | | Name this toaster when a page has more than one; pass `toasterId` to `toast()` |
+| `offset`, `mobileOffset` | sonner offset | | Distance from the edge |
+
+Calls: `toast("Text")`, `toast.success()`, `toast.error()`, `toast.info()`, `toast.warning()`, `toast.loading()`, `toast.promise(promise, { loading, success, error })`. Options: `description`, `action: { label, onClick }`.
+
+## Example
+
+```tsx
+import { OpalToaster, toast } from "@/components/ui/toast";
+
+export function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {children}
+      <OpalToaster position="bottom-center" />
+    </>
+  );
+}
+
+export function SaveButton({ save }: { save: () => Promise<void> }) {
+  return <button onClick={() => toast.promise(save(), { loading: "Saving changes", success: "All changes saved", error: "Could not save. Try again." })}>Save</button>;
+}
+```
+
+## Do and don't
+
+- Do mount one `OpalToaster` and import `toast` from the same file.
+- Do write calm, specific messages with no exclamation marks.
+- Don't use toasts for errors the user must fix in a form; show those next to the field.
+
+# Sales CRM template
+
+A one page sales dashboard. Live at https://opalui.sikasio.com/templates/sales. Source for reference: https://github.com/sikasio/opal-ui/tree/main/src/app/templates/sales (`sales-dashboard.tsx`, sample data in `data.ts`).
+
+The template is not installable as one piece. Rebuild it from registry components, section by section:
+
+1. **Top bar:** the app name, `nav-pills` for Overview, Deals, Contacts and Reports, a `live-pill` with people online, and a `notification-center` bell at the end.
+2. **KPI strip:** four `kpi-tile`s in a row (`sky`, `mint`, `lemon`, `coral`) for new leads, revenue, win rate and open deals, each with a mini chart and `index` 0 to 3.
+3. **Charts row:** a `panel` with a `bar-chart` of new deals per day, a `panel` with a `gauge` for pipeline health, and a `panel` with a leaderboard of reps (`avatar` plus `bar-list`).
+4. **Pipeline:** a full width `panel` with a `pipeline-board` (Lead, Qualified, Proposal, Negotiation, Won), money formatted with `format`.
+5. **Deals table:** a `panel` with `search-input` and `segmented-control` (All, Open, Won, Lost) in its action area, and a `data-table` with sortable name, stage (`status-pill`), owner (`avatar`) and value columns.
+6. **Lead sources and activity:** a `panel` with a `bar-list` of sources next to a `panel` with an `activity-feed`.
+
+Install everything the template uses:
+
+```bash
+npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json https://opalui.sikasio.com/r/nav-pills.json https://opalui.sikasio.com/r/live-pill.json https://opalui.sikasio.com/r/notification-center.json https://opalui.sikasio.com/r/kpi-tile.json https://opalui.sikasio.com/r/panel.json https://opalui.sikasio.com/r/bar-chart.json https://opalui.sikasio.com/r/gauge.json https://opalui.sikasio.com/r/avatar.json https://opalui.sikasio.com/r/bar-list.json https://opalui.sikasio.com/r/pipeline-board.json https://opalui.sikasio.com/r/search-input.json https://opalui.sikasio.com/r/segmented-control.json https://opalui.sikasio.com/r/data-table.json https://opalui.sikasio.com/r/status-pill.json https://opalui.sikasio.com/r/activity-feed.json
+```
+
+Layout: a centered column about 1400px wide, sections spaced 24px apart, panels in a 12 column grid that stacks on mobile.
+# Operations admin template
+
+An admin for a services marketplace: requests, orders, providers and join requests, in Arabic and English. Live at https://opalui.sikasio.com/dashboard (demo data). Source for reference: https://github.com/sikasio/opal-ui/tree/main/src/app/(dashboard).
+
+The template uses its own copies of some pieces, so rebuild it from registry components:
+
+1. **Shell:** a `side-dock` on the start edge (vertical on desktop, horizontal at the bottom on mobile) for Overview, Orders, Applications, Providers and Audit, with badges for pending items.
+2. **Header:** a `page-header` on every screen with an eyebrow, the title, one line and the main action.
+3. **Overview:** four `kpi-tile`s, a `panel` with a `bar-chart` of requests, a `panel` with a `gauge`, and a `panel` with a `flow-diagram` of live order stages (pass `dir="rtl"` in Arabic and `ink="#fff"` on deep tones).
+4. **Lists:** each list screen is a `panel` with `search-input` and `segmented-control` above a `data-table`; statuses use `status-pill`; empty lists show `empty-state`.
+5. **Records:** rows open a `detail-drawer` (`side="end"`); approve, reject and refund go through `confirm-dialog` with a required reason; results show as a `toast`.
+6. **Language:** switch `dir` and `lang` on `<html>` between Arabic and English; everything flips. Use logical classes in your own layout code.
+
+Install the pieces:
+
+```bash
+npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json https://opalui.sikasio.com/r/side-dock.json https://opalui.sikasio.com/r/page-header.json https://opalui.sikasio.com/r/kpi-tile.json https://opalui.sikasio.com/r/panel.json https://opalui.sikasio.com/r/bar-chart.json https://opalui.sikasio.com/r/gauge.json https://opalui.sikasio.com/r/flow-diagram.json https://opalui.sikasio.com/r/search-input.json https://opalui.sikasio.com/r/segmented-control.json https://opalui.sikasio.com/r/data-table.json https://opalui.sikasio.com/r/status-pill.json https://opalui.sikasio.com/r/empty-state.json https://opalui.sikasio.com/r/detail-drawer.json https://opalui.sikasio.com/r/confirm-dialog.json https://opalui.sikasio.com/r/toast.json
+```

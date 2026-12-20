@@ -1,66 +1,112 @@
-import { RiseText } from "@/registry/opal/rise-text";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { docs, REGISTRY_URL } from "@/lib/docs/components";
-import { CodeBlock } from "./code-block";
+import { ArrowRight, DownloadSimple, Sparkle, Translate, Palette, Code, Layout } from "@phosphor-icons/react/dist/ssr";
+import { RiseText } from "@/registry/opal/rise-text";
+import { docs } from "@/lib/docs/components";
+import { docIcon } from "@/lib/docs/icons";
 
 export const metadata = {
-  title: "React dashboard components",
-  description: "Every Opal UI component with a live preview, its props and a one line install: KPI tiles, charts, tables, pipeline board, toasts, drawers and flow diagrams.",
+  title: "Introduction",
+  description: "Opal UI is a free, open source kit of React components for CRM and admin dashboards, by Sikasio. KPI tiles, charts, tables, pipeline board, toasts, drawers and flow diagrams, installed with the shadcn CLI.",
   alternates: { canonical: "/components" },
 };
 
-export default function DocsHome() {
+const order = ["Foundation", "Layout", "Data display", "Charts", "Navigation", "Inputs", "CRM", "Feedback", "Illustrations"];
+
+const facts = [
+  { icon: Code, tone: "tile-sky", title: "Code you own", body: "Components are copied into your project with the shadcn CLI. Change anything." },
+  { icon: Translate, tone: "tile-mint", title: "Right to left", body: "Arabic and other RTL languages work out of the box, charts and motion included." },
+  { icon: Palette, tone: "tile-lemon", title: "Six palettes", body: "Light and dark, picked with one attribute on the html element." },
+  { icon: Sparkle, tone: "tile-coral", title: "Ready for AI", body: "An MCP server teaches your assistant the real props and design rules." },
+];
+
+export default function Introduction() {
+  const groups = order.filter((g) => docs.some((d) => d.group === g));
   return (
-    <article className="grid max-w-3xl gap-10 pt-6">
+    <article className="grid max-w-3xl gap-12 pt-6">
       <header className="grid gap-4">
-        <RiseText text="Components for CRM and admin apps" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <p className="text-sm font-semibold text-primary">Get started</p>
+        <RiseText text="Introduction" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
-          Glassy, colourful building blocks for dashboards: KPI tiles, pill navigation, status labels and more.
-          Copy one into your project with a single command and make it yours. Light and dark, right to left, and
-          five palettes out of the box.
+          Opal UI is a free, open source kit of React components for CRM and admin dashboards, made by Sikasio. It
+          gives you glassy, colourful building blocks: KPI tiles, charts, tables, a pipeline board, toasts, drawers
+          and live flow diagrams. Built with React 19, Tailwind CSS 4 and Motion.
         </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Link href="/components/installation" className="inline-flex items-center gap-2 rounded-full bg-pill px-4 py-2 text-sm font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98]">
+            <DownloadSimple className="size-4" weight="bold" />
+            Install Opal
+          </Link>
+          <Link href="/components/mcp" className="inline-flex items-center gap-2 rounded-full bg-glass-2 px-4 py-2 text-sm font-semibold text-ink shadow-[inset_0_0_0_1px_var(--op-line)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98]">
+            <Sparkle className="size-4" weight="duotone" />
+            Use with AI
+          </Link>
+        </div>
       </header>
 
-      <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Install</h2>
-        <ol className="grid gap-5">
-          <li className="grid gap-2">
-            <p className="font-medium">1. Set up shadcn in your React project (Next.js, Vite...)</p>
-            <CodeBlock title="terminal" code="npx shadcn@latest init" />
-          </li>
-          <li className="grid gap-2">
-            <p className="font-medium">2. Add the Opal theme and import it after Tailwind</p>
-            <CodeBlock title="terminal" code={`npx shadcn@latest add ${REGISTRY_URL}/opal-theme.json`} />
-            <CodeBlock title="app/globals.css" code={`@import "tailwindcss";\n@import "../styles/opal.css";`} />
-            <p className="text-sm text-muted-foreground">
-              Pick the look on the html element: <code className="font-mono">data-palette</code> (opal, mono, pastel,
-              ocean, sage, teal) and <code className="font-mono">data-theme</code> (light or dark).
-            </p>
-            <CodeBlock title="app/layout.tsx" code={`<html lang="en" data-palette="opal" data-theme="light">`} />
-          </li>
-          <li className="grid gap-2">
-            <p className="font-medium">3. Add any component</p>
-            <CodeBlock title="terminal" code={`npx shadcn@latest add ${REGISTRY_URL}/kpi-tile.json`} />
-          </li>
-        </ol>
+      <section aria-label="Why Opal" className="grid gap-3 sm:grid-cols-2">
+        {facts.map((f) => (
+          <div key={f.title} className={`tile ${f.tone} grid gap-2 p-5`}>
+            <f.icon className="size-6" weight="duotone" />
+            <p className="font-semibold">{f.title}</p>
+            <p className="text-sm opacity-80">{f.body}</p>
+          </div>
+        ))}
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Components</h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {docs.map((d) => (
-            <li key={d.slug}>
-              <Link href={`/components/${d.slug}`} className="pane group grid h-full gap-1.5 p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
-                <span className="flex items-center justify-between font-semibold">
-                  {d.title}
-                  <ArrowRight className="size-4 text-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />
-                </span>
-                <span className="text-sm text-muted-foreground">{d.description}</span>
-              </Link>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">How it works</h2>
+        <ol className="grid gap-3 sm:grid-cols-3">
+          {[
+            ["Add the theme", "One command adds Opal's colours, glass and motion to your styles."],
+            ["Add components", "Each one is a single command and lands in components/ui."],
+            ["Build your screens", "Mix them on a page, or start from a template."],
+          ].map(([t, b], i) => (
+            <li key={t} className="pane grid content-start gap-1.5 p-5">
+              <span className="num text-sm font-semibold text-faint">0{i + 1}</span>
+              <span className="font-semibold">{t}</span>
+              <span className="text-sm text-muted-foreground">{b}</span>
             </li>
           ))}
-        </ul>
+        </ol>
+        <Link href="/templates" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-ink">
+          <Layout className="size-4" weight="duotone" />
+          See the templates
+          <ArrowRight className="size-4 rtl:rotate-180" />
+        </Link>
+      </section>
+
+      <section id="all" className="grid scroll-mt-28 gap-8">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">All components</h2>
+        {groups.map((g) => (
+          <div key={g} className="grid gap-3">
+            <h3 className="text-sm font-semibold text-faint">{g}</h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {docs
+                .filter((d) => d.group === g)
+                .map((d) => {
+                  const I = docIcon[d.slug];
+                  return (
+                    <li key={d.slug}>
+                      <Link href={`/components/${d.slug}`} className="pane group flex h-full gap-3 p-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
+                        {I && (
+                          <span className="well grid size-10 flex-none place-items-center rounded-[14px] text-primary">
+                            <I className="size-5" weight="duotone" />
+                          </span>
+                        )}
+                        <span className="grid gap-0.5">
+                          <span className="flex items-center gap-2 font-semibold">
+                            {d.title}
+                            <ArrowRight className="size-3.5 text-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />
+                          </span>
+                          <span className="text-sm text-muted-foreground">{d.description}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
+        ))}
       </section>
     </article>
   );
