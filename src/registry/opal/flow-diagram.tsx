@@ -25,6 +25,8 @@ export interface FlowNode {
   meta?: ReactNode;
   /** A small tag on a card, such as "PDF". */
   badge?: ReactNode;
+  /** Text colour on the tone (icon chip, count, badge). Default a dark ink, for soft tones; use white on deep tones. */
+  ink?: string;
 }
 
 export interface FlowEdge {
@@ -70,6 +72,8 @@ export interface FlowDiagramProps {
   hubStyle?: HubStyle;
   /** Makes nodes clickable. */
   onNodeClick?: (node: FlowNode) => void;
+  /** rtl mirrors the layout so the flow reads right to left, and sets the text direction. Default ltr. */
+  dir?: "ltr" | "rtl";
 }
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
@@ -142,7 +146,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
         </span>
         {node.sublabel && <span className="text-[11px] text-faint">{node.sublabel}</span>}
         {node.badge && (
-          <span className="absolute -bottom-2 -end-2 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold" style={{ background: tone, color: INK }}>
+          <span className="absolute -bottom-2 -end-2 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold" style={{ background: tone, color: node.ink ?? INK }}>
             {node.badge}
           </span>
         )}
@@ -152,7 +156,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
   return (
     <span className="flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface ps-1.5 pe-3.5 text-start shadow-[var(--op-shadow)]">
       {node.icon && (
-        <span className="grid size-7 place-items-center rounded-full" style={{ background: tone, color: INK }}>
+        <span className="grid size-7 place-items-center rounded-full" style={{ background: tone, color: node.ink ?? INK }}>
           {node.icon}
         </span>
       )}
@@ -161,7 +165,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
         {node.sublabel && <span className="text-[11px] text-faint">{node.sublabel}</span>}
       </span>
       {node.meta != null && (
-        <span className="ms-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums" style={{ background: tone, color: INK }}>
+        <span className="ms-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums" style={{ background: tone, color: node.ink ?? INK }}>
           {node.meta}
         </span>
       )}
@@ -186,10 +190,13 @@ export function FlowDiagram({
   animateIn = true,
   hubStyle = "minimal",
   onNodeClick,
+  dir = "ltr",
 }: FlowDiagramProps) {
   const reduce = useReducedMotion() ?? false;
   const enter = animateIn && !reduce;
-  const byId = new Map(nodes.map((n) => [n.id, n]));
+  // In rtl the layout is mirrored, so a flow drawn left to right reads right to left.
+  const placed = dir === "rtl" ? nodes.map((n) => ({ ...n, x: width - n.x })) : nodes;
+  const byId = new Map(placed.map((n) => [n.id, n]));
   const len = Math.min(40, Math.max(4, pulseLength));
   const start = enter ? 1.2 : 0.1;
 
@@ -248,13 +255,14 @@ export function FlowDiagram({
         })}
       </svg>
 
-      {nodes.map((n, i) => {
+      {placed.map((n, i) => {
         const body = <NodeBody node={n} hubStyle={hubStyle} reduce={reduce} />;
         return (
           <motion.div
             key={n.id}
             className="absolute -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${(n.x / width) * 100}%`, top: `${(n.y / height) * 100}%` }}
+            dir={dir}
             initial={enter ? { opacity: 0, scale: 0.92, y: 8 } : false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6, delay: i * 0.06, ease: SETTLE }}
@@ -262,7 +270,7 @@ export function FlowDiagram({
             {onNodeClick ? (
               <button
                 type="button"
-                onClick={() => onNodeClick(n)}
+                onClick={() => onNodeClick(nodes.find((o) => o.id === n.id) ?? n)}
                 className="block rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.98]"
               >
                 {body}
