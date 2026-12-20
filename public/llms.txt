@@ -13,34 +13,34 @@ MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_componen
 
 ## Components
 
-- [Activity feed](https://opalui.sikasio.com/components/activity-feed): A vertical timeline of recent calls, emails and changes. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/activity-feed.json`
-- [Area chart](https://opalui.sikasio.com/components/area-chart): A soft area chart for one or two series, with a hover tooltip. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/area-chart.json`
-- [Avatar](https://opalui.sikasio.com/components/avatar): A photo or initials on a tint from the name, and a stack of overlapping avatars. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/avatar.json`
-- [Bar chart](https://opalui.sikasio.com/components/bar-chart): Pill bars with a striped fill, an average line and a glowing lens that follows your pointer. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
-- [Bar list](https://opalui.sikasio.com/components/bar-list): Ranked horizontal bars that grow in one after another. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-list.json`
-- [Confirm dialog](https://opalui.sikasio.com/components/confirm-dialog): One dialog for every confirmation, with an optional required reason. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/confirm-dialog.json`
-- [Count up](https://opalui.sikasio.com/components/count-up): A number that counts up to its value. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/count-up.json`
-- [Data table](https://opalui.sikasio.com/components/data-table): A clean table with sortable columns, row hover and an empty message. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/data-table.json`
-- [Detail drawer](https://opalui.sikasio.com/components/detail-drawer): A glass panel that slides in from any edge to show one record. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/detail-drawer.json`
-- [Empty state](https://opalui.sikasio.com/components/empty-state): What a list shows when there is nothing in it. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/empty-state.json`
-- [Flow diagram](https://opalui.sikasio.com/components/flow-diagram): Nodes joined by rounded lines, with a soft pulse travelling along each live connection. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/flow-diagram.json`
-- [Gauge](https://opalui.sikasio.com/components/gauge): A half circle score from 0 to 100 that sweeps up into place. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/gauge.json`
-- [KPI tile](https://opalui.sikasio.com/components/kpi-tile): A coloured card for one number: it counts up, shows the change and a small chart. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/kpi-tile.json`
-- [Live pill](https://opalui.sikasio.com/components/live-pill): A mint pill with a pulsing dot for live numbers. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/live-pill.json`
-- [Nav pills](https://opalui.sikasio.com/components/nav-pills): Pill navigation whose highlight stretches toward the new item, then settles. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/nav-pills.json`
-- [Notification center](https://opalui.sikasio.com/components/notification-center): A bell with an unread badge that opens a panel of notices. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/notification-center.json`
-- [Page header](https://opalui.sikasio.com/components/page-header): A page title that rises in, with an eyebrow, description and actions. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/page-header.json`
-- [Palette picker](https://opalui.sikasio.com/components/palette-picker): Swatch cards to pick a colour palette, with a sliding selection ring. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/palette-picker.json`
-- [Panel](https://opalui.sikasio.com/components/panel): A glass card with an optional title, description and action. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/panel.json`
-- [Pipeline board](https://opalui.sikasio.com/components/pipeline-board): A deals pipeline: drag cards between stages and the totals update. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/pipeline-board.json`
-- [Rating](https://opalui.sikasio.com/components/rating): Five stars filled to the value, with an optional review count. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rating.json`
-- [Rise text](https://opalui.sikasio.com/components/rise-text): Text whose letters rise out of a mask one after another, like the dashboard titles. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rise-text.json`
-- [Search input](https://opalui.sikasio.com/components/search-input): A round search field with a clear button. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/search-input.json`
-- [Segmented control](https://opalui.sikasio.com/components/segmented-control): Equal width tabs with a sliding highlight and counts. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/segmented-control.json`
-- [Side dock](https://opalui.sikasio.com/components/side-dock): The dark icon rail: a light circle slides to the active item, with badges and tooltips. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/side-dock.json`
-- [Status pill](https://opalui.sikasio.com/components/status-pill): Tinted labels with a dot or an icon, for badges and table cells. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-pill.json`
-- [Theme toggle](https://opalui.sikasio.com/components/theme-toggle): Light and dark switch: the new theme spreads out of the button as a soft wave. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/theme-toggle.json`
-- [Toast](https://opalui.sikasio.com/components/toast): Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/toast.json`
+- [Activity feed](https://opalui.sikasio.com/components/data-display/activity-feed): A vertical timeline of recent calls, emails and changes. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/activity-feed.json`
+- [Area chart](https://opalui.sikasio.com/components/charts/area-chart): A soft area chart for one or two series, with a hover tooltip. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/area-chart.json`
+- [Avatar](https://opalui.sikasio.com/components/data-display/avatar): A photo or initials on a tint from the name, and a stack of overlapping avatars. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/avatar.json`
+- [Bar chart](https://opalui.sikasio.com/components/charts/bar-chart): Pill bars with a striped fill, an average line and a glowing lens that follows your pointer. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
+- [Bar list](https://opalui.sikasio.com/components/charts/bar-list): Ranked horizontal bars that grow in one after another. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-list.json`
+- [Confirm dialog](https://opalui.sikasio.com/components/feedback/confirm-dialog): One dialog for every confirmation, with an optional required reason. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/confirm-dialog.json`
+- [Count up](https://opalui.sikasio.com/components/data-display/count-up): A number that counts up to its value. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/count-up.json`
+- [Data table](https://opalui.sikasio.com/components/data-display/data-table): A clean table with sortable columns, row hover and an empty message. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/data-table.json`
+- [Detail drawer](https://opalui.sikasio.com/components/layout/detail-drawer): A glass panel that slides in from any edge to show one record. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/detail-drawer.json`
+- [Empty state](https://opalui.sikasio.com/components/data-display/empty-state): What a list shows when there is nothing in it. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/empty-state.json`
+- [Flow diagram](https://opalui.sikasio.com/components/illustrations/flow-diagram): Nodes joined by rounded lines, with a soft pulse travelling along each live connection. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/flow-diagram.json`
+- [Gauge](https://opalui.sikasio.com/components/charts/gauge): A half circle score from 0 to 100 that sweeps up into place. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/gauge.json`
+- [KPI tile](https://opalui.sikasio.com/components/data-display/kpi-tile): A coloured card for one number: it counts up, shows the change and a small chart. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/kpi-tile.json`
+- [Live pill](https://opalui.sikasio.com/components/data-display/live-pill): A mint pill with a pulsing dot for live numbers. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/live-pill.json`
+- [Nav pills](https://opalui.sikasio.com/components/navigation/nav-pills): Pill navigation whose highlight stretches toward the new item, then settles. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/nav-pills.json`
+- [Notification center](https://opalui.sikasio.com/components/feedback/notification-center): A bell with an unread badge that opens a panel of notices. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/notification-center.json`
+- [Page header](https://opalui.sikasio.com/components/layout/page-header): A page title that rises in, with an eyebrow, description and actions. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/page-header.json`
+- [Palette picker](https://opalui.sikasio.com/components/foundation/palette-picker): Swatch cards to pick a colour palette, with a sliding selection ring. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/palette-picker.json`
+- [Panel](https://opalui.sikasio.com/components/layout/panel): A glass card with an optional title, description and action. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/panel.json`
+- [Pipeline board](https://opalui.sikasio.com/components/crm/pipeline-board): A deals pipeline: drag cards between stages and the totals update. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/pipeline-board.json`
+- [Rating](https://opalui.sikasio.com/components/data-display/rating): Five stars filled to the value, with an optional review count. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rating.json`
+- [Rise text](https://opalui.sikasio.com/components/foundation/rise-text): Text whose letters rise out of a mask one after another, like the dashboard titles. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/rise-text.json`
+- [Search input](https://opalui.sikasio.com/components/inputs/search-input): A round search field with a clear button. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/search-input.json`
+- [Segmented control](https://opalui.sikasio.com/components/navigation/segmented-control): Equal width tabs with a sliding highlight and counts. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/segmented-control.json`
+- [Side dock](https://opalui.sikasio.com/components/navigation/side-dock): The dark icon rail: a light circle slides to the active item, with badges and tooltips. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/side-dock.json`
+- [Status pill](https://opalui.sikasio.com/components/data-display/status-pill): Tinted labels with a dot or an icon, for badges and table cells. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-pill.json`
+- [Theme toggle](https://opalui.sikasio.com/components/foundation/theme-toggle): Light and dark switch: the new theme spreads out of the button as a soft wave. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/theme-toggle.json`
+- [Toast](https://opalui.sikasio.com/components/feedback/toast): Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/toast.json`
 
 ## Templates
 

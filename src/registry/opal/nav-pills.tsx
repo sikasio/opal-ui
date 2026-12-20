@@ -103,7 +103,7 @@ export function NavPills({
       const props = {
         "data-pill": item.value,
         "aria-current": value === item.value ? ("page" as const) : undefined,
-        className: cn(cls, "relative z-[1] transition-colors", value !== item.value && "hover:bg-well"),
+        className: cn(cls, "relative z-[1] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--op-primary)]", value !== item.value && "hover:bg-well"),
         onClick: () => onSelect?.(item.value),
       };
       return item.href ? (

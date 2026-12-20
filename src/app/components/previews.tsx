@@ -213,7 +213,7 @@ function DockPreview() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-10">
       <SideDock items={items} value={v} onSelect={setV} />
-      <SideDock items={items.slice(0, 5)} value={v} onSelect={setV} orientation="horizontal" />
+      <SideDock items={items} value={v} onSelect={setV} orientation="horizontal" />
     </div>
   );
 }

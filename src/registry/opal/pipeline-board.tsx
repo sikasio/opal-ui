@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { CountUp } from "./count-up";
 import { cn } from "@/lib/utils";
@@ -38,6 +38,8 @@ export function PipelineBoard({
   format?: (n: number) => string;
 }) {
   const reduce = useReducedMotion();
+  // Unique per instance, so two of these on one page never share a highlight.
+  const uid = useId();
   const [over, setOver] = useState<string | null>(null);
   return (
     <LayoutGroup>
@@ -90,7 +92,7 @@ export function PipelineBoard({
               {list.map((card) => (
                 <motion.div
                   key={card.id}
-                  layoutId={reduce ? undefined : `pipeline-${card.id}`}
+                  layoutId={reduce ? undefined : `pipeline-${uid}-${card.id}`}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <article

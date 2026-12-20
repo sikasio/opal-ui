@@ -1,5 +1,5 @@
 // Lookups over the Opal AI content. Pure functions: the MCP server, the site and tests share them.
-import { docs, type DocEntry } from "@/lib/docs/components";
+import { docPath, docs, type DocEntry } from "@/lib/docs/components";
 import { SITE_URL } from "@/lib/site";
 import { guidelines, guides, registryDeps, registryFiles, templates } from "./generated";
 import { GUIDELINE_TOPICS, TEMPLATE_NAMES, type GuidelineTopic, type TemplateName } from "./types";
@@ -79,7 +79,7 @@ export function closestNames(input: string, n = 3): string[] {
 }
 
 function summary(d: DocEntry): ComponentSummary {
-  return { name: d.slug, title: d.title, description: d.description, group: d.group, install: installCommand(d.slug), url: `${SITE_URL}/components/${d.slug}` };
+  return { name: d.slug, title: d.title, description: d.description, group: d.group, install: installCommand(d.slug), url: `${SITE_URL}${docPath(d)}` };
 }
 
 export function listComponents(group?: DocEntry["group"]): ComponentSummary[] {
@@ -129,7 +129,7 @@ function corpus(): Doc[] {
       title: d.title,
       head: `${d.slug} ${d.title} ${Object.keys(guides[d.slug]?.meta.exports ?? {}).join(" ")}`.toLowerCase(),
       text: `${d.description}\n\n${guides[d.slug]?.body ?? ""}`,
-      url: `${SITE_URL}/components/${d.slug}`,
+      url: `${SITE_URL}${docPath(d)}`,
     })),
     ...GUIDELINE_TOPICS.map((t) => ({ id: `guideline:${t}`, kind: "guideline" as const, title: `Opal guidelines: ${t}`, head: t, text: guidelines[t], url: `${SITE_URL}/ai` })),
     ...TEMPLATE_NAMES.filter((t) => templates[t]).map((t) => ({ id: `template:${t}`, kind: "template" as const, title: TEMPLATE_TITLES[t], head: `${t} ${TEMPLATE_TITLES[t]}`.toLowerCase(), text: templates[t], url: TEMPLATE_URLS[t] })),

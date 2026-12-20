@@ -1116,7 +1116,7 @@ Page navigation (use `nav-pills` or `side-dock`) or more than about five options
 | --- | --- | --- | --- |
 | `value` | `string` | required | The selected segment |
 | `onChange` | `(v) => void` | required | Called with the new value |
-| `segments` | `{ value; label; count? }[]` | required | The options; `count` shows a small number |
+| `segments` | `{ value; label; icon?; count? }[]` | required | The options; `icon` shows before the label, `count` shows a small number |
 | `label` | `string` | required | Accessible name of the group |
 | `size` | `"sm" \| "md"` | `"md"` | Height |
 | `dir` | `"ltr" \| "rtl"` |  | Reading direction, follows the page when not set |

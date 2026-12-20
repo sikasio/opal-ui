@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Bento, HeroLogo, PalettePicker, Reveal, TaglineReveal } from "@/components/site/landing-client";
 import { CodeBlock } from "@/app/components/code-block";
 import { CopyButton } from "@/app/components/copy-button";
-import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { docPath, docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
 import { palettes } from "@/lib/prefs";
 import { templates } from "@/lib/templates";
 import { RiseText } from "@/registry/opal/rise-text";
@@ -183,7 +183,7 @@ export default function Landing() {
             <ol className="grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
               {docs.map((d, i) => (
                 <li key={d.slug}>
-                  <Link href={`/components/${d.slug}`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-2 border-b border-[var(--op-line)] py-3.5">
+                  <Link href={docPath(d)} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-2 border-b border-[var(--op-line)] py-3.5">
                     <span className="text-xs font-semibold tabular-nums text-faint">{String(i + 1).padStart(2, "0")}</span>
                     <span className="truncate font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">{d.title}</span>
                     <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">

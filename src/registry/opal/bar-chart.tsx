@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +36,8 @@ export function BarChart({
   dir?: "ltr" | "rtl";
 }) {
   const reduce = useReducedMotion();
+  // Unique per instance, so two of these on one page never share a highlight.
+  const uid = useId();
   const last = points.length - 1;
   const [pinned, setPinned] = useState(last);
   const [shown, setShown] = useState(last);
@@ -124,7 +126,7 @@ export function BarChart({
                   />
                   {on && (
                     <motion.span
-                      layoutId={reduce ? undefined : "bar-lens"}
+                      layoutId={reduce ? undefined : `bar-lens-${uid}`}
                       className="lens absolute inset-x-0 bottom-0 rounded-full"
                       style={{ top: `${fillY(p.value)}%` }}
                       transition={{ duration: 0.55, ease: EXPO }}

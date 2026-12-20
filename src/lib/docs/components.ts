@@ -4,6 +4,23 @@ export interface DocEntry {
   title: string;
   description: string;
   group: "Foundation" | "Layout" | "Data display" | "Charts" | "Navigation" | "Inputs" | "CRM" | "Feedback" | "Illustrations";
+  /** The day it joined the kit (YYYY-MM-DD). Shows a New badge for three weeks. */
+  added?: string;
+  /** What changed and when, newest first. The latest shows an Updated badge for two weeks. */
+  updates?: { date: string; note: string }[];
+}
+
+/** The day the kit launched. Components from launch day get no New badge. */
+export const LAUNCH = "2026-12-08";
+
+export const GROUPS: DocEntry["group"][] = ["Foundation", "Layout", "Data display", "Charts", "Navigation", "Inputs", "CRM", "Feedback", "Illustrations"];
+
+export const groupSlug = (g: string) => g.toLowerCase().replace(/\s+/g, "-");
+export const groupFromSlug = (s: string) => GROUPS.find((g) => groupSlug(g) === s);
+
+/** The page address of a component: /components/<group>/<name>. */
+export function docPath(d: Pick<DocEntry, "slug" | "group">): string {
+  return `/components/${groupSlug(d.group)}/${d.slug}`;
 }
 
 export const docs: DocEntry[] = [
@@ -12,7 +29,7 @@ export const docs: DocEntry[] = [
   { slug: "empty-state", title: "Empty state", group: "Data display", description: "What a list shows when there is nothing in it." },
   { slug: "count-up", title: "Count up", group: "Data display", description: "A number that counts up to its value." },
   { slug: "page-header", title: "Page header", group: "Layout", description: "A page title that rises in, with an eyebrow, description and actions." },
-  { slug: "detail-drawer", title: "Detail drawer", group: "Layout", description: "A glass panel that slides in from any edge to show one record." },
+  { slug: "detail-drawer", title: "Detail drawer", group: "Layout", description: "A glass panel that slides in from any edge to show one record.", updates: [{ date: "2026-12-20", note: "New side, dir, size and closeOnBackdrop props." }] },
   { slug: "panel", title: "Panel", group: "Layout", description: "A glass card with an optional title, description and action." },
   { slug: "avatar", title: "Avatar", group: "Data display", description: "A photo or initials on a tint from the name, and a stack of overlapping avatars." },
   { slug: "rating", title: "Rating", group: "Data display", description: "Five stars filled to the value, with an optional review count." },
@@ -26,15 +43,15 @@ export const docs: DocEntry[] = [
   { slug: "search-input", title: "Search input", group: "Inputs", description: "A round search field with a clear button." },
   { slug: "pipeline-board", title: "Pipeline board", group: "CRM", description: "A deals pipeline: drag cards between stages and the totals update." },
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
-  { slug: "side-dock", title: "Side dock", group: "Navigation", description: "The dark icon rail: a light circle slides to the active item, with badges and tooltips." },
-  { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts." },
+  { slug: "side-dock", title: "Side dock", group: "Navigation", description: "The dark icon rail: a light circle slides to the active item, with badges and tooltips.", updates: [{ date: "2026-12-20", note: "Two docks on one page no longer share the active highlight." }] },
+  { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts.", updates: [{ date: "2026-12-20", note: "Segments can show an icon or logo before the label." }] },
   { slug: "rise-text", title: "Rise text", group: "Foundation", description: "Text whose letters rise out of a mask one after another, like the dashboard titles." },
   { slug: "palette-picker", title: "Palette picker", group: "Foundation", description: "Swatch cards to pick a colour palette, with a sliding selection ring." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },
   { slug: "notification-center", title: "Notification center", group: "Feedback", description: "A bell with an unread badge that opens a panel of notices." },
-  { slug: "toast", title: "Toast", group: "Feedback", description: "Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states." },
-  { slug: "flow-diagram", title: "Flow diagram", group: "Illustrations", description: "Nodes joined by rounded lines, with a soft pulse travelling along each live connection." },
-  { slug: "confirm-dialog", title: "Confirm dialog", group: "Feedback", description: "One dialog for every confirmation, with an optional required reason." },
+  { slug: "toast", title: "Toast", group: "Feedback", description: "Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states.", added: "2026-12-20" },
+  { slug: "flow-diagram", title: "Flow diagram", group: "Illustrations", description: "Nodes joined by rounded lines, with a soft pulse travelling along each live connection.", added: "2026-12-20", updates: [{ date: "2026-12-20", note: "dir mirrors the layout for right to left; ink sets text colour on deep tones." }] },
+  { slug: "confirm-dialog", title: "Confirm dialog", group: "Feedback", description: "One dialog for every confirmation, with an optional required reason.", updates: [{ date: "2026-12-20", note: "Keeps its text while it closes, so everything fades out together." }] },
 ];
 
 /** Where the built registry files are served. Raw GitHub works as soon as the repo is pushed. */

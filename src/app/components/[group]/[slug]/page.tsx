@@ -4,13 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { librariesFor } from "@/lib/docs/libraries";
-import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { docPath, docs, groupFromSlug, groupSlug, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { badgeFor } from "@/lib/docs/badges";
+import { LibraryLogo } from "@/components/site/library-logo";
 import { SITE_URL, author, jsonLd, publisher } from "@/lib/site";
-import { CodeBlock } from "../code-block";
-import { Preview } from "../previews";
-import { Stage } from "../stage";
+import { CodeBlock } from "../../code-block";
+import { Preview } from "../../preview-loader";
+import { Stage } from "../../stage";
 import { RiseText } from "@/registry/opal/rise-text";
-import { ContributeLinks } from "../contribute-links";
+import { ContributeLinks } from "../../contribute-links";
 
 interface RegistryItem {
   name: string;
@@ -41,29 +43,30 @@ async function loadSource(slug: string) {
 export const instant = false;
 
 export function generateStaticParams() {
-  return docs.map((d) => ({ slug: d.slug }));
+  return docs.map((d) => ({ group: groupSlug(d.group), slug: d.slug }));
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/components/[slug]">) {
-  const { slug } = await params;
-  const d = docs.find((x) => x.slug === slug);
+}: PageProps<"/components/[group]/[slug]">) {
+  const { group, slug } = await params;
+  const d = docs.find((x) => x.slug === slug && groupSlug(x.group) === group);
   if (!d) return {};
   const title = `React ${d.title} Component`;
   const description = `${d.description} Free and open source from Opal UI by Sikasio. Copy it into your project with the shadcn CLI.`;
-  const url = `/components/${d.slug}`;
+  const url = docPath(d);
   return { title, description, alternates: { canonical: url }, openGraph: { title: `${title} | Opal UI`, description, url, type: "article" }, twitter: { title: `${title} | Opal UI`, description } };
 }
 
 export default async function ComponentPage({
   params,
-}: PageProps<"/components/[slug]">) {
-  const { slug } = await params;
-  const d = docs.find((x) => x.slug === slug);
+}: PageProps<"/components/[group]/[slug]">) {
+  const { group, slug } = await params;
+  const d = groupFromSlug(group) ? docs.find((x) => x.slug === slug && groupSlug(x.group) === group) : undefined;
   const src = d ? await loadSource(slug) : null;
   if (!d || !src) notFound();
   const { deps, files } = src;
+  const badge = badgeFor(d);
   const i = docs.indexOf(d);
   const prev = docs[i - 1];
   const next = docs[i + 1];
@@ -76,7 +79,7 @@ export default async function ComponentPage({
           "@type": "TechArticle",
           headline: `React ${d.title} Component`,
           description: d.description,
-          url: `${SITE_URL}/components/${d.slug}`,
+          url: `${SITE_URL}${docPath(d)}`,
           isPartOf: { "@type": "SoftwareSourceCode", name: "Opal UI", url: SITE_URL, codeRepository: REPO_URL },
           about: d.title,
           proficiencyLevel: "Beginner",
@@ -90,13 +93,20 @@ export default async function ComponentPage({
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-sm text-muted-foreground"
           >
-            <Link href="/components" className="hover:text-ink">
+            <Link href="/components/browse" className="hover:text-ink">
               Components
             </Link>
             <CaretRight className="size-3.5" />
-            <span>{d.group}</span>
+            <Link href={`/components/${group}`} className="hover:text-ink">
+              {d.group}
+            </Link>
+            <CaretRight className="size-3.5" />
+            <span className="text-ink">{d.title}</span>
           </nav>
-          <RiseText key={slug} text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
+          <div className="flex flex-wrap items-center gap-3">
+            <RiseText key={slug} as="h1" text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
+            {badge && <span className={badge === "New" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-primary" : "rounded-full bg-info-soft px-2.5 py-0.5 text-xs font-semibold text-info"}>{badge}</span>}
+          </div>
           <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
             {d.description}
           </p>
@@ -142,31 +152,43 @@ export default async function ComponentPage({
           </ol>
         </section>
 
+        {d.updates?.length ? (
+          <section id="changes" className="grid max-w-3xl scroll-mt-24 gap-4">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Changes</h2>
+            <ol className="grid gap-2">
+              {d.updates.map((u) => (
+                <li key={u.date + u.note} className="flex gap-4 text-sm">
+                  <time dateTime={u.date} className="num w-24 flex-none text-faint">{u.date}</time>
+                  <span className="text-muted-foreground">{u.note}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         <section id="built-with" className="grid max-w-3xl scroll-mt-24 gap-4">
           <div className="grid gap-1">
             <h2 className="text-2xl font-semibold tracking-[-0.02em]">Built with</h2>
-            <p className="text-muted-foreground">Open source libraries this component stands on. Thank you to their authors.</p>
+            <p className="text-muted-foreground">The open source libraries under this component. Thank you to their authors.</p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="pane grid gap-0.5 p-1.5">
             {librariesFor(deps).map((lib) => (
               <li key={lib.name}>
                 <a
                   href={lib.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="pane group flex h-full items-start gap-3 p-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex items-center gap-3.5 rounded-[18px] px-3 py-2.5 transition-colors duration-300 hover:bg-glass-2"
                 >
-                  <span className="grid size-10 flex-none place-items-center rounded-[12px] bg-well text-sm font-bold">{lib.name.slice(0, 2)}</span>
-                  <span className="grid min-w-0 flex-1 gap-1">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <b className="font-semibold">{lib.name}</b>
-                      <span className={lib.auto ? "rounded-full bg-success-soft px-2 text-[11px] font-semibold text-success" : "rounded-full bg-well px-2 text-[11px] font-semibold text-muted-foreground"}>
-                        {lib.auto ? "Installs with it" : "Needed in your project"}
-                      </span>
-                    </span>
-                    <span className="text-sm text-muted-foreground">{lib.role}</span>
+                  <span className="well grid size-9 flex-none place-items-center rounded-[12px] text-ink">
+                    <LibraryLogo name={lib.name} />
                   </span>
-                  <ArrowUpRight className="size-4 flex-none text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span className="grid min-w-0 flex-1 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-4">
+                    <b className="font-semibold">{lib.name}</b>
+                    <span className="truncate text-sm text-muted-foreground">{lib.role}</span>
+                  </span>
+                  <span className="hidden text-xs font-semibold text-faint sm:inline">{lib.auto ? "Installs with it" : "In your project"}</span>
+                  <ArrowUpRight className="size-4 flex-none text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
                 </a>
               </li>
             ))}
@@ -183,7 +205,7 @@ export default async function ComponentPage({
             return (
               <Link
                 key={k}
-                href={`/components/${x.d.slug}`}
+                href={docPath(x.d)}
                 className={`group grid gap-0.5 rounded-[18px] p-4 shadow-[inset_0_0_0_1px_var(--op-line-2)] transition-colors duration-300 hover:bg-glass-2 ${isNext ? "text-end sm:col-start-2" : ""}`}
               >
                 <span className="text-xs font-semibold text-faint">

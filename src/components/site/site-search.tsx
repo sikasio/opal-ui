@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react";
-import { docs } from "@/lib/docs/components";
+import { docPath, docs } from "@/lib/docs/components";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ const index: Hit[] = [
   { group: "Pages", title: "Home", hint: "Landing page", href: "/" },
   { group: "Pages", title: "Installation", hint: "Set up shadcn and the Opal theme", href: "/components" },
   { group: "Pages", title: "Templates", hint: "Full dashboards", href: "/templates" },
-  ...docs.map((d) => ({ group: "Components" as const, title: d.title, hint: `${d.group}. ${d.description}`, href: `/components/${d.slug}` })),
+  ...docs.map((d) => ({ group: "Components" as const, title: d.title, hint: `${d.group}. ${d.description}`, href: docPath(d) })),
   ...templates.map((t) => ({ group: "Templates" as const, title: t.title, hint: t.description, href: t.href })),
 ];
 

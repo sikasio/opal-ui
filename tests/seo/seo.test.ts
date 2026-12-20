@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { docs } from "@/lib/docs/components";
+import { docPath, docs } from "@/lib/docs/components";
 import { DEMO_ROUTES } from "@/lib/site";
 
 describe("sitemap", () => {
@@ -11,7 +11,7 @@ describe("sitemap", () => {
   });
   it("lists every component page and the landing page", () => {
     expect(urls).toContain("https://opalui.sikasio.com/");
-    for (const d of docs) expect(urls).toContain(`https://opalui.sikasio.com/components/${d.slug}`);
+    for (const d of docs) expect(urls).toContain(`https://opalui.sikasio.com${docPath(d)}`);
   });
   it("never lists demo screens", () => {
     for (const u of urls) for (const r of DEMO_ROUTES) expect(new URL(u).pathname.startsWith(r)).toBe(false);

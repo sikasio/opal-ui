@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import { motion, useReducedMotion } from "motion/react";
 import { Check } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
@@ -27,6 +29,8 @@ export function PalettePicker({
   label?: string;
 }) {
   const reduce = useReducedMotion();
+  // Unique per instance, so two of these on one page never share a highlight.
+  const uid = useId();
   return (
     <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
       {options.map((o) => {
@@ -45,7 +49,7 @@ export function PalettePicker({
           >
             {on && (
               <motion.span
-                layoutId="palette-ring"
+                layoutId={`palette-ring-${uid}`}
                 aria-hidden
                 className="absolute inset-0 rounded-[18px] shadow-[inset_0_0_0_2px_var(--op-text)]"
                 transition={reduce ? { duration: 0 } : { duration: 0.4, ease: [0.22, 1, 0.36, 1] }}

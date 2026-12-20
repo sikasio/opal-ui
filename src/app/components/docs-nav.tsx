@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useRef, useState, type ComponentType } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   BellRinging,
   ChartBar,
@@ -24,9 +24,12 @@ import {
   type IconProps,
 } from "@phosphor-icons/react";
 import { docIcon } from "@/lib/docs/icons";
+import { docPath, type DocEntry } from "@/lib/docs/components";
+import type { Badge } from "@/lib/docs/badges";
 import { cn } from "@/lib/utils";
+import { DetailDrawer } from "@/registry/opal/detail-drawer";
 
-type Item = { slug: string; title: string; group: string };
+type Item = { slug: string; title: string; group: DocEntry["group"]; badge?: Badge };
 type NavLink = { href: string; title: string; icon?: ComponentType<IconProps>; badge?: string };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -36,6 +39,7 @@ const getStarted: NavLink[] = [
   { href: "/components", title: "Introduction", icon: House },
   { href: "/components/installation", title: "Installation", icon: DownloadSimple },
   { href: "/components/mcp", title: "MCP and AI", icon: Sparkle, badge: "New" },
+  { href: "/components/browse", title: "Browse all", icon: SquaresFour },
   { href: "/templates", title: "Templates", icon: Layout },
 ];
 
@@ -55,12 +59,18 @@ const groupIcon: Record<string, ComponentType<IconProps>> = {
 const shimmer =
   "linear-gradient(120deg, color-mix(in srgb, var(--op-sky) 55%, transparent), color-mix(in srgb, var(--op-mint) 45%, transparent) 55%, color-mix(in srgb, var(--op-coral) 50%, transparent))";
 
-export function DocsNav({ groups, items, variant = "side" }: { groups: string[]; items: Item[]; variant?: "side" | "bar" }) {
+export function DocsNav({ groups, items, variant = "side", inDrawer = false }: { groups: string[]; items: Item[]; variant?: "side" | "bar"; inDrawer?: boolean }) {
   const path = usePathname();
   const reduce = useReducedMotion();
   const [group, setGroup] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  // Keep the current page in view inside the sidebar.
+  useEffect(() => {
+    scroller.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [path]);
 
   const shown = useMemo(() => {
     const k = q.trim().toLowerCase();
@@ -68,7 +78,7 @@ export function DocsNav({ groups, items, variant = "side" }: { groups: string[];
   }, [items, group, q]);
 
   if (variant === "bar") {
-    const all: NavLink[] = [...getStarted, ...items.map((i) => ({ href: `/components/${i.slug}`, title: i.title, icon: docIcon[i.slug] }))];
+    const all: NavLink[] = [...getStarted, ...items.map((i) => ({ href: docPath(i), title: i.title, icon: docIcon[i.slug] }))];
     return (
       <nav aria-label="Docs" className="thin-scroll -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {all.map((i) => {
@@ -122,7 +132,9 @@ export function DocsNav({ groups, items, variant = "side" }: { groups: string[];
           />
         )}
         <span className="relative min-w-0 flex-1 truncate">{l.title}</span>
-        {l.badge && <span className="relative rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-primary">{l.badge}</span>}
+        {l.badge && (
+          <span className={cn("relative rounded-full px-2 py-0.5 text-xs font-semibold", l.badge === "Updated" ? "bg-info-soft text-info" : "bg-brand-soft text-primary")}>{l.badge}</span>
+        )}
       </Link>
     );
   };
@@ -135,12 +147,23 @@ export function DocsNav({ groups, items, variant = "side" }: { groups: string[];
   );
 
   const filtering = Boolean(q.trim()) || Boolean(group);
-  const visibleGroups = groups.filter((g) => shown.some((i) => i.group === g));
+  type Flat = { key: string; kind: "head"; title: string; n?: number } | { key: string; kind: "row"; link: NavLink };
+  const flat: Flat[] = [
+    ...(filtering ? [] : [{ key: "h-start", kind: "head" as const, title: "Get started" }, ...getStarted.map((l) => ({ key: l.href, kind: "row" as const, link: l }))]),
+    ...groups.flatMap((g) => {
+      const list = shown.filter((i) => i.group === g);
+      if (!list.length) return [];
+      return [
+        { key: `h-${g}`, kind: "head" as const, title: g, n: list.length },
+        ...list.map((i) => ({ key: i.slug, kind: "row" as const, link: { href: docPath(i), title: i.title, icon: docIcon[i.slug], badge: i.badge } })),
+      ];
+    }),
+  ];
 
   return (
-    <nav aria-label="Docs" className="pane grid gap-2.5 rounded-[28px] p-2.5">
+    <nav aria-label="Docs" className={cn("grid gap-2.5", inDrawer ? "" : "pane rounded-[28px] p-2.5")}>
       <Link
-        href="/components#all"
+        href="/components/browse"
         className="well flex items-center gap-2.5 rounded-[18px] px-3 py-2.5 text-sm font-semibold text-ink outline-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-[var(--op-primary)] active:scale-[0.98]"
       >
         <SquaresFour className="size-[18px] text-primary" weight="duotone" />
@@ -207,33 +230,59 @@ export function DocsNav({ groups, items, variant = "side" }: { groups: string[];
         )}
       </label>
 
-      <div className="thin-scroll grid max-h-[calc(100dvh-320px)] content-start gap-4 overflow-y-auto pb-1">
-        {!filtering && (
-          <div className="grid gap-0.5">
-            {heading("Get started")}
-            {getStarted.map(row)}
-          </div>
-        )}
-        <AnimatePresence initial={false}>
-          {visibleGroups.map((g) => {
-            const list = shown.filter((i) => i.group === g);
-            return (
+      <div ref={scroller} className={cn("thin-scroll -mx-0.5 overflow-y-auto px-0.5 pb-1", inDrawer ? "" : "max-h-[calc(100dvh-320px)]")}>
+        <LayoutGroup id="docs-list">
+          <AnimatePresence initial={false} mode="popLayout">
+            {flat.map((r) => (
               <motion.div
-                key={g}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.25, ease }}
-                className="grid gap-0.5"
+                key={r.key}
+                layout={reduce ? false : "position"}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15 } }}
+                transition={{ duration: reduce ? 0 : 0.35, ease }}
+                className={r.kind === "head" ? "pt-3 first:pt-0" : undefined}
               >
-                {heading(g, list.length)}
-                {list.map((i) => row({ href: `/components/${i.slug}`, title: i.title, icon: docIcon[i.slug] }))}
+                {r.kind === "head" ? heading(r.title, r.n) : row(r.link)}
               </motion.div>
-            );
-          })}
-        </AnimatePresence>
-        {!visibleGroups.length && <p className="px-2.5 py-6 text-center text-sm text-muted-foreground">No component matches “{q}”.</p>}
+            ))}
+          </AnimatePresence>
+        </LayoutGroup>
+        {!flat.length && <p className="px-2.5 py-6 text-center text-sm text-muted-foreground">No component matches “{q}”.</p>}
       </div>
     </nav>
+  );
+}
+
+/** On phones: a bar with the current page that opens the whole sidebar in a drawer. */
+export function DocsMenu({ groups, items }: { groups: string[]; items: Item[] }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [at, setAt] = useState(path);
+  if (at !== path) {
+    // Close after a link is chosen.
+    setAt(path);
+    setOpen(false);
+  }
+  const current = getStarted.find((l) => l.href === path)?.title ?? items.find((i) => docPath(i) === path)?.title ?? "Docs";
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={open}
+        className="pane flex w-full items-center gap-3 rounded-[20px] px-4 py-3 text-start text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--op-primary)] active:scale-[0.99]"
+      >
+        <SidebarSimple className="size-5 text-primary" weight="duotone" />
+        <span className="grid min-w-0 flex-1">
+          <span className="text-xs font-semibold text-faint">Docs</span>
+          <span className="truncate font-semibold text-ink">{current}</span>
+        </span>
+        <span className="rounded-full bg-glass-2 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-[inset_0_0_0_1px_var(--op-line)]">Menu</span>
+      </button>
+      <DetailDrawer open={open} onClose={() => setOpen(false)} side="start" size={340} title="Docs" description={`${items.length} components`}>
+        <DocsNav groups={groups} items={items} inDrawer />
+      </DetailDrawer>
+    </>
   );
 }

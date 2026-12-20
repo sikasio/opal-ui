@@ -26,7 +26,7 @@ const prompts = [
 
 export default function McpPage() {
   return (
-    <article className="grid max-w-3xl gap-10 pt-6">
+    <article className="grid max-w-4xl gap-10 pt-6">
       <header className="grid gap-4">
         <p className="text-sm font-semibold text-primary">Get started</p>
         <RiseText text="MCP and AI" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />

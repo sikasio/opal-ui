@@ -74,7 +74,7 @@ function writeTextFiles(data: ReturnType<typeof collect>) {
     `MCP server: ${SITE}/mcp (tools: list_components, get_component, get_guidelines, get_template, search, fetch).`,
     "",
   ];
-  const list = names.map((n) => `- [${titles[n]?.title ?? n}](${SITE}/components/${n}): ${titles[n]?.description ?? ""} Install: \`npx shadcn@latest add ${SITE}/r/${n}.json\``);
+  const list = names.map((n) => `- [${titles[n]?.title ?? n}](${SITE}/components/${titles[n]?.group.toLowerCase().replace(/\s+/g, "-")}/${n}): ${titles[n]?.description ?? ""} Install: \`npx shadcn@latest add ${SITE}/r/${n}.json\``);
   const llms = [
     ...intro,
     "## Docs",

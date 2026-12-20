@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 import type { Icon } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -33,6 +35,8 @@ export function SideDock({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  // Unique per instance, so two of these on one page never share a highlight.
+  const uid = useId();
   const vertical = orientation === "vertical";
   return (
     <nav
@@ -49,7 +53,7 @@ export function SideDock({
           <>
             {on && (
               <motion.span
-                layoutId="side-dock-active"
+                layoutId={`side-dock-active-${uid}`}
                 aria-hidden
                 className="absolute inset-0 rounded-full bg-white/14"
                 transition={reduce ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

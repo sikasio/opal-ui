@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight, DownloadSimple, Sparkle, Translate, Palette, Code, Layout } from "@phosphor-icons/react/dist/ssr";
 import { RiseText } from "@/registry/opal/rise-text";
 import { docs } from "@/lib/docs/components";
-import { docIcon } from "@/lib/docs/icons";
+import { badgeFor, lastChange } from "@/lib/docs/badges";
+import { ComponentCard } from "@/components/site/component-card";
 
 export const metadata = {
   title: "Introduction",
@@ -10,7 +11,6 @@ export const metadata = {
   alternates: { canonical: "/components" },
 };
 
-const order = ["Foundation", "Layout", "Data display", "Charts", "Navigation", "Inputs", "CRM", "Feedback", "Illustrations"];
 
 const facts = [
   { icon: Code, tone: "tile-sky", title: "Code you own", body: "Components are copied into your project with the shadcn CLI. Change anything." },
@@ -20,7 +20,11 @@ const facts = [
 ];
 
 export default function Introduction() {
-  const groups = order.filter((g) => docs.some((d) => d.group === g));
+  const fresh = docs
+    .map((d) => ({ d, badge: badgeFor(d), changed: lastChange(d) }))
+    .filter((x) => x.badge)
+    .sort((a, b) => b.changed.localeCompare(a.changed))
+    .slice(0, 4);
   return (
     <article className="grid max-w-3xl gap-12 pt-6">
       <header className="grid gap-4">
@@ -75,38 +79,21 @@ export default function Introduction() {
         </Link>
       </section>
 
-      <section id="all" className="grid scroll-mt-28 gap-8">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">All components</h2>
-        {groups.map((g) => (
-          <div key={g} className="grid gap-3">
-            <h3 className="text-sm font-semibold text-faint">{g}</h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {docs
-                .filter((d) => d.group === g)
-                .map((d) => {
-                  const I = docIcon[d.slug];
-                  return (
-                    <li key={d.slug}>
-                      <Link href={`/components/${d.slug}`} className="pane group flex h-full gap-3 p-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
-                        {I && (
-                          <span className="well grid size-10 flex-none place-items-center rounded-[14px] text-primary">
-                            <I className="size-5" weight="duotone" />
-                          </span>
-                        )}
-                        <span className="grid gap-0.5">
-                          <span className="flex items-center gap-2 font-semibold">
-                            {d.title}
-                            <ArrowRight className="size-3.5 text-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />
-                          </span>
-                          <span className="text-sm text-muted-foreground">{d.description}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-            </ul>
-          </div>
-        ))}
+      <section className="grid gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">New and updated</h2>
+          <Link href="/components/browse" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+            Browse all {docs.length}
+            <ArrowRight className="size-4 rtl:rotate-180" />
+          </Link>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {fresh.map(({ d, badge }, i) => (
+            <li key={d.slug}>
+              <ComponentCard d={d} badge={badge} priority={i < 2} />
+            </li>
+          ))}
+        </ul>
       </section>
     </article>
   );
