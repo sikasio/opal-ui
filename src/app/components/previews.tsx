@@ -32,8 +32,8 @@ import { NavPills } from "@/registry/opal/nav-pills";
 import { SegmentedControl } from "@/registry/opal/segmented-control";
 import { StatusDot, StatusPill } from "@/registry/opal/status-pill";
 import { DocsThemeToggle } from "./theme";
-import { toast } from "@/registry/opal/toast";
-import { FlowDiagram } from "@/registry/opal/flow-diagram";
+import { OpalToaster, toast, type ToastPosition } from "@/registry/opal/toast";
+import { FlowDiagram, type HubStyle } from "@/registry/opal/flow-diagram";
 import { ChatCircle, CheckSquareOffset, Database, EnvelopeSimpleOpen, FilePdf, Handshake, HardDrives, Lightning, Receipt, Star as StarIcon, Archive, WhatsappLogo, CloudArrowUp, ClockCounterClockwise } from "@phosphor-icons/react";
 
 function KpiPreview() {
@@ -394,20 +394,53 @@ export const previews: Record<string, () => React.ReactNode> = {
   "flow-diagram": FlowPreview,
 };
 
+function Option<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
+  return (
+    <div className="grid justify-items-center gap-1.5">
+      <span className="text-[11.5px] font-semibold text-faint">{label}</span>
+      <SegmentedControl size="sm" label={label} value={value} onChange={onChange} segments={options} />
+    </div>
+  );
+}
+
 function ToastPreview() {
+  const [position, setPosition] = useState<ToastPosition>("bottom-center");
+  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+  const id = "opal-preview";
+  const opts = { toasterId: id };
   const save = () =>
     toast.promise(new Promise((r) => setTimeout(r, 1600)), {
       loading: "Saving changes",
       success: "All changes saved",
       error: "Could not save. Try again.",
+      ...opts,
     });
   return (
-    <div className="flex flex-wrap justify-center gap-2.5">
-      <Button variant="outline" onClick={() => toast.success("Kestrel Labs moved to Won", { action: { label: "Undo", onClick: () => toast("Move undone") } })}>Success with undo</Button>
-      <Button variant="outline" onClick={() => toast.error("Payment failed", { description: "The card was declined. Ask for another card." })}>Error</Button>
-      <Button variant="outline" onClick={() => toast.warning("Offer expires in 10 minutes")}>Warning</Button>
-      <Button variant="outline" onClick={() => toast.info("3 new requests near you")}>Info</Button>
-      <Button onClick={save}>Save (loading)</Button>
+    <div className="grid justify-items-center gap-6">
+      <div className="flex flex-wrap justify-center gap-4">
+        <Option
+          label="Position"
+          value={position}
+          onChange={setPosition}
+          options={[
+            { value: "top-left", label: "Top left" },
+            { value: "top-center", label: "Top" },
+            { value: "top-right", label: "Top right" },
+            { value: "bottom-left", label: "Bottom left" },
+            { value: "bottom-center", label: "Bottom" },
+            { value: "bottom-right", label: "Bottom right" },
+          ]}
+        />
+        <Option label="Direction" value={dir} onChange={setDir} options={[{ value: "ltr", label: "LTR" }, { value: "rtl", label: "RTL" }]} />
+      </div>
+      <div className="flex flex-wrap justify-center gap-2.5">
+        <Button variant="outline" onClick={() => toast.success(dir === "rtl" ? "اتنقلت الصفقة لـ مكسوبة" : "Kestrel Labs moved to Won", { ...opts, action: { label: dir === "rtl" ? "تراجع" : "Undo", onClick: () => toast(dir === "rtl" ? "اتلغى النقل" : "Move undone", opts) } })}>Success with undo</Button>
+        <Button variant="outline" onClick={() => toast.error("Payment failed", { ...opts, description: "The card was declined. Ask for another card." })}>Error</Button>
+        <Button variant="outline" onClick={() => toast.warning("Offer expires in 10 minutes", opts)}>Warning</Button>
+        <Button variant="outline" onClick={() => toast.info("3 new requests near you", opts)}>Info</Button>
+        <Button onClick={save}>Save (loading)</Button>
+      </div>
+      <OpalToaster id={id} position={position} dir={dir} />
     </div>
   );
 }
@@ -415,10 +448,27 @@ function ToastPreview() {
 const i4 = "size-4";
 
 function FlowPreview() {
+  const [speed, setSpeed] = useState<"slow" | "normal" | "fast">("normal");
+  const [hub, setHub] = useState<HubStyle>("minimal");
+  const [lines, setLines] = useState<"solid" | "dashed">("solid");
+  const [pulse, setPulse] = useState<"on" | "off">("on");
+  const common = {
+    pulse: pulse === "on",
+    pulseDuration: { slow: 4.2, normal: 2.6, fast: 1.4 }[speed],
+    hubStyle: hub,
+    lineStyle: lines,
+  };
   return (
     <div className="grid w-full max-w-3xl gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
+        <Option label="Speed" value={speed} onChange={setSpeed} options={[{ value: "slow", label: "Slow" }, { value: "normal", label: "Normal" }, { value: "fast", label: "Fast" }]} />
+        <Option label="Hub" value={hub} onChange={setHub} options={[{ value: "minimal", label: "Minimal" }, { value: "soft", label: "Soft" }, { value: "ring", label: "Ring" }, { value: "glow", label: "Glow" }]} />
+        <Option label="Lines" value={lines} onChange={setLines} options={[{ value: "solid", label: "Solid" }, { value: "dashed", label: "Dashed" }]} />
+        <Option label="Pulse" value={pulse} onChange={setPulse} options={[{ value: "on", label: "On" }, { value: "off", label: "Off" }]} />
+      </div>
       <div className="pane grid place-items-center px-4 py-8">
         <FlowDiagram
+          {...common}
           width={640}
           height={280}
           nodes={[
@@ -439,6 +489,7 @@ function FlowPreview() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="pane grid place-items-center px-4 py-8">
           <FlowDiagram
+            {...common}
             width={320}
             height={300}
             nodes={[
@@ -458,6 +509,7 @@ function FlowPreview() {
         </div>
         <div className="pane grid place-items-center px-4 py-8">
           <FlowDiagram
+            {...common}
             width={320}
             height={300}
             nodes={[
@@ -468,7 +520,7 @@ function FlowPreview() {
             ]}
             edges={[
               { from: "req", to: "doc", tone: "var(--op-coral)" },
-              { from: "req", to: "chat", tone: "var(--op-sky)" },
+              { from: "req", to: "chat", tone: "var(--op-sky)", reverse: true },
               { from: "req", to: "rev", tone: "var(--op-lemon)", active: false },
             ]}
           />
