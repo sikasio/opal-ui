@@ -5,7 +5,7 @@
 # Opal UI
 
 **Dashboard components, softly animated.**<br/>
-Glass panes, coloured KPI tiles, charts and a drag and drop pipeline for CRM and admin apps.<br/>
+Glass panes, coloured KPI tiles, charts, a drag and drop pipeline, toasts, drawers and live flow diagrams for CRM and admin apps.<br/>
 Copy any piece into your React project with one command and make it yours.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
@@ -17,7 +17,7 @@ Copy any piece into your React project with one command and make it yours.
 **[Live site: opalui.sikasio.com](https://opalui.sikasio.com)**<br/>
 <sub>An open source project by [Sikasio](https://sikasio.com), created by [Mahmoud Omar](https://github.com/MahmoudSayed0).</sub>
 
-[Install](#install) · [Components](#components) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
+[Install](#install) · [Components](#components) · [Options](#options-you-will-use-most) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
 
 <img src="brand/screenshots/landing.jpg" alt="Opal UI landing page: 'Dashboard components, softly animated.' next to a floating opal ring" width="100%" />
 
@@ -149,6 +149,20 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | --- | --- |
 | [`flow-diagram`](src/registry/opal/flow-diagram.tsx) | Nodes joined by rounded lines, with a soft pulse travelling along each live connection. |
 
+## Options you will use most
+
+Every component takes plain props, no context or provider. A few that come up often:
+
+| Component | Props |
+| --- | --- |
+| `kpi-tile` | `tone`, `label`, `value`, `format`, `delta`, `note`, `chart` (MiniBars, Sparkline, MiniRing, Equaliser) |
+| `toast` | `<OpalToaster position="bottom-center" dir="auto" expand visibleToasts={4} duration={4000} />`, then `toast.success()`, `toast.promise()` |
+| `detail-drawer` | `side` (`start`, `end`, `left`, `right`, `top`, `bottom`), `dir`, `size`, `closeOnBackdrop` |
+| `flow-diagram` | `nodes`, `edges`, `pulseDuration` (speed), `pulseLength`, `pulseGlow`, `lineStyle`, `hubStyle`, `dir`, `onNodeClick` |
+| `confirm-dialog` | `options` (`title`, `description`, `confirmLabel`, `tone`, `reasonLabel`), `onClose` |
+
+**Right to left.** Components follow `dir="rtl"` on the page. The toast, drawer and flow diagram also take their own `dir`, so one part of a page can read the other way.
+
 <img src="brand/screenshots/components.jpg" alt="Bar chart component page with a live preview, Preview and Code tabs and the install steps" width="100%" />
 
 ### Built with
@@ -218,4 +232,6 @@ More CRM blocks are next: contacts, notes and tasks, inbox and calendar. See [RO
 
 ## License
 
-[MIT](LICENSE). Free for personal and commercial projects. Built by [Mahmoud](https://www.linkedin.com/in/mahmoudsayed0/) on the open source projects listed in [CREDITS.md](CREDITS.md).
+[MIT](LICENSE). Free for personal and commercial projects. Made by [Sikasio](https://sikasio.com), created by [Mahmoud Omar](https://www.linkedin.com/in/mahmoudsayed0/), on the open source projects listed in [CREDITS.md](CREDITS.md).
+
+If Opal saves you time, a ⭐ on the repo helps other people find it.
