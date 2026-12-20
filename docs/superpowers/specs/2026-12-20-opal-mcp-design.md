@@ -1,6 +1,6 @@
 # Opal MCP and Opal skill
 
-**Date:** 2026-12-20 · **Status:** reviewed, waiting for approval
+**Date:** 2026-12-20 · **Status:** approved 2026-12-20
 
 ## Why
 
@@ -86,11 +86,23 @@ One prompt, `build-with-opal`, that takes a short description of the page and wa
 - `llms.txt` at the site root pointing to the guidelines and the component guides, for tools that read it.
 - A short "Use with AI" section in the README.
 
+### SEO and GEO (added with the user's approval)
+
+- `src/app/sitemap.ts` and `src/app/robots.ts`: list the landing page, every component page, templates and the Use with AI page; allow search and AI crawlers (Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot); keep the demo screens (`/login`, `/dashboard`, `/orders`, `/applications`, `/providers` and the other demo routes) out with `noindex`.
+- `metadataBase` set to `https://opalui.sikasio.com` and a canonical URL on every page.
+- Component page titles and descriptions written for search, such as "React KPI Tile Component" with what it does, built from `components.ts`.
+- Open Graph and X share images: one for the site and one per component page, generated with Next's image route in the Opal style.
+- JSON-LD: `SoftwareSourceCode` for the kit (MIT, React, publisher Sikasio, author Mahmoud Omar, repo link) and `TechArticle` or similar per component page.
+- GEO: `llms.txt` (and `llms-full.txt` with every guide), clear answer-first copy at the top of each component page, and a short FAQ on the landing page (free, Next.js and Vite, RTL, how to install, use with AI) with `FAQPage` data.
+- Out of the code, for the user to do: Google Search Console and Bing Webmaster Tools with the sitemap, a listing in the shadcn registry directory and awesome lists, and a launch post. Claude drafts the text; the user posts.
+- A small MCP setup box on every component page that links to the Use with AI page.
+
 ## Decided with the user
 
 - Approach B: our own hosted server, plus a skill from the same content.
 - Keep it small and inside Opal's scope.
 - Lives at opalui.sikasio.com, under Sikasio.
+- Add SEO and GEO and the MCP setup on the site to the same plan.
 
 ## Calls made by Claude after review
 
