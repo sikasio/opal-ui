@@ -422,7 +422,7 @@ export const previews: Record<string, () => React.ReactNode> = {
 
 function Option<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
   return (
-    <div className="grid justify-items-center gap-1.5">
+    <div className="grid max-w-full flex-none justify-items-center gap-1.5">
       <span className="text-[11.5px] font-semibold text-faint">{label}</span>
       <SegmentedControl size="sm" label={label} value={value} onChange={onChange} segments={options} />
     </div>

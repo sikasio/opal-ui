@@ -44,7 +44,7 @@ export const docs: DocEntry[] = [
   { slug: "pipeline-board", title: "Pipeline board", group: "CRM", description: "A deals pipeline: drag cards between stages and the totals update." },
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
   { slug: "side-dock", title: "Side dock", group: "Navigation", description: "The dark icon rail: a light circle slides to the active item, with badges and tooltips.", updates: [{ date: "2026-12-20", note: "Two docks on one page no longer share the active highlight." }] },
-  { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts.", updates: [{ date: "2026-12-20", note: "Segments can show an icon or logo before the label." }] },
+  { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Tabs with a sliding highlight, icons and counts.", updates: [{ date: "2026-12-20", note: "The highlight fits each tab exactly, so long labels stay centred and nothing is cut." }, { date: "2026-12-20", note: "Segments can show an icon or logo before the label." }] },
   { slug: "rise-text", title: "Rise text", group: "Foundation", description: "Text whose letters rise out of a mask one after another, like the dashboard titles." },
   { slug: "palette-picker", title: "Palette picker", group: "Foundation", description: "Swatch cards to pick a colour palette, with a sliding selection ring." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },

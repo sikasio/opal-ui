@@ -41,7 +41,7 @@ If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools 
 - `rating`: Five stars filled to the value, with an optional review count.
 - `rise-text`: Text whose letters rise out of a mask one after another, like the dashboard titles.
 - `search-input`: A round search field with a clear button.
-- `segmented-control`: Equal width tabs with a sliding highlight and counts.
+- `segmented-control`: Tabs with a sliding highlight, icons and counts.
 - `side-dock`: The dark icon rail: a light circle slides to the active item, with badges and tooltips.
 - `status-pill`: Tinted labels with a dot or an icon, for badges and table cells.
 - `theme-toggle`: Light and dark switch: the new theme spreads out of the button as a soft wave.

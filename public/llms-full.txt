@@ -1098,7 +1098,7 @@ export function DealSearch() {
 
 # Segmented control (`segmented-control`)
 
-Equal width tabs with a sliding highlight and counts.
+Tabs with a sliding highlight, icons and counts.
 
 Install: `npx shadcn@latest add https://opalui.sikasio.com/r/segmented-control.json`
 

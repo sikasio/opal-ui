@@ -104,7 +104,7 @@ export default async function ComponentPage({
             <span className="text-ink">{d.title}</span>
           </nav>
           <div className="flex flex-wrap items-center gap-3">
-            <RiseText key={slug} as="h1" text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
+            <RiseText key={slug} as="h1" by="word" text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
             {badge && <span className={badge === "New" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-primary" : "rounded-full bg-info-soft px-2.5 py-0.5 text-xs font-semibold text-info"}>{badge}</span>}
           </div>
           <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">

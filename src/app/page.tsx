@@ -109,7 +109,7 @@ export default function Landing() {
                   Opal UI, free and open source
                 </p>
               </Reveal>
-              <h1 aria-label="Dashboard components, softly animated." className="-ms-[0.04em] grid text-[clamp(3rem,9.6vw,9rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
+              <h1 aria-label="Dashboard components, softly animated." className="grid text-[clamp(2.75rem,8.4vw,8rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
                 <RiseText as="span" text="Dashboard components," delay={0.2} className="block" />
                 <RiseText as="span" text="softly animated." delay={0.45} letterClassName="op-iridescent" className="block" />
               </h1>

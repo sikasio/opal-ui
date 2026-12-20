@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ export interface Segment<T extends string> {
 }
 
 /**
- * Equal width tabs in a well; the highlight slides between them.
+ * Tabs in a well; the highlight slides to the size and place of the selected tab.
  * Arrow keys move the selection and follow the reading direction.
  */
 export function SegmentedControl<T extends string>({
@@ -32,11 +32,26 @@ export function SegmentedControl<T extends string>({
   size?: "sm" | "md";
   dir?: "ltr" | "rtl";
 }) {
-  const sign = dir === "rtl" ? -1 : 1;
   const i = Math.max(0, segments.findIndex((s) => s.value === value));
+  const list = useRef<HTMLDivElement>(null);
+  // The highlight follows the real size and place of the selected tab, so long labels never push it off centre.
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const measure = () => {
+      const b = el.querySelectorAll<HTMLButtonElement>("button[role=tab]")[i];
+      if (b) setPill({ x: b.offsetLeft, w: b.offsetWidth });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [i, segments.length]);
   return (
-    <div className="noscroll -m-1.5 max-w-full overflow-x-auto p-1.5">
+    <div className="noscroll max-w-full overflow-x-auto rounded-full">
       <div
+        ref={list}
         role="tablist"
         aria-label={label}
         onKeyDown={(e) => {
@@ -48,16 +63,17 @@ export function SegmentedControl<T extends string>({
           onChange(segments[n].value);
           e.currentTarget.querySelectorAll("button")[n]?.focus();
         }}
-        className="well relative inline-grid min-w-max auto-cols-fr grid-flow-col rounded-full p-[3px]"
+        className="well relative inline-flex min-w-max rounded-full p-[3px]"
       >
-        <span className="pointer-events-none absolute inset-y-[3px] start-[3px]" style={{ width: `calc((100% - 6px) / ${segments.length})` }} aria-hidden="true">
+        {pill && (
           <motion.span
-            className="block h-full rounded-full bg-glass-3 shadow-[0_2px_8px_rgba(20,40,56,.1)] dark:bg-white/15"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-[3px] left-0 rounded-full bg-glass-3 shadow-[0_2px_8px_rgba(20,40,56,.1)] dark:bg-white/15"
             initial={false}
-            animate={{ x: `${i * 100 * sign}%` }}
+            animate={{ x: pill.x, width: pill.w }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           />
-        </span>
+        )}
         {segments.map((s) => {
           const on = s.value === value;
           return (
@@ -69,7 +85,7 @@ export function SegmentedControl<T extends string>({
               tabIndex={on ? 0 : -1}
               onClick={() => onChange(s.value)}
               className={cn(
-                "relative z-[1] inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--op-primary)]",
+                "relative z-[1] inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--op-primary)]",
                 size === "sm" ? "h-7 px-[11px] text-xs" : "h-8 px-3.5 text-[12.5px]",
                 on ? "text-ink" : "text-muted-foreground hover:text-ink",
               )}

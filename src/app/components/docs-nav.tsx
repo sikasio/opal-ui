@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   BellRinging,
@@ -66,6 +66,21 @@ export function DocsNav({ groups, items, variant = "side", inDrawer = false }: {
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const picker = useRef<HTMLDivElement>(null);
+  const [mark, setMark] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const groupIndex = group ? groups.indexOf(group) + 1 : 0;
+
+  // The group highlight measures its own button, so nothing else on the page can move it.
+  useLayoutEffect(() => {
+    const b = picker.current?.querySelectorAll<HTMLButtonElement>("button")[groupIndex];
+    if (b) setMark({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight });
+  }, [groupIndex, variant]);
+
+  // Fetch the live previews in the background, so the first component opens without waiting.
+  useEffect(() => {
+    const id = window.setTimeout(() => void import("./previews"), 300);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // Keep the current page in view inside the sidebar.
   useEffect(() => {
@@ -170,7 +185,16 @@ export function DocsNav({ groups, items, variant = "side", inDrawer = false }: {
         Browse all components
       </Link>
 
-      <div role="group" aria-label="Filter by group" className="well grid grid-cols-5 gap-1 rounded-[18px] p-1">
+      <div ref={picker} role="group" aria-label="Filter by group" className="well relative grid grid-cols-5 gap-1 rounded-[18px] p-1">
+        {mark && (
+          <motion.span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-[14px] bg-surface shadow-[0_4px_12px_-8px_rgba(20,20,50,.4),inset_0_0_0_1px_var(--op-line)]"
+            initial={false}
+            animate={{ x: mark.x, y: mark.y, width: mark.w, height: mark.h }}
+            transition={reduce ? { duration: 0 } : { duration: 0.4, ease }}
+          />
+        )}
         {[null, ...groups].map((g) => {
           const on = group === g;
           const I = (g && groupIcon[g]) || SquaresFour;
@@ -184,18 +208,10 @@ export function DocsNav({ groups, items, variant = "side", inDrawer = false }: {
               aria-pressed={on}
               onClick={() => setGroup(on ? null : g)}
               className={cn(
-                "relative grid h-9 place-items-center rounded-[14px] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[var(--op-primary)]",
+                "relative grid h-9 place-items-center rounded-[14px] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--op-primary)]",
                 on ? "text-primary" : "text-faint hover:text-ink",
               )}
             >
-              {on && (
-                <motion.span
-                  layoutId="docs-group"
-                  aria-hidden
-                  className="absolute inset-0 rounded-[14px] bg-surface shadow-[0_4px_12px_-8px_rgba(20,20,50,.4),inset_0_0_0_1px_var(--op-line)]"
-                  transition={reduce ? { duration: 0 } : { duration: 0.4, ease }}
-                />
-              )}
               <I className="relative size-[18px]" weight={on ? "fill" : "duotone"} />
             </button>
           );
