@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle, EnvelopeSimple, HourglassMedium, MagnifyingGlass, NotePencil, PaperPlaneTilt, Phone, Trophy, XCircle } from "@phosphor-icons/react";
 import { ChartPieSlice, ClipboardText, Gear, SquaresFour, UsersThree, Wrench } from "@phosphor-icons/react";
 import { ActivityFeed } from "@/registry/opal/activity-feed";
-import { DetailDrawer } from "@/registry/opal/detail-drawer";
+import { DetailDrawer, type DrawerSide } from "@/registry/opal/detail-drawer";
 import { NotificationCenter, type Notice } from "@/registry/opal/notification-center";
 import { PageHeader } from "@/registry/opal/page-header";
 import { RiseText } from "@/registry/opal/rise-text";
@@ -220,11 +220,37 @@ function DockPreview() {
 
 function DrawerPreview() {
   const [open, setOpen] = useState(false);
+  const [side, setSide] = useState<DrawerSide>("end");
+  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
   return (
-    <>
+    <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-wrap justify-center gap-3">
+        <Option<DrawerSide>
+          label="Side"
+          value={side}
+          onChange={setSide}
+          options={[
+            { value: "start", label: "Start" },
+            { value: "end", label: "End" },
+            { value: "top", label: "Top" },
+            { value: "bottom", label: "Bottom" },
+          ]}
+        />
+        <Option<"ltr" | "rtl">
+          label="Direction"
+          value={dir}
+          onChange={setDir}
+          options={[
+            { value: "ltr", label: "LTR" },
+            { value: "rtl", label: "RTL" },
+          ]}
+        />
+      </div>
       <Button onClick={() => setOpen(true)}>Open Atlas Freight</Button>
       <DetailDrawer
         open={open}
+        side={side}
+        dir={dir}
         onClose={() => setOpen(false)}
         title="Atlas Freight"
         description="Negotiation, owned by Omar Haddad"
@@ -243,7 +269,7 @@ function DrawerPreview() {
           />
         </div>
       </DetailDrawer>
-    </>
+    </div>
   );
 }
 

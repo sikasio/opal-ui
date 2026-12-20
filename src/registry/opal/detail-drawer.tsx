@@ -8,8 +8,28 @@ import { X } from "@phosphor-icons/react";
 const CALM = [0.22, 1, 0.36, 1] as const;
 const noop = () => () => {};
 
+/** Where the drawer enters from. start and end follow the reading direction. */
+export type DrawerSide = "start" | "end" | "left" | "right" | "top" | "bottom";
+
+export interface DetailDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  title: ReactNode;
+  description?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  /** Edge it slides in from. Default end (right in LTR, left in RTL). */
+  side?: DrawerSide;
+  /** Reading direction of the panel. auto follows the page. */
+  dir?: "ltr" | "rtl" | "auto";
+  /** Width for side drawers, height for top and bottom. Any CSS length. */
+  size?: number | string;
+  /** Close when the backdrop is clicked. Default true. */
+  closeOnBackdrop?: boolean;
+}
+
 /**
- * A glass panel that slides in from the side to show one record (a deal, an
+ * A glass panel that slides in from any edge to show one record (a deal, an
  * order, a person) without leaving the list. Escape or the backdrop closes it.
  */
 export function DetailDrawer({
@@ -20,20 +40,26 @@ export function DetailDrawer({
   children,
   footer,
   side = "end",
-}: {
-  open: boolean;
-  onClose: () => void;
-  title: ReactNode;
-  description?: ReactNode;
-  children: ReactNode;
-  footer?: ReactNode;
-  side?: "start" | "end";
-}) {
+  dir = "auto",
+  size,
+  closeOnBackdrop = true,
+}: DetailDrawerProps) {
   const panel = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   // True only in the browser, so the portal never renders during server rendering.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const fromRight = (side === "end") === (!mounted || document.documentElement.dir !== "rtl");
+  const rtl = dir === "auto" ? mounted && document.documentElement.dir === "rtl" : dir === "rtl";
+  const edge: "left" | "right" | "top" | "bottom" =
+    side === "start" ? (rtl ? "right" : "left") : side === "end" ? (rtl ? "left" : "right") : side;
+  const vertical = edge === "top" || edge === "bottom";
+  const length = typeof size === "number" ? `${size}px` : size;
+  const off = { left: { x: "-105%" }, right: { x: "105%" }, top: { y: "-105%" }, bottom: { y: "105%" } }[edge];
+  const place = {
+    left: "inset-y-2 left-2",
+    right: "inset-y-2 right-2",
+    top: "inset-x-2 top-2",
+    bottom: "inset-x-2 bottom-2",
+  }[edge];
 
   useEffect(() => {
     if (!open) return;
@@ -61,7 +87,7 @@ export function DetailDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            onClick={onClose}
+            onClick={closeOnBackdrop ? onClose : undefined}
           />
           <motion.div
             ref={panel}
@@ -69,10 +95,17 @@ export function DetailDrawer({
             aria-modal="true"
             aria-label={typeof title === "string" ? title : undefined}
             tabIndex={-1}
-            className={`float absolute inset-y-2 flex w-[min(460px,calc(100vw-16px))] flex-col overflow-hidden rounded-[26px] text-ink outline-none ${fromRight ? "right-2" : "left-2"}`}
-            initial={reduce ? { opacity: 0 } : { x: fromRight ? "105%" : "-105%" }}
-            animate={reduce ? { opacity: 1 } : { x: 0 }}
-            exit={reduce ? { opacity: 0 } : { x: fromRight ? "105%" : "-105%" }}
+            dir={rtl ? "rtl" : "ltr"}
+            data-side={edge}
+            className={`float absolute flex flex-col overflow-hidden rounded-[26px] text-ink outline-none ${place} ${vertical ? "mx-auto max-w-3xl" : ""}`}
+            style={
+              vertical
+                ? { height: `min(${length ?? "560px"}, calc(100dvh - 16px))` }
+                : { width: `min(${length ?? "460px"}, calc(100vw - 16px))` }
+            }
+            initial={reduce ? { opacity: 0 } : off}
+            animate={reduce ? { opacity: 1 } : { x: 0, y: 0 }}
+            exit={reduce ? { opacity: 0 } : off}
             transition={{ duration: 0.5, ease: CALM }}
           >
             <header className="flex items-start justify-between gap-4 border-b border-line px-6 pb-4 pt-5">

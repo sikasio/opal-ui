@@ -419,7 +419,7 @@
       "name": "detail-drawer",
       "type": "registry:ui",
       "title": "Detail drawer",
-      "description": "Glass panel that slides in from the side to show one record.",
+      "description": "Glass panel that slides in from any edge to show one record.",
       "dependencies": [
         "motion",
         "@phosphor-icons/react"

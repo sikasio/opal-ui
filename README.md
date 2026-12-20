@@ -88,7 +88,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | Component | What it does |
 | --- | --- |
 | [`page-header`](src/registry/opal/page-header.tsx) | A page title that rises in, with an eyebrow, description and actions. |
-| [`detail-drawer`](src/registry/opal/detail-drawer.tsx) | A glass panel that slides in from the side to show one record. |
+| [`detail-drawer`](src/registry/opal/detail-drawer.tsx) | A glass panel that slides in from any edge to show one record. |
 | [`panel`](src/registry/opal/panel.tsx) | A glass card with an optional title, description and action. |
 
 **Data display**

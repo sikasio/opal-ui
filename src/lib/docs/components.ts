@@ -12,7 +12,7 @@ export const docs: DocEntry[] = [
   { slug: "empty-state", title: "Empty state", group: "Data display", description: "What a list shows when there is nothing in it." },
   { slug: "count-up", title: "Count up", group: "Data display", description: "A number that counts up to its value." },
   { slug: "page-header", title: "Page header", group: "Layout", description: "A page title that rises in, with an eyebrow, description and actions." },
-  { slug: "detail-drawer", title: "Detail drawer", group: "Layout", description: "A glass panel that slides in from the side to show one record." },
+  { slug: "detail-drawer", title: "Detail drawer", group: "Layout", description: "A glass panel that slides in from any edge to show one record." },
   { slug: "panel", title: "Panel", group: "Layout", description: "A glass card with an optional title, description and action." },
   { slug: "avatar", title: "Avatar", group: "Data display", description: "A photo or initials on a tint from the name, and a stack of overlapping avatars." },
   { slug: "rating", title: "Rating", group: "Data display", description: "Five stars filled to the value, with an optional review count." },
