@@ -488,6 +488,40 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Dark pill toasts with a tinted icon per tone, actions and loading states.",
+      "dependencies": [
+        "sonner",
+        "@phosphor-icons/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flow-diagram",
+      "type": "registry:ui",
+      "title": "Flow diagram",
+      "description": "Nodes joined by rounded lines, with a soft pulse travelling along each live connection.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/flow-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

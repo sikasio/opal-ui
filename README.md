@@ -10,7 +10,7 @@ Copy any piece into your React project with one command and make it yours.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-7fe0d6?style=flat-square)](#install)
-[![26 components](https://img.shields.io/badge/components-26-ffd98a?style=flat-square)](#components)
+[![26 components](https://img.shields.io/badge/components-28-ffd98a?style=flat-square)](#components)
 [![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-8fd9ff?style=flat-square)](https://tailwindcss.com)
 
@@ -71,7 +71,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 
 ## Components
 
-26 components, each with a live preview, its install command and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
+28 components, each with a live preview, its install command and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
 
 **Foundation**
 
@@ -138,6 +138,13 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | --- | --- |
 | [`notification-center`](src/registry/opal/notification-center.tsx) | A bell with an unread badge that opens a panel of notices. |
 | [`confirm-dialog`](src/registry/opal/confirm-dialog.tsx) | One dialog for every confirmation, with an optional required reason. |
+| [`toast`](src/registry/opal/toast.tsx) | Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. |
+
+**Illustrations**
+
+| Component | What it does |
+| --- | --- |
+| [`flow-diagram`](src/registry/opal/flow-diagram.tsx) | Nodes joined by rounded lines, with a soft pulse travelling along each live connection. |
 
 <img src="brand/screenshots/components.jpg" alt="Bar chart component page with a live preview, Preview and Code tabs and the install steps" width="100%" />
 

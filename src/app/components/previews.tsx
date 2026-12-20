@@ -32,6 +32,9 @@ import { NavPills } from "@/registry/opal/nav-pills";
 import { SegmentedControl } from "@/registry/opal/segmented-control";
 import { StatusDot, StatusPill } from "@/registry/opal/status-pill";
 import { DocsThemeToggle } from "./theme";
+import { toast } from "@/registry/opal/toast";
+import { FlowDiagram } from "@/registry/opal/flow-diagram";
+import { ChatCircle, CheckSquareOffset, Database, EnvelopeSimpleOpen, FilePdf, Handshake, HardDrives, Lightning, Receipt, Star as StarIcon, Archive, WhatsappLogo, CloudArrowUp, ClockCounterClockwise } from "@phosphor-icons/react";
 
 function KpiPreview() {
   return (
@@ -387,7 +390,93 @@ export const previews: Record<string, () => React.ReactNode> = {
     </div>
   ),
   "confirm-dialog": ConfirmPreview,
+  toast: ToastPreview,
+  "flow-diagram": FlowPreview,
 };
+
+function ToastPreview() {
+  const save = () =>
+    toast.promise(new Promise((r) => setTimeout(r, 1600)), {
+      loading: "Saving changes",
+      success: "All changes saved",
+      error: "Could not save. Try again.",
+    });
+  return (
+    <div className="flex flex-wrap justify-center gap-2.5">
+      <Button variant="outline" onClick={() => toast.success("Kestrel Labs moved to Won", { action: { label: "Undo", onClick: () => toast("Move undone") } })}>Success with undo</Button>
+      <Button variant="outline" onClick={() => toast.error("Payment failed", { description: "The card was declined. Ask for another card." })}>Error</Button>
+      <Button variant="outline" onClick={() => toast.warning("Offer expires in 10 minutes")}>Warning</Button>
+      <Button variant="outline" onClick={() => toast.info("3 new requests near you")}>Info</Button>
+      <Button onClick={save}>Save (loading)</Button>
+    </div>
+  );
+}
+
+const i4 = "size-4";
+
+function FlowPreview() {
+  return (
+    <div className="grid w-full max-w-3xl gap-4">
+      <div className="pane grid place-items-center px-4 py-8">
+        <FlowDiagram
+          width={640}
+          height={280}
+          nodes={[
+            { id: "paid", x: 92, y: 140, label: "Payment received", sublabel: "Order #4821", icon: <Receipt className={i4} weight="bold" />, tone: "var(--op-mint)" },
+            { id: "hub", x: 300, y: 140, kind: "hub", label: "Automation", icon: <Lightning className="size-5" weight="fill" />, tone: "var(--op-primary)" },
+            { id: "wa", x: 520, y: 52, label: "WhatsApp", sublabel: "Customer receipt", icon: <WhatsappLogo className={i4} weight="bold" />, tone: "var(--op-mint)" },
+            { id: "mail", x: 520, y: 140, label: "Email", sublabel: "Invoice PDF", icon: <EnvelopeSimpleOpen className={i4} weight="bold" />, tone: "var(--op-sky)" },
+            { id: "crm", x: 520, y: 228, label: "CRM", sublabel: "Deal marked paid", icon: <Handshake className={i4} weight="bold" />, tone: "var(--op-coral)" },
+          ]}
+          edges={[
+            { from: "paid", to: "hub" },
+            { from: "hub", to: "wa", tone: "var(--op-mint)" },
+            { from: "hub", to: "mail", tone: "var(--op-sky)" },
+            { from: "hub", to: "crm", tone: "var(--op-coral)" },
+          ]}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="pane grid place-items-center px-4 py-8">
+          <FlowDiagram
+            width={320}
+            height={300}
+            nodes={[
+              { id: "db", x: 160, y: 40, label: "Data source", sublabel: "PostgreSQL", icon: <Database className={i4} weight="bold" />, tone: "var(--op-sky)" },
+              { id: "hub", x: 160, y: 150, kind: "hub", label: "Sync", icon: <ClockCounterClockwise className="size-5" weight="bold" />, tone: "var(--op-primary)" },
+              { id: "cache", x: 52, y: 260, label: "Cache", icon: <HardDrives className={i4} weight="bold" />, tone: "var(--op-mint)" },
+              { id: "cdn", x: 160, y: 260, label: "CDN", icon: <CloudArrowUp className={i4} weight="bold" />, tone: "var(--op-primary)" },
+              { id: "bak", x: 268, y: 260, label: "Backup", icon: <Archive className={i4} weight="bold" />, tone: "var(--op-lemon)" },
+            ]}
+            edges={[
+              { from: "db", to: "hub", tone: "var(--op-sky)" },
+              { from: "hub", to: "cache", tone: "var(--op-mint)" },
+              { from: "hub", to: "cdn" },
+              { from: "hub", to: "bak", tone: "var(--op-lemon)" },
+            ]}
+          />
+        </div>
+        <div className="pane grid place-items-center px-4 py-8">
+          <FlowDiagram
+            width={320}
+            height={300}
+            nodes={[
+              { id: "req", x: 70, y: 150, label: "Request", sublabel: "Plumbing", icon: <CheckSquareOffset className={i4} weight="bold" />, tone: "var(--op-primary)" },
+              { id: "doc", x: 240, y: 70, kind: "card", label: "Quote", badge: "PDF", icon: <FilePdf className="size-3.5" weight="bold" />, tone: "var(--op-coral)" },
+              { id: "chat", x: 240, y: 200, label: "Chat", icon: <ChatCircle className={i4} weight="bold" />, tone: "var(--op-sky)" },
+              { id: "rev", x: 240, y: 268, label: "Review", icon: <StarIcon className={i4} weight="fill" />, tone: "var(--op-lemon)", meta: "4.9" },
+            ]}
+            edges={[
+              { from: "req", to: "doc", tone: "var(--op-coral)" },
+              { from: "req", to: "chat", tone: "var(--op-sky)" },
+              { from: "req", to: "rev", tone: "var(--op-lemon)", active: false },
+            ]}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Preview({ slug }: { slug: string }) {
   const P = previews[slug];

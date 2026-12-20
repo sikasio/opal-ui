@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Tajawal, Urbanist } from "next/font/google";
-import { Toaster } from "@/components/ui/sonner";
+import { OpalToaster as Toaster } from "@/registry/opal/toast";
 import { I18nProvider } from "@/lib/i18n/client";
 import { AppearanceProvider } from "@/lib/appearance-client";
 import { getAppearance, getI18n } from "@/lib/i18n/server";

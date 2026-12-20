@@ -25,6 +25,8 @@ import {
   SquareSplitHorizontal,
   Tag,
   Tray,
+  ChatCircleDots,
+  FlowArrow,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import type { DocEntry } from "./components";
@@ -58,6 +60,8 @@ export const docIcon: Record<string, Icon> = {
   gauge: Gauge,
   "search-input": MagnifyingGlass,
   "pipeline-board": Kanban,
+  toast: ChatCircleDots,
+  "flow-diagram": FlowArrow,
 };
 
 /** Each group gets one of the palette's tile colours, so it follows the palette. */
@@ -71,4 +75,5 @@ export const groupTone: Record<DocEntry["group"] | "Getting started", string> = 
   Navigation: "var(--op-mint)",
   Foundation: "var(--op-lemon)",
   Feedback: "var(--op-coral)",
+  Illustrations: "var(--op-sky)",
 };

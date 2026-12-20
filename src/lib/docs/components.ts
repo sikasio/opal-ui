@@ -3,7 +3,7 @@ export interface DocEntry {
   slug: string;
   title: string;
   description: string;
-  group: "Foundation" | "Layout" | "Data display" | "Charts" | "Navigation" | "Inputs" | "CRM" | "Feedback";
+  group: "Foundation" | "Layout" | "Data display" | "Charts" | "Navigation" | "Inputs" | "CRM" | "Feedback" | "Illustrations";
 }
 
 export const docs: DocEntry[] = [
@@ -32,6 +32,8 @@ export const docs: DocEntry[] = [
   { slug: "palette-picker", title: "Palette picker", group: "Foundation", description: "Swatch cards to pick a colour palette, with a sliding selection ring." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },
   { slug: "notification-center", title: "Notification center", group: "Feedback", description: "A bell with an unread badge that opens a panel of notices." },
+  { slug: "toast", title: "Toast", group: "Feedback", description: "Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states." },
+  { slug: "flow-diagram", title: "Flow diagram", group: "Illustrations", description: "Nodes joined by rounded lines, with a soft pulse travelling along each live connection." },
   { slug: "confirm-dialog", title: "Confirm dialog", group: "Feedback", description: "One dialog for every confirmation, with an optional required reason." },
 ];
 
