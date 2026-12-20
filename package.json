@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ai": "node scripts/build-ai.mts",
+    "prebuild": "node scripts/build-ai.mts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
