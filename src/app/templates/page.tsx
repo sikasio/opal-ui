@@ -8,7 +8,8 @@ import { templates } from "@/lib/templates";
 import { RiseText } from "@/registry/opal/rise-text";
 
 export const metadata = {
-  title: "Templates | Opal UI",
+  title: "Dashboard templates",
+  alternates: { canonical: "/templates" },
   description: "Full dashboards built with Opal UI components. Open one live or copy its code.",
 };
 

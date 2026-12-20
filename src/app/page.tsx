@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND, SITE_URL, author, jsonLd, publisher } from "@/lib/site";
 import { ArrowRight, ArrowUpRight, CaretDown, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import { OpalMark } from "@/components/admin/logo";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -13,8 +14,32 @@ import { templates } from "@/lib/templates";
 import { RiseText } from "@/registry/opal/rise-text";
 
 export const metadata = {
-  title: { absolute: "Opal UI: dashboard components for CRM and admin apps" },
-  description: "Open source React components for CRM and admin dashboards: KPI tiles, charts, a pipeline board, notifications and full templates. Copy them in with the shadcn CLI.",
+  title: { absolute: "Opal UI by Sikasio: React dashboard components for CRM and admin apps" },
+  description:
+    "Opal UI by Sikasio is a free, open source kit of React components for CRM and admin dashboards: KPI tiles, charts, data tables, a pipeline board, toasts, drawers and flow diagrams. Copy them in with the shadcn CLI.",
+  alternates: { canonical: "/" },
+};
+
+const siteLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Opal UI",
+      alternateName: "Opal UI by Sikasio",
+      description: "Free, open source React components for CRM and admin dashboards, installed with the shadcn CLI.",
+      url: SITE_URL,
+      codeRepository: "https://github.com/sikasio/opal-ui",
+      programmingLanguage: ["TypeScript", "React"],
+      runtimePlatform: "React 19, Tailwind CSS 4",
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      keywords: "React components, shadcn registry, dashboard, CRM, admin, Tailwind CSS, RTL",
+      publisher,
+      author,
+    },
+    { "@type": "WebSite", name: BRAND, url: SITE_URL, publisher },
+  ],
 };
 
 const install = `npx shadcn@latest add ${REGISTRY_URL}/kpi-tile.json`;
@@ -61,6 +86,7 @@ export default function Landing() {
   ];
   return (
     <div className="flex min-h-dvh flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteLd)} />
       <SmoothScroll />
       <SiteHeader />
       <main id="main" className="flex-1">

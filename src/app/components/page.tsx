@@ -4,7 +4,11 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { docs, REGISTRY_URL } from "@/lib/docs/components";
 import { CodeBlock } from "./code-block";
 
-export const metadata = { title: "Components" };
+export const metadata = {
+  title: "React dashboard components",
+  description: "Every Opal UI component with a live preview, its props and a one line install: KPI tiles, charts, tables, pipeline board, toasts, drawers and flow diagrams.",
+  alternates: { canonical: "/components" },
+};
 
 export default function DocsHome() {
   return (

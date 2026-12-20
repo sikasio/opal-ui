@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { librariesFor } from "@/lib/docs/libraries";
 import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { SITE_URL, author, jsonLd, publisher } from "@/lib/site";
 import { CodeBlock } from "../code-block";
 import { Preview } from "../previews";
 import { Stage } from "../stage";
@@ -48,7 +49,11 @@ export async function generateMetadata({
 }: PageProps<"/components/[slug]">) {
   const { slug } = await params;
   const d = docs.find((x) => x.slug === slug);
-  return d ? { title: d.title, description: d.description } : {};
+  if (!d) return {};
+  const title = `React ${d.title} Component`;
+  const description = `${d.description} Free and open source from Opal UI by Sikasio. Copy it into your project with the shadcn CLI.`;
+  const url = `/components/${d.slug}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title: `${title} | Opal UI`, description, url, type: "article" }, twitter: { title: `${title} | Opal UI`, description } };
 }
 
 export default async function ComponentPage({
@@ -64,6 +69,21 @@ export default async function ComponentPage({
   const next = docs[i + 1];
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: `React ${d.title} Component`,
+          description: d.description,
+          url: `${SITE_URL}/components/${d.slug}`,
+          isPartOf: { "@type": "SoftwareSourceCode", name: "Opal UI", url: SITE_URL, codeRepository: REPO_URL },
+          about: d.title,
+          proficiencyLevel: "Beginner",
+          publisher,
+          author,
+        })}
+      />
       <article className="grid min-w-0 gap-10 pb-8 pt-6">
         <header className="grid gap-3">
           <nav

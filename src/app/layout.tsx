@@ -4,6 +4,7 @@ import { OpalToaster as Toaster } from "@/registry/opal/toast";
 import { I18nProvider } from "@/lib/i18n/client";
 import { AppearanceProvider } from "@/lib/appearance-client";
 import { getAppearance, getI18n } from "@/lib/i18n/server";
+import { BRAND, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Reads the language cookie (and later the admin session) on every request.
@@ -21,14 +22,23 @@ const urbanist = Urbanist({
   weight: ["400", "500", "600", "700"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return {
-    title: { default: `${t.meta.title} | ${t.meta.brand}`, template: `%s | ${t.meta.brand}` },
-    description: t.meta.description,
-    robots: { index: false, follow: false },
-  };
-}
+const DESCRIPTION =
+  "Opal UI by Sikasio: free, open source React components for CRM and admin dashboards. KPI tiles, charts, data tables, a pipeline board, toasts, drawers and flow diagrams, copied in with the shadcn CLI.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${BRAND}: React dashboard components`, template: "%s | Opal UI" },
+  description: DESCRIPTION,
+  applicationName: "Opal UI",
+  authors: [{ name: "Mahmoud Omar", url: "https://github.com/MahmoudSayed0" }],
+  creator: "Sikasio",
+  publisher: "Sikasio",
+  keywords: ["Opal UI", "Sikasio", "React components", "shadcn registry", "dashboard components", "CRM components", "admin dashboard", "Tailwind CSS", "Next.js", "RTL"],
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: BRAND, url: SITE_URL, title: `${BRAND}: React dashboard components`, description: DESCRIPTION, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: `${BRAND}: React dashboard components`, description: DESCRIPTION },
+};
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { locale, t, dir } = await getI18n();
