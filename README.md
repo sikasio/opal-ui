@@ -14,7 +14,8 @@ Copy any piece into your React project with one command and make it yours.
 [![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-8fd9ff?style=flat-square)](https://tailwindcss.com)
 
-**[Live site: opalui.vercel.app](https://opalui.vercel.app)**
+**[Live site: opalui.sikasio.com](https://opalui.sikasio.com)**<br/>
+<sub>An open source project by [Sikasio](https://sikasio.com), created by [Mahmoud Omar](https://github.com/MahmoudSayed0).</sub>
 
 [Install](#install) · [Components](#components) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
 
@@ -43,7 +44,7 @@ npx shadcn@latest init
 **2. Add the Opal theme** and import it after Tailwind
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/main/public/r/opal-theme.json
+npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json
 ```
 
 ```css
@@ -60,7 +61,7 @@ npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/ma
 **3. Add any component**
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/main/public/r/kpi-tile.json
+npx shadcn@latest add https://opalui.sikasio.com/r/kpi-tile.json
 ```
 
 ```tsx
@@ -193,7 +194,7 @@ Two extra classes come with the theme: `.op-iridescent` (the drifting opal sheen
 ## Run locally
 
 ```bash
-git clone https://github.com/MahmoudSayed0/opal-ui.git
+git clone https://github.com/sikasio/opal-ui.git
 cd opal-ui
 npm install
 npm run dev

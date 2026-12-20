@@ -39,5 +39,5 @@ export const docs: DocEntry[] = [
 
 /** Where the built registry files are served. Raw GitHub works as soon as the repo is pushed. */
 export const REGISTRY_URL =
-  process.env.NEXT_PUBLIC_REGISTRY_URL ?? "https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/main/public/r";
-export const REPO_URL = "https://github.com/MahmoudSayed0/opal-ui";
+  process.env.NEXT_PUBLIC_REGISTRY_URL ?? "https://opalui.sikasio.com/r";
+export const REPO_URL = "https://github.com/sikasio/opal-ui";

@@ -5,7 +5,7 @@ export async function getStars(): Promise<number | null> {
   "use cache";
   cacheLife("hours");
   try {
-    const res = await fetch("https://api.github.com/repos/MahmoudSayed0/opal-ui", {
+    const res = await fetch("https://api.github.com/repos/sikasio/opal-ui", {
       headers: { Accept: "application/vnd.github+json" },
     });
     if (!res.ok) return null;

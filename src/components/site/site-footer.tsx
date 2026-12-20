@@ -4,6 +4,7 @@ import { OpalMark } from "@/components/admin/logo";
 import { REPO_URL } from "@/lib/docs/components";
 
 const LINKEDIN = "https://www.linkedin.com/in/mahmoudsayed0/";
+const SIKASIO = "https://sikasio.com";
 
 /** Site footer: brand and license, who built it, and the main links. */
 export function SiteFooter() {
@@ -19,6 +20,10 @@ export function SiteFooter() {
             <a href={LINKEDIN} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-current">
               Mahmoud
               <LinkedinLogo className="size-4" weight="fill" />
+            </a>{" "}
+            at{" "}
+            <a href={SIKASIO} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-current">
+              Sikasio
             </a>
             . Source on{" "}
             <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-current">
