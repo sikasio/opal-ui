@@ -24,12 +24,16 @@ export interface ConfirmOptions {
 export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | null; onClose: () => void }) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
-
-  const close = () => {
+  // Keep the last options while the dialog animates out, so its text and buttons
+  // fade away together instead of going blank first. A new set resets the field.
+  const [shown, setShown] = useState(options);
+  if (options && options !== shown) {
+    setShown(options);
     setReason("");
     setError(null);
-    onClose();
-  };
+  }
+  const o = options ?? shown;
+
   const submit = () => {
     if (!options) return;
     if (options.reasonLabel && reason.trim().length < 3) {
@@ -37,20 +41,20 @@ export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | 
       return;
     }
     options.onConfirm(reason.trim());
-    close();
+    onClose();
   };
 
   return (
-    <Dialog open={!!options} onOpenChange={(open) => !open && close()}>
-      <DialogContent className="gap-6 rounded-2xl p-6 sm:max-w-md">
+    <Dialog open={!!options} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="gap-6 rounded-2xl p-6 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:duration-200 sm:max-w-md">
         <DialogHeader className="gap-1 text-start">
-          <DialogTitle className="text-xl font-semibold text-ink">{options?.title}</DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">{options?.description}</DialogDescription>
+          <DialogTitle className="text-xl font-semibold text-ink">{o?.title}</DialogTitle>
+          <DialogDescription className="text-sm text-muted-foreground">{o?.description}</DialogDescription>
         </DialogHeader>
-        {options?.reasonLabel && (
+        {o?.reasonLabel && (
           <div className="flex flex-col gap-2">
             <label htmlFor="opal-confirm-reason" className="text-sm font-medium text-ink">
-              {options.reasonLabel}
+              {o.reasonLabel}
             </label>
             <textarea
               id="opal-confirm-reason"
@@ -60,7 +64,7 @@ export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | 
                 setReason(e.target.value);
                 if (error) setError(null);
               }}
-              placeholder={options.reasonPlaceholder}
+              placeholder={o.reasonPlaceholder}
               aria-invalid={!!error}
               className="w-full resize-none rounded-[14px] border-0 bg-glass-2 px-3.5 py-2.5 text-[13.5px] shadow-[inset_0_0_0_1px_var(--op-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--op-text)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--op-down)]"
             />
@@ -68,11 +72,11 @@ export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | 
           </div>
         )}
         <div className="flex flex-wrap justify-end gap-2">
-          <Button variant="ghost" onClick={close}>
-            {options?.cancelLabel ?? "Cancel"}
+          <Button variant="ghost" onClick={onClose}>
+            {o?.cancelLabel ?? "Cancel"}
           </Button>
-          <Button variant={options?.tone === "danger" ? "destructive" : "default"} onClick={submit}>
-            {options?.confirmLabel}
+          <Button variant={o?.tone === "danger" ? "destructive" : "default"} onClick={submit}>
+            {o?.confirmLabel}
           </Button>
         </div>
       </DialogContent>

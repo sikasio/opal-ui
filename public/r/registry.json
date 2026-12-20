@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "opal",
-  "homepage": "https://github.com/MahmoudSayed0/opal-ui",
+  "homepage": "https://opalui.vercel.app",
   "items": [
     {
       "name": "opal-theme",

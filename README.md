@@ -10,9 +10,11 @@ Copy any piece into your React project with one command and make it yours.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-7fe0d6?style=flat-square)](#install)
-[![26 components](https://img.shields.io/badge/components-28-ffd98a?style=flat-square)](#components)
+[![28 components](https://img.shields.io/badge/components-28-ffd98a?style=flat-square)](#components)
 [![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-8fd9ff?style=flat-square)](https://tailwindcss.com)
+
+**[Live site: opalui.vercel.app](https://opalui.vercel.app)**
 
 [Install](#install) · [Components](#components) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
 
