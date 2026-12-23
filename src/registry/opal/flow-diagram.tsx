@@ -25,7 +25,7 @@ export interface FlowNode {
   meta?: ReactNode;
   /** A small tag on a card, such as "PDF". */
   badge?: ReactNode;
-  /** Text colour on the tone (icon chip, count, badge). Default a dark ink, for soft tones; use white on deep tones. */
+  /** Text colour on the tone (icon chip, count, badge). Default a dark shade of the tone, or a light one when the tone is dark. */
   ink?: string;
 }
 
@@ -97,8 +97,8 @@ function elbow(x1: number, y1: number, x2: number, y2: number, axis: "x" | "y", 
   return `M ${x1} ${y1} V ${my - sy * r} Q ${x1} ${my} ${x1 + sx * r} ${my} H ${x2 - sx * r} Q ${x2} ${my} ${x2} ${my + sy * r} V ${y2}`;
 }
 
-/** Palette tones are soft tile colours: chips sit on the tone with dark ink, lines use a deeper mix. */
-const INK = "#14202a";
+/** Palette tones are soft tile colours: chips sit on the tone with a shade of it, lines use a deeper mix. */
+const inkOn = (tone: string) => `oklch(from ${tone} calc(0.34 + 0.6 * clamp(0, (0.6 - l) * 1000, 1)) min(c * 1.4, 0.11) h / 1)`;
 const deep = (tone: string) => `color-mix(in oklab, ${tone} 75%, var(--op-text))`;
 const tint = (tone: string, pct: number) => `color-mix(in oklab, ${tone} ${pct}%, transparent)`;
 
@@ -146,7 +146,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
         </span>
         {node.sublabel && <span className="text-[11px] text-faint">{node.sublabel}</span>}
         {node.badge && (
-          <span className="absolute -bottom-2 -end-2 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold" style={{ background: tone, color: node.ink ?? INK }}>
+          <span className="absolute -bottom-2 -end-2 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold" style={{ background: tone, color: node.ink ?? inkOn(tone) }}>
             {node.badge}
           </span>
         )}
@@ -156,7 +156,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
   return (
     <span className="flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface ps-1.5 pe-3.5 text-start shadow-[var(--op-shadow)]">
       {node.icon && (
-        <span className="grid size-7 place-items-center rounded-full" style={{ background: tone, color: node.ink ?? INK }}>
+        <span className="grid size-7 place-items-center rounded-full" style={{ background: tone, color: node.ink ?? inkOn(tone) }}>
           {node.icon}
         </span>
       )}
@@ -165,7 +165,7 @@ function NodeBody({ node, hubStyle, reduce }: { node: FlowNode; hubStyle: HubSty
         {node.sublabel && <span className="text-[11px] text-faint">{node.sublabel}</span>}
       </span>
       {node.meta != null && (
-        <span className="ms-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums" style={{ background: tone, color: node.ink ?? INK }}>
+        <span className="ms-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums" style={{ background: tone, color: node.ink ?? inkOn(tone) }}>
           {node.meta}
         </span>
       )}

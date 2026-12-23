@@ -77,7 +77,7 @@ export function SalesDashboard() {
               onReadAll={() => setNotices((xs) => xs.map((x) => ({ ...x, read: true })))}
             />
             <DocsThemeToggle />
-            <Avatar name="Salma Ibrahim" />
+            <Avatar name="Shahd Ibrahim" />
           </div>
         </div>
       </header>
@@ -86,7 +86,7 @@ export function SalesDashboard() {
         <section className="flex flex-wrap items-end justify-between gap-4">
           <div className="grid gap-1.5">
             <p className="text-sm text-muted-foreground">Tuesday, December 8</p>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em]">Good morning, Salma</h1>
+            <h1 className="text-4xl font-semibold tracking-[-0.03em]">Good morning, Shahd</h1>
             <p className="text-muted-foreground">7 deals need you today, and Merit Bank is waiting on pricing.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

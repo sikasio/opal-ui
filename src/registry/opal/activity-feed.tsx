@@ -13,6 +13,9 @@ export interface ActivityItem {
   time: string;
 }
 
+/** Icon colour for a tinted dot: a dark shade of the same hue, or a light one when the tone itself is dark. */
+const inkOn = (tone: string) => `oklch(from ${tone} calc(0.34 + 0.6 * clamp(0, (0.6 - l) * 1000, 1)) min(c * 1.4, 0.11) h / 1)`;
+
 /** A vertical timeline of recent events: calls, emails, deals moved, notes. */
 export function ActivityFeed({ items }: { items: ActivityItem[] }) {
   const reduce = useReducedMotion();
@@ -28,7 +31,7 @@ export function ActivityFeed({ items }: { items: ActivityItem[] }) {
         >
           <span
             className="relative z-[1] grid size-9 flex-none place-items-center rounded-full text-ink ring-4 ring-[var(--op-bg)]"
-            style={{ background: it.tone ?? "var(--op-primary-soft)" }}
+            style={it.tone ? { background: it.tone, color: inkOn(it.tone) } : { background: "var(--op-primary-soft)" }}
           >
             {it.icon}
           </span>

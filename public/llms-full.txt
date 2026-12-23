@@ -685,7 +685,7 @@ Charts of numbers over time.
 | `onNodeClick` | `(node) => void` |  | Makes nodes buttons |
 | `dir` | `"ltr" \| "rtl"` |  | `rtl` mirrors the layout |
 
-`FlowNode`: `id`, `x`, `y`, `label`, `sublabel?`, `icon?`, `tone?` (CSS colour), `kind?` (`"pill" | "hub" | "card"`), `meta?` (count chip), `badge?`, `ink?` (text colour on the tone). `FlowEdge`: `from`, `to`, `tone?`, `active?`, `reverse?`, `axis?`.
+`FlowNode`: `id`, `x`, `y`, `label`, `sublabel?`, `icon?`, `tone?` (CSS colour), `kind?` (`"pill" | "hub" | "card"`), `meta?` (count chip), `badge?`, `ink?` (text colour on the tone; by default a dark shade of it, or a light one on dark tones). `FlowEdge`: `from`, `to`, `tone?`, `active?`, `reverse?`, `axis?`.
 
 ## Example
 
@@ -717,7 +717,7 @@ Pass `dir="rtl"`. It does not follow the page. Keep the same `x` values; they ar
 ## Do and don't
 
 - Do set `active` only on lines that have something moving.
-- Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
+- Do leave `ink` out unless you need one exact colour: it follows the tone and stays readable.
 - Don't light up every line; when everything moves, nothing stands out.
 
 # Gauge (`gauge`)

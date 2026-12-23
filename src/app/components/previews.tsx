@@ -133,7 +133,7 @@ function ConfirmPreview({ t, dir }: PreviewProps) {
 }
 
 const deals = (t: Say) => [
-  { id: "d1", company: t("Northwind Clinics", "عيادات نورث ويند"), owner: t("Salma Ibrahim", "سلمى إبراهيم"), stage: t("Proposal", "عرض سعر"), tone: "info" as const, value: 18400, close: t("Dec 19", "19 ديسمبر"), at: 19 },
+  { id: "d1", company: t("Northwind Clinics", "عيادات نورث ويند"), owner: t("Shahd Ibrahim", "شهد إبراهيم"), stage: t("Proposal", "عرض سعر"), tone: "info" as const, value: 18400, close: t("Dec 19", "19 ديسمبر"), at: 19 },
   { id: "d2", company: t("Atlas Freight", "أطلس للشحن"), owner: t("Omar Haddad", "عمر حداد"), stage: t("Negotiation", "تفاوض"), tone: "warning" as const, value: 42750, close: t("Dec 23", "23 ديسمبر"), at: 23 },
   { id: "d3", company: t("Bloom Dental", "بلوم لطب الأسنان"), owner: t("Lina Farouk", "لينا فاروق"), stage: t("Qualified", "مؤهلة"), tone: "info" as const, value: 9300, close: t("Jan 08", "8 يناير"), at: 39 },
   { id: "d4", company: t("Kestrel Labs", "معامل كيستريل"), owner: t("Youssef Nabil", "يوسف نبيل"), stage: t("Won", "مكسوبة"), tone: "success" as const, value: 27100, close: t("Dec 02", "2 ديسمبر"), at: 2 },
@@ -301,7 +301,7 @@ export const previews: Record<string, (p: PreviewProps) => ReactNode> = {
   "palette-picker": PalettePreview,
   "rise-text": ({ t }) => (
     <div className="grid justify-items-center gap-4 text-center">
-      <RiseText text={t("Good morning, Salma", "صباح الخير يا سلمى")} className="text-5xl font-semibold tracking-[-0.03em]" />
+      <RiseText text={t("Good morning, Shahd", "صباح الخير يا شهد")} className="text-5xl font-semibold tracking-[-0.03em]" />
       <RiseText as="p" by="word" delay={0.4} text={t("Seven deals need you today.", "سبع صفقات تحتاجك اليوم.")} className="text-lg text-muted-foreground" />
     </div>
   ),
@@ -309,7 +309,7 @@ export const previews: Record<string, (p: PreviewProps) => ReactNode> = {
     <div className="w-full max-w-3xl">
       <PageHeader
         eyebrow={t("Tuesday, December 8", "الثلاثاء 8 ديسمبر")}
-        title={t("Good morning, Salma", "صباح الخير يا سلمى")}
+        title={t("Good morning, Shahd", "صباح الخير يا شهد")}
         description={t("7 deals need you today, and Merit Bank is waiting on pricing.", "7 صفقات تحتاجك اليوم، وبنك ميريت ينتظر السعر.")}
         actions={<><Button variant="outline">{t("Export", "تصدير")}</Button><Button>{t("New deal", "صفقة جديدة")}</Button></>}
       />
@@ -323,11 +323,11 @@ export const previews: Record<string, (p: PreviewProps) => ReactNode> = {
   avatar: ({ t }) => (
     <div className="grid justify-items-center gap-6">
       <div className="flex items-center gap-3">
-        <Avatar name={t("Salma Ibrahim", "سلمى إبراهيم")} size="lg" />
+        <Avatar name={t("Shahd Ibrahim", "شهد إبراهيم")} size="lg" />
         <Avatar name={t("Omar Haddad", "عمر حداد")} />
         <Avatar name={t("Lina Farouk", "لينا فاروق")} size="sm" />
       </div>
-      <AvatarStack names={[t("Salma Ibrahim", "سلمى إبراهيم"), t("Omar Haddad", "عمر حداد"), t("Lina Farouk", "لينا فاروق"), t("Youssef Nabil", "يوسف نبيل"), t("Dina Samir", "دينا سمير"), t("Karim Adel", "كريم عادل")]} size="md" />
+      <AvatarStack names={[t("Shahd Ibrahim", "شهد إبراهيم"), t("Omar Haddad", "عمر حداد"), t("Lina Farouk", "لينا فاروق"), t("Youssef Nabil", "يوسف نبيل"), t("Dina Samir", "دينا سمير"), t("Karim Adel", "كريم عادل")]} size="md" />
     </div>
   ),
   rating: ({ t }) => (

@@ -18,6 +18,9 @@ export interface Notice {
 
 const CALM = [0.22, 1, 0.36, 1] as const;
 
+/** Icon colour for a tinted dot: a dark shade of the same hue, or a light one when the tone itself is dark. */
+const inkOn = (tone: string) => `oklch(from ${tone} calc(0.34 + 0.6 * clamp(0, (0.6 - l) * 1000, 1)) min(c * 1.4, 0.11) h / 1)`;
+
 /**
  * A bell with an unread badge that opens a panel of notices. Click a notice to
  * mark it read, or mark them all at once. Closes on Escape or a click outside.
@@ -128,7 +131,7 @@ export function NotificationCenter({
                       className="flex w-full items-start gap-3 rounded-[14px] p-2.5 text-start transition-colors hover:bg-well"
                     >
                       {n.icon && (
-                        <span className="grid size-9 flex-none place-items-center rounded-full text-ink" style={{ background: n.tone ?? "var(--op-primary-soft)" }}>
+                        <span className="grid size-9 flex-none place-items-center rounded-full text-ink" style={n.tone ? { background: n.tone, color: inkOn(n.tone) } : { background: "var(--op-primary-soft)" }}>
                           {n.icon}
                         </span>
                       )}

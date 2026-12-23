@@ -1,6 +1,6 @@
 /** Sample data for the Sales CRM template. Replace with your own. */
 
-export const team = ["Salma Ibrahim", "Omar Haddad", "Lina Farouk", "Youssef Nabil", "Dina Samir", "Karim Adel", "Nour Mansour"];
+export const team = ["Shahd Ibrahim", "Omar Haddad", "Lina Farouk", "Youssef Nabil", "Dina Samir", "Karim Adel", "Nour Mansour"];
 
 export const kpis = [
   { label: "Revenue this month", value: 61240, format: "money", delta: 0.112, spark: [41, 44, 43, 47, 52, 55, 61] },
@@ -27,7 +27,7 @@ export const pipeline = [
   { id: "c2", column: "lead", title: "Seaside Gyms", subtitle: "Referral from Kestrel", value: 12600, owner: "Karim Adel" },
   { id: "c3", column: "qualified", title: "Bloom Dental", subtitle: "3 locations, demo Thu", value: 9300, owner: "Lina Farouk" },
   { id: "c4", column: "qualified", title: "Vela Studios", subtitle: "Needs SSO", value: 15750, owner: "Dina Samir" },
-  { id: "c5", column: "proposal", title: "Northwind Clinics", subtitle: "Sent Monday", value: 18400, owner: "Salma Ibrahim" },
+  { id: "c5", column: "proposal", title: "Northwind Clinics", subtitle: "Sent Monday", value: 18400, owner: "Shahd Ibrahim" },
   { id: "c6", column: "negotiation", title: "Atlas Freight", subtitle: "Annual terms", value: 42750, owner: "Omar Haddad" },
   { id: "c7", column: "negotiation", title: "Merit Bank", subtitle: "Security review", value: 61200, owner: "Youssef Nabil" },
   { id: "c8", column: "won", title: "Kestrel Labs", subtitle: "Signed Dec 2", value: 27100, owner: "Youssef Nabil" },
@@ -37,7 +37,7 @@ export const deals = [
   { id: "t1", company: "Merit Bank", owner: "Youssef Nabil", stage: "Negotiation", value: 61200, close: "2026-12-29", score: 72 },
   { id: "t2", company: "Atlas Freight", owner: "Omar Haddad", stage: "Negotiation", value: 42750, close: "2026-12-23", score: 81 },
   { id: "t3", company: "Kestrel Labs", owner: "Youssef Nabil", stage: "Won", value: 27100, close: "2026-12-02", score: 100 },
-  { id: "t4", company: "Northwind Clinics", owner: "Salma Ibrahim", stage: "Proposal", value: 18400, close: "2026-12-19", score: 64 },
+  { id: "t4", company: "Northwind Clinics", owner: "Shahd Ibrahim", stage: "Proposal", value: 18400, close: "2026-12-19", score: 64 },
   { id: "t5", company: "Vela Studios", owner: "Dina Samir", stage: "Qualified", value: 15750, close: "2027-01-14", score: 47 },
   { id: "t6", company: "Seaside Gyms", owner: "Karim Adel", stage: "Lead", value: 12600, close: "2027-01-30", score: 28 },
 ];
@@ -53,7 +53,7 @@ export const sources = [
 export const leaders = [
   { name: "Youssef Nabil", won: 88300, quota: 0.94 },
   { name: "Omar Haddad", won: 64150, quota: 0.81 },
-  { name: "Salma Ibrahim", won: 51900, quota: 0.73 },
+  { name: "Shahd Ibrahim", won: 51900, quota: 0.73 },
   { name: "Lina Farouk", won: 37420, quota: 0.58 },
 ];
 
