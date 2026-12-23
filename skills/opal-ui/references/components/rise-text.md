@@ -33,6 +33,8 @@ export function Hero() {
 
 **Flips.** Arabic letters join, so Arabic text rises word by word on its own.
 
+The text keeps its own reading order: an English headline on an Arabic page still reads left to right.
+
 Nothing to pass. Never force `by="letter"` on Arabic.
 
 ## Do and don't

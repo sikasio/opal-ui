@@ -4,8 +4,8 @@ import { createContext, useContext, type ReactNode } from "react";
 import { dictionaries, type Dictionary, type Locale } from "./dictionaries";
 
 const I18nContext = createContext<{ locale: Locale; t: Dictionary }>({
-  locale: "ar",
-  t: dictionaries.ar,
+  locale: "en",
+  t: dictionaries.en,
 });
 
 export function I18nProvider({ locale, children }: { locale: Locale; children: ReactNode }) {

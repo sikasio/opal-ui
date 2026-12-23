@@ -34,7 +34,7 @@ export function LoginForm() {
       <main id="main" className="flex flex-col px-6 py-8 sm:px-12">
         <div className="pane flex flex-1 flex-col px-6 py-6 sm:px-10">
         <div className="flex items-center justify-between">
-          <Logo />
+          <Logo className="size-8" />
           <LanguageSwitch />
         </div>
 

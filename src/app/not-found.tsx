@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getI18n } from "@/lib/i18n/server";
+import { dictionaries } from "@/lib/i18n/dictionaries";
 
-export default async function NotFound() {
-  const { t } = await getI18n();
+export default function NotFound() {
+  const t = dictionaries.en;
   return (
     <main id="main" className="grid min-h-dvh place-items-center px-6">
       <div className="flex max-w-md flex-col items-center gap-4 text-center">

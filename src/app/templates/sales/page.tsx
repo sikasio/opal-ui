@@ -1,3 +1,4 @@
+import { SkipLink } from "@/components/site/skip-link";
 import { SalesDashboard } from "./sales-dashboard";
 
 export const metadata = {
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function SalesTemplatePage() {
-  return <SalesDashboard />;
+  return (
+    <>
+      <SkipLink />
+      <SalesDashboard />
+    </>
+  );
 }
