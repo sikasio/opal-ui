@@ -110,7 +110,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 
 | Component | What it does |
 | --- | --- |
-| [`bar-chart`](src/registry/opal/bar-chart.tsx) | Pill bars with a striped fill, an average line and a glowing lens that follows your pointer. |
+| [`bar-chart`](src/registry/opal/bar-chart.tsx) | Pill bars with a striped fill, an average line and a glowing lens that fills the bar you point at. |
 | [`area-chart`](src/registry/opal/area-chart.tsx) | A soft area chart for one or two series, with a hover tooltip. |
 | [`bar-list`](src/registry/opal/bar-list.tsx) | Ranked horizontal bars that grow in one after another. |
 | [`gauge`](src/registry/opal/gauge.tsx) | A half circle score from 0 to 100 that sweeps up into place. |

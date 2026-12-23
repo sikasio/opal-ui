@@ -42,3 +42,4 @@ export function Pipeline() {
 
 - Do update state in `onMove`; without it cards snap back.
 - Do pass `format` for money.
+- Don't put full records on a card; open a `detail-drawer` for those.

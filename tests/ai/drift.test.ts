@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { dosAndDonts } from "@/lib/ai/content";
 import { guides } from "@/lib/ai/generated";
 import { readExports } from "./props";
 
@@ -33,6 +34,14 @@ describe("guides match the registry", () => {
       expect(at.every((i) => i >= 0)).toBe(true);
       expect([...at].sort((a, b) => a - b)).toEqual(at);
       expect(g.body).toContain(`from "@/components/ui/${item.name}"`);
+    });
+
+    it(`${item.name}: has at least one do and one don't, and no other lines`, () => {
+      const { dos, donts } = dosAndDonts(item.name);
+      expect(dos.length).toBeGreaterThan(0);
+      expect(donts.length).toBeGreaterThan(0);
+      const lines = g.body.split("## Do and don't")[1].split("\n").filter((l) => l.trim());
+      expect(lines).toHaveLength(dos.length + donts.length);
     });
 
     it(`${item.name}: related names are components`, () => {

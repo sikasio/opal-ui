@@ -41,3 +41,4 @@ export function AppDock({ current }: { current: string }) {
 
 - Do pass icon components, not elements.
 - Do keep it to about seven items.
+- Don't write long labels; each one has to fit in a tooltip.

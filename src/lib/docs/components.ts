@@ -36,7 +36,7 @@ export const docs: DocEntry[] = [
   { slug: "live-pill", title: "Live pill", group: "Data display", description: "A mint pill with a pulsing dot for live numbers." },
   { slug: "data-table", title: "Data table", group: "Data display", description: "A clean table with sortable columns, row hover and an empty message." },
   { slug: "activity-feed", title: "Activity feed", group: "Data display", description: "A vertical timeline of recent calls, emails and changes." },
-  { slug: "bar-chart", title: "Bar chart", group: "Charts", description: "Pill bars with a striped fill, an average line and a glowing lens that follows your pointer." },
+  { slug: "bar-chart", title: "Bar chart", group: "Charts", description: "Pill bars with a striped fill, an average line and a glowing lens that fills the bar you point at.", updates: [{ date: "2026-12-23", note: "The highlight now fills each bar from the bottom up instead of sliding across." }] },
   { slug: "area-chart", title: "Area chart", group: "Charts", description: "A soft area chart for one or two series, with a hover tooltip." },
   { slug: "bar-list", title: "Bar list", group: "Charts", description: "Ranked horizontal bars that grow in one after another." },
   { slug: "gauge", title: "Gauge", group: "Charts", description: "A half circle score from 0 to 100 that sweeps up into place." },

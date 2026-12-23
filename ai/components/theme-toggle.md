@@ -42,3 +42,4 @@ export function HeaderTheme() {
 
 - Do set `data-theme` on `<html>` in `onChange`; Opal colours read it.
 - Do save the choice (a cookie) so the page loads in the right theme.
+- Don't show it next to another theme control.

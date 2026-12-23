@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RiseText } from "@/registry/opal/rise-text";
 import { McpSetup } from "@/components/site/mcp-setup";
+import { checkCode } from "@/lib/ai/check";
 import { MCP_URL } from "@/lib/site";
 import { CodeBlock } from "../code-block";
 
@@ -12,15 +13,20 @@ export const metadata = {
 
 const tools = [
   ["list_components", "Every component with a one line description and its install command."],
-  ["get_component", "When to use a component, its exact props, an example, and do and don't. Add include_source for the code."],
+  ["get_component", "When to use a component, its exact props, an example, and do and don't. Add include_source for the code, or include_schema for the props as JSON."],
+  ["check_code", "Reads the code your AI wrote and points out props that do not exist, missing props, wrong values and wrong imports, each with a fix."],
   ["get_guidelines", "Opal's rules for setup, colours, surfaces, motion, right to left and layout."],
   ["get_template", "How the sales CRM and operations admin screens are put together."],
   ["search, fetch", "Find anything in Opal by keyword. ChatGPT uses these two."],
 ];
 
+const sample = checkCode('import { KpiTile } from "@/components/ui/kpi-tile";\nconst a = <KpiTile label="New leads" value="48" trend={0.2} tone="purple" />;');
+const checkAnswer = sample.problems.map((p) => p.message.replaceAll("`", "")).join("\n");
+
 const prompts = [
   "Build a deals dashboard with Opal: KPI tiles, a pipeline board and a deals table.",
   "Add an Opal detail drawer that opens when I click a row in this table.",
+  "Check this file with Opal and fix what it finds.",
   "Make this page right to left in Arabic, using Opal's rules.",
 ];
 
@@ -57,6 +63,19 @@ export default function McpPage() {
         <p className="text-sm text-muted-foreground">
           It also tells the AI how to work: read the setup rules first, install the theme, check each component before
           using it, and use Opal&apos;s colour tokens instead of raw colours.
+        </p>
+      </section>
+
+      <section id="check-code" className="grid scroll-mt-24 gap-4">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Wrong props get caught</h2>
+        <p className="max-w-[680px] text-muted-foreground text-pretty">
+          When your AI finishes a file, it sends it to <code className="font-mono text-sm text-ink">check_code</code>. The
+          rules come from the components themselves, so they always match the code you install.
+        </p>
+        <CodeBlock title="what your AI wrote" code={'<KpiTile label="New leads" value="48" trend={0.2} tone="purple" />'} />
+        <CodeBlock title="what check_code answers" code={checkAnswer} />
+        <p className="text-sm text-muted-foreground">
+          Your code is only read, never run or stored. It checks props and imports; keep TypeScript on for everything else.
         </p>
       </section>
 

@@ -48,4 +48,5 @@ export function DealDrawer() {
 
 - Do open it from `onRowClick` of a `data-table`.
 - Do set `closeOnBackdrop={false}` for forms with unsaved input.
-- Use `side="bottom"` for a sheet on mobile.
+- Do use `side="bottom"` for a sheet on mobile.
+- Don't open one drawer from inside another.

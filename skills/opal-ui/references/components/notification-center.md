@@ -43,3 +43,4 @@ export function Bell() {
 
 - Do keep `read` in your state so the count is right.
 - Do use `align="end"` when the bell sits at the end of the header.
+- Don't put more than one on a page.

@@ -14,14 +14,14 @@ Opal UI is a kit of React components installed with the shadcn CLI. The code lan
 3. Use Opal's colour tokens and surfaces (`pane`, `well`, `tile-*`), never raw colours. Use logical classes (`ms-`, `pe-`, `start-`) so right to left works.
 4. For a full screen, follow `references/template-sales.md` or `references/template-operations.md`.
 
-If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools give the same content.
+If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools give the same content. After writing a file that uses Opal, pass it to `check_code` and fix what it reports.
 
 ## Components
 
 - `activity-feed`: A vertical timeline of recent calls, emails and changes.
 - `area-chart`: A soft area chart for one or two series, with a hover tooltip.
 - `avatar`: A photo or initials on a tint from the name, and a stack of overlapping avatars.
-- `bar-chart`: Pill bars with a striped fill, an average line and a glowing lens that follows your pointer.
+- `bar-chart`: Pill bars with a striped fill, an average line and a glowing lens that fills the bar you point at.
 - `bar-list`: Ranked horizontal bars that grow in one after another.
 - `confirm-dialog`: One dialog for every confirmation, with an optional required reason.
 - `count-up`: A number that counts up to its value.

@@ -58,3 +58,4 @@ export function OrderFlow() {
 - Do set `active` only on lines that have something moving.
 - Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
 - Do pass `dir="rtl"` on Arabic pages.
+- Don't light up every line; when everything moves, nothing stands out.

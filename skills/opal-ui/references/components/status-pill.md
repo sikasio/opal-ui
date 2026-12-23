@@ -39,4 +39,4 @@ export function OrderStatus() {
 
 - Do map each status to one tone and keep it the same across the app.
 - Don't pass raw colours; pick a tone.
-- `StatusDot` is the quieter version, text with a dot and no background.
+- Do use `StatusDot` for a quieter version: text with a dot and no background.

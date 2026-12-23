@@ -38,3 +38,4 @@ export function DealActivity() {
 
 - Do use Opal tones for `tone`.
 - Do keep `title` short and put details in `meta`.
+- Don't use it for alerts people must act on; use `notification-center`.

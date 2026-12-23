@@ -28,9 +28,9 @@ describe("opal mcp", () => {
     expect(r.serverInfo.name).toBe("opal-ui");
     expect(r.instructions).toBe(OPAL_INSTRUCTIONS);
   });
-  it("lists the six tools", async () => {
+  it("lists the seven tools", async () => {
     const r = await rpc("tools/list");
-    expect(r.tools.map((t: { name: string }) => t.name).sort()).toEqual(["fetch", "get_component", "get_guidelines", "get_template", "list_components", "search"]);
+    expect(r.tools.map((t: { name: string }) => t.name).sort()).toEqual(["check_code", "fetch", "get_component", "get_guidelines", "get_template", "list_components", "search"]);
   });
   it("get_component resolves export names", async () => {
     expect(text(await call("get_component", { name: "KpiTile" }))).toContain(installCommand("kpi-tile"));
@@ -42,6 +42,22 @@ describe("opal mcp", () => {
   });
   it("keeps source output small enough", async () => {
     expect(text(await call("get_component", { name: "pipeline-board", include_source: true })).length).toBeLessThan(80_000);
+  });
+  it("get_component returns a schema when asked", async () => {
+    const t = text(await call("get_component", { name: "kpi-tile", include_schema: true }));
+    const schema = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(t)![1]);
+    expect(schema.KpiTile.tone.values).toEqual(["sky", "mint", "lemon", "coral"]);
+    expect(schema.KpiTile.footer.type).toBe("ReactNode");
+    expect(text(await call("get_component", { name: "kpi-tile" }))).not.toContain("## Schema");
+  });
+  it("check_code reports problems with their line", async () => {
+    const t = text(await call("check_code", { code: 'import { KpiTile } from "@/components/ui/kpi-tile";\nexport const A = () => <KpiTile label="Leads" value={4} trend={0.2} />;' }));
+    expect(t).toContain("1 problem found");
+    expect(t).toContain("- Line 2: `KpiTile` has no prop called `trend`. Did you mean `delta`?");
+  });
+  it("check_code says when the code is right, and when there is nothing to check", async () => {
+    expect(text(await call("check_code", { code: 'import { LivePill } from "@/components/ui/live-pill";\nexport const A = () => <LivePill value={4} label="Online" />;' }))).toContain("No problems found. Checked: LivePill.");
+    expect(text(await call("check_code", { code: "export const a = 1;" }))).toBe("No Opal components were found in this code.");
   });
   it("search uses the ChatGPT shape", async () => {
     const r = JSON.parse(text(await call("search", { query: "drawer" })));

@@ -2,7 +2,7 @@
 
 > Opal UI by Sikasio is a free, open source kit of React components for CRM and admin dashboards: KPI tiles, charts, tables, a pipeline board, toasts, drawers and flow diagrams. Installed with the shadcn CLI. React 19, Tailwind CSS 4, Motion. Right to left ready.
 
-MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_component, get_guidelines, get_template, search, fetch).
+MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_component, get_guidelines, get_template, check_code, search, fetch).
 
 # Opal UI guidelines
 
@@ -114,6 +114,7 @@ export function DealActivity() {
 
 - Do use Opal tones for `tone`.
 - Do keep `title` short and put details in `meta`.
+- Don't use it for alerts people must act on; use `notification-center`.
 
 # Area chart (`area-chart`)
 
@@ -158,6 +159,7 @@ export function Revenue() {
 
 - Do keep to one or two series.
 - Do leave `color` empty to get Opal's chart colours; set it only with `var(--op-c1)` to `var(--op-c5)`.
+- Don't compare more than two series here; the areas hide each other.
 
 # Avatar (`avatar`)
 
@@ -205,7 +207,7 @@ export function Owner() {
 
 # Bar chart (`bar-chart`)
 
-Pill bars with a striped fill, an average line and a glowing lens that follows your pointer.
+Pill bars with a striped fill, an average line and a glowing lens that fills the bar you point at.
 
 Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
 
@@ -479,7 +481,8 @@ export function DealDrawer() {
 
 - Do open it from `onRowClick` of a `data-table`.
 - Do set `closeOnBackdrop={false}` for forms with unsaved input.
-- Use `side="bottom"` for a sheet on mobile.
+- Do use `side="bottom"` for a sheet on mobile.
+- Don't open one drawer from inside another.
 
 # Empty state (`empty-state`)
 
@@ -582,6 +585,7 @@ export function OrderFlow() {
 - Do set `active` only on lines that have something moving.
 - Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
 - Do pass `dir="rtl"` on Arabic pages.
+- Don't light up every line; when everything moves, nothing stands out.
 
 # Gauge (`gauge`)
 
@@ -804,6 +808,7 @@ export function Bell() {
 
 - Do keep `read` in your state so the count is right.
 - Do use `align="end"` when the bell sits at the end of the header.
+- Don't put more than one on a page.
 
 # Page header (`page-header`)
 
@@ -842,6 +847,7 @@ export function DealsHeader() {
 
 - Do use one per screen, at the top.
 - Do keep one primary action in `actions`.
+- Don't repeat the title in a panel right below it.
 
 # Palette picker (`palette-picker`)
 
@@ -891,6 +897,7 @@ export function Appearance() {
 
 - Do use the real palette ids: opal, mono, pastel, ocean, sage, teal.
 - Do save the choice so it survives a reload.
+- Don't make up palette ids; the theme only knows these six.
 
 # Panel (`panel`)
 
@@ -981,6 +988,7 @@ export function Pipeline() {
 
 - Do update state in `onMove`; without it cards snap back.
 - Do pass `format` for money.
+- Don't put full records on a card; open a `detail-drawer` for those.
 
 # Rating (`rating`)
 
@@ -1095,6 +1103,7 @@ export function DealSearch() {
 
 - Do give it a `label` when there is no visible label.
 - Do filter on the client for short lists and debounce for server calls.
+- Don't rely on the placeholder alone to say what it searches.
 
 # Segmented control (`segmented-control`)
 
@@ -1191,6 +1200,7 @@ export function AppDock({ current }: { current: string }) {
 
 - Do pass icon components, not elements.
 - Do keep it to about seven items.
+- Don't write long labels; each one has to fit in a tooltip.
 
 # Status pill (`status-pill`)
 
@@ -1235,7 +1245,7 @@ export function OrderStatus() {
 
 - Do map each status to one tone and keep it the same across the app.
 - Don't pass raw colours; pick a tone.
-- `StatusDot` is the quieter version, text with a dot and no background.
+- Do use `StatusDot` for a quieter version: text with a dot and no background.
 
 # Theme toggle (`theme-toggle`)
 
@@ -1283,6 +1293,7 @@ export function HeaderTheme() {
 
 - Do set `data-theme` on `<html>` in `onChange`; Opal colours read it.
 - Do save the choice (a cookie) so the page loads in the right theme.
+- Don't show it next to another theme control.
 
 # Toast (`toast`)
 

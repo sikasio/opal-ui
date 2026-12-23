@@ -2,10 +2,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight, Check, X } from "@phosphor-icons/react/dist/ssr";
 import { librariesFor } from "@/lib/docs/libraries";
 import { docPath, docs, groupFromSlug, groupSlug, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
 import { badgeFor } from "@/lib/docs/badges";
+import { dosAndDonts } from "@/lib/ai/content";
 import { LibraryLogo } from "@/components/site/library-logo";
 import { SITE_URL, author, jsonLd, publisher } from "@/lib/site";
 import { CodeBlock } from "../../code-block";
@@ -13,6 +14,17 @@ import { Preview } from "../../preview-loader";
 import { Stage } from "../../stage";
 import { RiseText } from "@/registry/opal/rise-text";
 import { ContributeLinks } from "../../contribute-links";
+
+/** Guide text with its `code` parts set as code. */
+function GuideText({ text }: { text: string }) {
+  return text.split("`").map((part, i) =>
+    i % 2 ? (
+      <code key={i} dir="ltr" className="rounded-md bg-well px-1.5 py-0.5 font-mono text-[0.85em] text-ink">{part}</code>
+    ) : (
+      part
+    ),
+  );
+}
 
 interface RegistryItem {
   name: string;
@@ -67,6 +79,7 @@ export default async function ComponentPage({
   if (!d || !src) notFound();
   const { deps, files } = src;
   const badge = badgeFor(d);
+  const { dos, donts } = dosAndDonts(slug);
   const i = docs.indexOf(d);
   const prev = docs[i - 1];
   const next = docs[i + 1];
@@ -150,6 +163,32 @@ export default async function ComponentPage({
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="do-and-dont" className="grid max-w-3xl scroll-mt-24 gap-4">
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">Do and don&apos;t</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { title: "Do", lines: dos, Mark: Check, mark: "bg-success-soft text-success" },
+              { title: "Don't", lines: donts, Mark: X, mark: "bg-danger-soft text-danger" },
+            ].map(({ title, lines, Mark, mark }) => (
+              <div key={title} className="pane grid content-start gap-4 p-5">
+                <h3 className="flex items-center gap-2.5 font-semibold">
+                  <span className={`grid size-7 place-items-center rounded-full ${mark}`}>
+                    <Mark className="size-4" weight="bold" />
+                  </span>
+                  {title}
+                </h3>
+                <ul className="grid gap-3 text-sm leading-relaxed text-muted-foreground">
+                  {lines.map((l) => (
+                    <li key={l} className="text-pretty">
+                      <GuideText text={l} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         {d.updates?.length ? (

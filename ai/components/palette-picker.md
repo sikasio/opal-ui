@@ -44,3 +44,4 @@ export function Appearance() {
 
 - Do use the real palette ids: opal, mono, pastel, ocean, sage, teal.
 - Do save the choice so it survives a reload.
+- Don't make up palette ids; the theme only knows these six.

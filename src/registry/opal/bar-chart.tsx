@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -19,8 +19,8 @@ const CALM = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Pill shaped bars with a striped fill, an average line and a glowing lens on
- * the chosen bar. Hover, tap or use the arrow keys to move between bars; the
- * tooltip card follows. The last bar is chosen to start with.
+ * the chosen bar. Hover, tap or use the arrow keys to move between bars: the
+ * lens fills the new bar from the bottom up and the tooltip card follows. The last bar is chosen to start with.
  */
 export function BarChart({
   points,
@@ -36,11 +36,15 @@ export function BarChart({
   dir?: "ltr" | "rtl";
 }) {
   const reduce = useReducedMotion();
-  // Unique per instance, so two of these on one page never share a highlight.
-  const uid = useId();
   const last = points.length - 1;
   const [pinned, setPinned] = useState(last);
   const [shown, setShown] = useState(last);
+  // The first lens rises with its bar; after that it answers the pointer straight away.
+  const [touched, setTouched] = useState(false);
+  const show = (i: number) => {
+    setTouched(true);
+    setShown(i);
+  };
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const values = points.map((p) => p.value);
   const top = Math.max(1, ...values) * 1.08;
@@ -60,7 +64,7 @@ export function BarChart({
     if (n < 0 || n > last) return;
     e.preventDefault();
     setPinned(n);
-    setShown(n);
+    show(n);
     btns.current[n]?.focus();
   };
 
@@ -95,7 +99,7 @@ export function BarChart({
           aria-label={valueLabel}
           className="absolute inset-y-0 end-0 start-10 grid"
           style={{ gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))` }}
-          onPointerLeave={(e) => e.pointerType === "mouse" && setShown(pinned)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && show(pinned)}
         >
           {points.map((p, i) => {
             const on = i === shown;
@@ -108,11 +112,11 @@ export function BarChart({
                 type="button"
                 tabIndex={i === pinned ? 0 : -1}
                 aria-label={`${p.label}: ${p.value}`}
-                onPointerEnter={(e) => e.pointerType === "mouse" && setShown(i)}
-                onFocus={() => setShown(i)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
+                onFocus={() => show(i)}
                 onClick={() => {
                   setPinned(i);
-                  setShown(i);
+                  show(i);
                 }}
                 onKeyDown={onKey(i)}
                 className="relative flex h-full justify-center rounded-[10px] focus-visible:outline-offset-[-2px]"
@@ -124,16 +128,20 @@ export function BarChart({
                     animate={{ y: `${fillY(p.value)}%` }}
                     transition={t(0.3 + i * 0.04)}
                   />
-                  {on && (
-                    <motion.span
-                      layoutId={reduce ? undefined : `bar-lens-${uid}`}
-                      className="lens absolute inset-x-0 bottom-0 rounded-full"
-                      style={{ top: `${fillY(p.value)}%` }}
-                      transition={{ duration: 0.55, ease: EXPO }}
-                    >
-                      <span className="absolute left-1/2 top-[7px] -ml-[5px] size-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,.3)]" />
-                    </motion.span>
-                  )}
+                  <AnimatePresence>
+                    {on && (
+                      <motion.span
+                        className="lens absolute inset-x-0 bottom-0 rounded-full"
+                        style={{ top: `${fillY(p.value)}%` }}
+                        initial={reduce ? { opacity: 0 } : { y: "100%" }}
+                        animate={reduce ? { opacity: 1 } : { y: "0%" }}
+                        exit={reduce ? { opacity: 0 } : { y: "100%", transition: { duration: 0.45, ease: CALM } }}
+                        transition={reduce ? { duration: 0.2 } : touched ? { duration: 0.65, ease: CALM } : t(0.3 + i * 0.04)}
+                      >
+                        <span className="absolute left-1/2 top-[7px] -ml-[5px] size-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,.3)]" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </span>
                 <span className={cn("absolute -bottom-[25px] whitespace-nowrap text-[11px] transition-colors", on ? "font-semibold" : "text-faint", i % 2 === 1 && !on && "max-sm:opacity-0")}>
                   {p.short ?? p.label}

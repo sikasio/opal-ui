@@ -2,7 +2,7 @@
 
 > Opal UI by Sikasio is a free, open source kit of React components for CRM and admin dashboards: KPI tiles, charts, tables, a pipeline board, toasts, drawers and flow diagrams. Installed with the shadcn CLI. React 19, Tailwind CSS 4, Motion. Right to left ready.
 
-MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_component, get_guidelines, get_template, search, fetch).
+MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_component, get_guidelines, get_template, check_code, search, fetch).
 
 ## Docs
 
@@ -16,7 +16,7 @@ MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_componen
 - [Activity feed](https://opalui.sikasio.com/components/data-display/activity-feed): A vertical timeline of recent calls, emails and changes. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/activity-feed.json`
 - [Area chart](https://opalui.sikasio.com/components/charts/area-chart): A soft area chart for one or two series, with a hover tooltip. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/area-chart.json`
 - [Avatar](https://opalui.sikasio.com/components/data-display/avatar): A photo or initials on a tint from the name, and a stack of overlapping avatars. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/avatar.json`
-- [Bar chart](https://opalui.sikasio.com/components/charts/bar-chart): Pill bars with a striped fill, an average line and a glowing lens that follows your pointer. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
+- [Bar chart](https://opalui.sikasio.com/components/charts/bar-chart): Pill bars with a striped fill, an average line and a glowing lens that fills the bar you point at. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-chart.json`
 - [Bar list](https://opalui.sikasio.com/components/charts/bar-list): Ranked horizontal bars that grow in one after another. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/bar-list.json`
 - [Confirm dialog](https://opalui.sikasio.com/components/feedback/confirm-dialog): One dialog for every confirmation, with an optional required reason. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/confirm-dialog.json`
 - [Count up](https://opalui.sikasio.com/components/data-display/count-up): A number that counts up to its value. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/count-up.json`

@@ -16,6 +16,7 @@ import {
   Kanban,
   Layout,
   MagnifyingGlass,
+  Megaphone,
   Palette,
   SidebarSimple,
   Sparkle,
@@ -41,6 +42,7 @@ const getStarted: NavLink[] = [
   { href: "/components/mcp", title: "MCP and AI", icon: Sparkle, badge: "New" },
   { href: "/components/browse", title: "Browse all", icon: SquaresFour },
   { href: "/templates", title: "Templates", icon: Layout },
+  { href: "/components/whats-new", title: "What's new", icon: Megaphone },
 ];
 
 const groupIcon: Record<string, ComponentType<IconProps>> = {

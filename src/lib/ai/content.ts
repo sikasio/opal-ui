@@ -55,7 +55,7 @@ export function resolveName(input: string): string | null {
 }
 
 /** Edit distance, for suggesting names when a lookup misses. */
-function distance(a: string, b: string): number {
+export function distance(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     let prev = row[0];
@@ -100,6 +100,17 @@ export function getComponent(input: string, opts: { includeSource?: boolean } = 
     related: g?.meta.related ?? [],
     ...(opts.includeSource ? { source: registryFiles[d.slug] ?? [] } : {}),
   };
+}
+
+/** The do and don't lines of a component's guide, without their first word. */
+export function dosAndDonts(slug: string): { dos: string[]; donts: string[] } {
+  const lines = (guides[slug]?.body.split("## Do and don't")[1] ?? "").split("\n").filter((l) => l.startsWith("- "));
+  const pick = (word: string) =>
+    lines.filter((l) => l.startsWith(`- ${word} `)).map((l) => {
+      const rest = l.slice(word.length + 3);
+      return rest[0].toUpperCase() + rest.slice(1);
+    });
+  return { dos: pick("Do"), donts: pick("Don't") };
 }
 
 export function getGuidelines(topic?: GuidelineTopic): string {

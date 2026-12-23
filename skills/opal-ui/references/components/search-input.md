@@ -35,3 +35,4 @@ export function DealSearch() {
 
 - Do give it a `label` when there is no visible label.
 - Do filter on the client for short lists and debounce for server calls.
+- Don't rely on the placeholder alone to say what it searches.

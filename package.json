@@ -12,6 +12,7 @@
     "prebuild": "node scripts/build-ai.mts"
   },
   "dependencies": {
+    "@babel/parser": "^7.29.17",
     "@base-ui/react": "^1.9.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "@phosphor-icons/react": "^2.1.10",

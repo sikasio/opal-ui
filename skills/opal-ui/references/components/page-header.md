@@ -33,3 +33,4 @@ export function DealsHeader() {
 
 - Do use one per screen, at the top.
 - Do keep one primary action in `actions`.
+- Don't repeat the title in a panel right below it.

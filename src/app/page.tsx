@@ -9,6 +9,7 @@ import { Bento, HeroLogo, PalettePicker, Reveal, TaglineReveal } from "@/compone
 import { CodeBlock } from "@/app/components/code-block";
 import { CopyButton } from "@/app/components/copy-button";
 import { docPath, docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { releases } from "@/lib/docs/whats-new";
 import { palettes } from "@/lib/prefs";
 import { templates } from "@/lib/templates";
 import { RiseText } from "@/registry/opal/rise-text";
@@ -108,6 +109,11 @@ export default function Landing() {
                   <span className="h-px w-10 bg-[var(--op-line-2)]" aria-hidden />
                   Opal UI, free and open source
                 </p>
+                <Link href="/components/whats-new" className="group mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full bg-glass-2 py-1.5 pe-4 ps-1.5 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
+                  <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs text-primary">New</span>
+                  <span className="truncate">{releases[0].title}</span>
+                  <ArrowRight className="size-4 flex-none transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100" />
+                </Link>
               </Reveal>
               <h1 aria-label="Dashboard components, softly animated." className="grid text-[clamp(2.75rem,8.4vw,8rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
                 <RiseText as="span" text="Dashboard components," delay={0.2} className="block" />

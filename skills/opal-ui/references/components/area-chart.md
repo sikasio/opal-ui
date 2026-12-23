@@ -39,3 +39,4 @@ export function Revenue() {
 
 - Do keep to one or two series.
 - Do leave `color` empty to get Opal's chart colours; set it only with `var(--op-c1)` to `var(--op-c5)`.
+- Don't compare more than two series here; the areas hide each other.
