@@ -4,6 +4,7 @@ import { rtlNote } from "@/lib/ai/content";
 import { RiseText } from "@/registry/opal/rise-text";
 import { CodeBlock } from "../code-block";
 import { RtlDemo } from "./demo";
+import { BrokenLetters } from "./letters";
 
 export const metadata = {
   title: "Right to left",
@@ -46,6 +47,7 @@ const checks = [
   "Open the page in both directions and look for anything stuck to the wrong side.",
   "Tab through it. Left and right arrow keys should follow what is on screen.",
   "Open every drawer, menu and message. They should come from the side they sit on.",
+  "Look at the Arabic letters up close: joined, in your Arabic font, with every dot and tail there.",
   "Read a price, a phone number and a date inside an Arabic sentence.",
   "Look at it on a phone.",
 ];
@@ -116,6 +118,8 @@ export default function RightToLeftPage() {
         </p>
         <CodeBlock title="mirrored charts" code={'<BarChart dir="rtl" points={days} />\n<AreaChart dir="rtl" labels={months} series={series} />'} />
       </section>
+
+      <BrokenLetters />
 
       <Rules title="Text, numbers and type" rows={text} />
 

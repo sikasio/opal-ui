@@ -32,7 +32,7 @@ export const releases: Release[] = [
       },
       {
         title: "Every component in Arabic",
-        text: "Each component page now switches between English and Arabic, so you can see what flips and what stays. There is a full right to left guide, and your AI follows it: check_code points out classes that would sit on the wrong side.",
+        text: "Each component page now switches between English and Arabic, so you can see what flips and what stays. There is a full right to left guide, and your AI follows it: check_code points out classes that would sit on the wrong side. It also shows the three things that break Arabic text, and how to fix them.",
         href: "/components/right-to-left",
         link: "Read the guide",
       },

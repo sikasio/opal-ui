@@ -111,8 +111,8 @@ If a team wants time to run right to left, pass `dir="rtl"` to every `bar-chart`
 Text, numbers and type:
 
 - Letters join in Arabic. Never space them with `tracking-`, never animate them one by one, never use uppercase or italics for emphasis. Use weight.
-- Arabic letters have marks above and below, so give text at least `leading-normal` and avoid `overflow-hidden` on tight lines.
-- Pick a font that has Arabic, such as Tajawal, and list it after the Latin one.
+- Arabic letters have marks above and below, so give text at least `leading-normal` and avoid `overflow-hidden` on tight lines. A text mask needs `-m-[.5em] p-[.5em]`, or it cuts the dots under ي and the tail of ح.
+- Pick a font that has Arabic, such as Tajawal, and list it after the Latin one. With `next/font`, set `adjustFontFallback: false` on the Latin font: its automatic fallback is Arial, which has Arabic letters and hides the Arabic font.
 - Use `dir="auto"` where people type or where the language is not known: names, messages, comments, search.
 - Format dates and money with `Intl` and the locale, such as `ar-EG`. Choose one kind of digits, 123 or ١٢٣, for the whole product.
 - Build a sentence with a number in it as one translated text. Do not join pieces in code.

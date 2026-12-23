@@ -18,6 +18,8 @@ const tajawal = Tajawal({
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",
+  // Next's automatic fallback is Arial, which has Arabic letters and would sit in front of Tajawal.
+  adjustFontFallback: false,
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
