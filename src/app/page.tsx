@@ -164,6 +164,17 @@ export default function Landing() {
               ))}
             </dl>
           </Reveal>
+          <Reveal delay={0.08}>
+            <a href="https://opal.makeitpretty.app" target="_blank" rel="noopener" className="group flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--op-line-2)] py-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--op-primary)] sm:px-5">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground max-sm:w-full">Used in</span>
+              <span className="text-2xl font-semibold tracking-[-0.03em]">Make It Pretty</span>
+              <span className="text-pretty text-muted-foreground max-sm:order-last max-sm:w-full">Opal is a built-in kit in this design app for Windows and Mac.</span>
+              <span className="ms-auto inline-flex items-center gap-1.5 text-sm font-semibold">
+                See the demo
+                <ArrowUpRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </Reveal>
         </section>
 
         {/* Components, live */}
