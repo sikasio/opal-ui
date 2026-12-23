@@ -257,7 +257,7 @@ export function Gauge({ score, scoreD, label, of }: { score: number; scoreD: num
             {Math.abs(scoreD)}
           </span>
         </p>
-        <small className="text-xs text-faint">{of}</small>
+        <small dir="auto" className="text-xs text-faint">{of}</small>
       </div>
     </div>
   );
@@ -272,7 +272,7 @@ export function ScoreCard({
   scoreD: number;
   weakNames: string[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const o = t.overview;
   return (
     <motion.section
@@ -290,7 +290,7 @@ export function ScoreCard({
       <Gauge score={score} scoreD={scoreD} label={o.scoreTitle} of={o.scoreOf} />
       <div className="mt-4 grid gap-1">
         <h3 className="text-sm font-semibold">{weakNames.length ? o.scoreWeak : o.scoreGood}</h3>
-        {weakNames.length > 0 && <p className="text-[12.5px] text-muted-foreground">{o.scoreNote(weakNames.join("، "))}</p>}
+        {weakNames.length > 0 && <p className="text-[12.5px] text-muted-foreground">{o.scoreNote(weakNames.join(locale === "ar" ? "، " : ", "))}</p>}
       </div>
       <Link
         href="/providers"

@@ -39,6 +39,7 @@ const text = [
   ["Animate words, not letters", "A single Arabic letter changes shape when it stands alone. Rise text already knows this."],
   ["Give lines room", "Arabic has marks above and below. Tight lines and hidden overflow cut them."],
   ["Let people type either way", "Use dir=\"auto\" on names, messages and search, where you do not know the language."],
+  ["Mark labels inside charts", "A chart stays left to right, but its Arabic labels do not. Put dir=\"auto\" on each one, or a date like 15 ديسمبر shows in the wrong order."],
   ["Format with the locale", "Use Intl with ar-EG or your own locale, and one kind of digits in the whole product."],
   ["Translate what is only heard", "Screen readers say the labels nobody sees. Every one in Opal is a prop."],
 ];

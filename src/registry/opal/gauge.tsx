@@ -62,7 +62,7 @@ export function Gauge({ value, delta, label, caption }: { value: number; delta?:
             </span>
           )}
         </p>
-        {caption && <small className="text-xs text-faint">{caption}</small>}
+        {caption && <small dir="auto" className="text-xs text-faint">{caption}</small>}
       </div>
     </div>
   );

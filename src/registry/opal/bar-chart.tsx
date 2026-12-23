@@ -93,7 +93,7 @@ export function BarChart({
           transition={t(1)}
           aria-hidden="true"
         >
-          <span className="absolute -top-[21px] end-0 rounded-md bg-info-soft px-[7px] py-px text-[11px] font-semibold text-info">{avgLabel(avg)}</span>
+          <span className="absolute -top-[21px] end-0 rounded-md bg-info-soft px-[7px] py-px text-[11px] font-semibold text-info"><bdi>{avgLabel(avg)}</bdi></span>
         </motion.div>
         <div
           role="group"
@@ -145,7 +145,7 @@ export function BarChart({
                   </AnimatePresence>
                 </span>
                 <span className={cn("absolute -bottom-[25px] whitespace-nowrap text-[11px] transition-colors", on ? "font-semibold" : "text-faint", i % 2 === 1 && !on && "max-sm:opacity-0")}>
-                  {p.short ?? p.label}
+                  <bdi>{p.short ?? p.label}</bdi>
                 </span>
               </button>
             );

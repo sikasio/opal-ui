@@ -110,7 +110,7 @@ export function AreaChart({
           />
         ))}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-between px-1 text-[11px] text-faint">
-        {labels.map((l, i) => (i % step === 0 || i === n - 1 ? <span key={i}>{l}</span> : null))}
+        {labels.map((l, i) => (i % step === 0 || i === n - 1 ? <span key={i} dir="auto">{l}</span> : null))}
       </div>
       {hover !== null && (
         <div

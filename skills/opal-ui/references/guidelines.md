@@ -115,6 +115,7 @@ Text, numbers and type:
 - Pick a font that has Arabic, such as Tajawal, and list it after the Latin one. With `next/font`, set `adjustFontFallback: false` on the Latin font: its automatic fallback is Arial, which has Arabic letters and hides the Arabic font.
 - Use `dir="auto"` where people type or where the language is not known: names, messages, comments, search.
 - Format dates and money with `Intl` and the locale, such as `ar-EG`. Choose one kind of digits, 123 or ١٢٣, for the whole product.
+- Inside a part that stays left to right, such as a chart, put `dir="auto"` on every label. Without it "15 ديسمبر" is drawn in the wrong order.
 - Build a sentence with a number in it as one translated text. Do not join pieces in code.
 
 Check before you finish: open the page in both directions, look for anything stuck to the wrong side, tab through it with the keyboard, and look at it on a phone.
