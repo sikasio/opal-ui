@@ -21,7 +21,7 @@ Copy any piece into your project with one command and make it yours.
 
 [Build with your AI](#build-with-your-ai) · [Right to left](#right-to-left) · [Install](#install) · [Components](#components) · [Options](#options-you-will-use-most) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
 
-<img src="brand/screenshots/landing.jpg" alt="Opal UI landing page: 'Dashboard components, softly animated.' next to a floating opal ring" width="100%" />
+<img src="brand/screenshots/landing.jpg" alt="Opal UI landing page: 'Ask for it. Watch it land.' next to a sales dashboard built from one request" width="100%" />
 
 </div>
 

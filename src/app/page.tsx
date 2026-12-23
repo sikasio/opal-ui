@@ -2,17 +2,15 @@ import Link from "next/link";
 import { BRAND, SITE_URL, author, jsonLd, publisher } from "@/lib/site";
 import { ArrowRight, ArrowUpRight, CaretDown, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import { OpalMark } from "@/components/admin/logo";
+import { Hero } from "@/components/site/hero";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { UsedIn } from "@/components/site/used-in";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { Bento, HeroLogo, PalettePicker, Reveal, TaglineReveal } from "@/components/site/landing-client";
+import { Bento, PalettePicker, Reveal, TaglineReveal } from "@/components/site/landing-client";
 import { CodeBlock } from "@/app/components/code-block";
-import { CopyButton } from "@/app/components/copy-button";
 import { docPath, docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
-import { releases } from "@/lib/docs/whats-new";
-import { palettes } from "@/lib/prefs";
 import { templates } from "@/lib/templates";
-import { RiseText } from "@/registry/opal/rise-text";
 
 export const metadata = {
   title: { absolute: "Opal UI by Sikasio: React dashboard components for CRM and admin apps" },
@@ -43,8 +41,6 @@ const siteLd = {
   ],
 };
 
-const install = `npx shadcn@latest add ${REGISTRY_URL}/kpi-tile.json`;
-
 const steps = [
   { title: "Set up shadcn", text: "Any React project with Tailwind CSS 4.", code: "npx shadcn@latest init" },
   { title: "Add the Opal theme", text: "Tokens, palettes, light and dark.", code: `npx shadcn@latest add ${REGISTRY_URL}/opal-theme.json` },
@@ -72,110 +68,14 @@ function Label({ n, children }: { n: string; children: React.ReactNode }) {
 }
 
 export default function Landing() {
-  const meta = [
-    ["Opal UI", "Dashboard kit"],
-    [`${docs.length} components`, `${templates.length} templates`],
-    ["React 19", "Tailwind CSS 4"],
-    ["MIT license", "Free and open source"],
-  ];
-  const stats = [
-    { value: String(docs.length), label: "Components" },
-    { value: String(templates.length), label: "Templates" },
-    { value: String(palettes.length), label: "Palettes" },
-    { value: "2", label: "Themes" },
-    { value: "2", label: "Directions, LTR and RTL" },
-  ];
   return (
     <div className="flex min-h-dvh flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteLd)} />
       <SmoothScroll />
       <SiteHeader />
       <main id="main" className="flex-1">
-        {/* Hero: asymmetric Swiss grid. Word flush left, the opal ring floating at the right edge. */}
-        <section className="relative isolate -mt-[68px] flex min-h-[min(100svh,1000px)] flex-col overflow-hidden pt-[68px]">
-          <HeroLogo />
-          <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-4 pb-12 pt-10 sm:px-6">
-            <Reveal now className="grid grid-cols-2 gap-y-4 border-t border-[var(--op-line-2)] sm:grid-cols-4">
-              {meta.map(([a, b]) => (
-                <div key={a} className="grid gap-0.5 pt-3 text-xs uppercase tracking-[0.14em]">
-                  <span className="font-semibold">{a}</span>
-                  <span className="text-muted-foreground">{b}</span>
-                </div>
-              ))}
-            </Reveal>
-            <div className="mt-auto grid gap-4 pt-[min(52vw,300px)] lg:pt-24">
-              <Reveal now delay={0.15}>
-                <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  <span className="h-px w-10 bg-[var(--op-line-2)]" aria-hidden />
-                  Opal UI, free and open source
-                </p>
-                <Link href="/components/whats-new" className="group mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full bg-glass-2 py-1.5 pe-4 ps-1.5 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
-                  <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs text-primary">New</span>
-                  <span className="truncate">{releases[0].title}</span>
-                  <ArrowRight className="size-4 flex-none transition-transform duration-300 group-hover:translate-x-0.5 rtl:-scale-x-100" />
-                </Link>
-              </Reveal>
-              <h1 aria-label="Dashboard components, softly animated." className="grid text-[clamp(2.75rem,8.4vw,8rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
-                <RiseText as="span" text="Dashboard components," delay={0.2} className="block" />
-                <RiseText as="span" text="softly animated." delay={0.45} letterClassName="op-iridescent" className="block" />
-              </h1>
-              <div className="mt-6 grid gap-6 border-t border-[var(--op-line-2)] pt-6 lg:grid-cols-12 lg:items-start">
-                <Reveal now delay={0.55} className="lg:col-span-4">
-                  <p className="max-w-[380px] text-muted-foreground text-pretty">
-                    KPI tiles, charts, a pipeline board, notifications and whole templates, made of glass and soft motion. Copy any piece into your React project with one command.
-                  </p>
-                </Reveal>
-                <Reveal now delay={0.65} className="grid min-w-0 gap-3 lg:col-span-5 lg:col-start-6">
-                  <div className="flex flex-wrap gap-3">
-                    <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
-                      Browse components
-                      <ArrowRight className="size-4" />
-                    </Link>
-                    <Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-full bg-glass-2 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
-                      Templates
-                    </Link>
-                  </div>
-                  <div className="flex w-full min-w-0 max-w-[460px] items-center gap-2 rounded-full bg-[#16151f] py-1.5 pe-1.5 ps-4 text-[#e8e6f3]">
-                    <span className="text-white/40">$</span>
-                    <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{install}</code>
-                    <CopyButton text={install} className="text-white/60 hover:bg-white/10 hover:text-white" />
-                  </div>
-                </Reveal>
-                <Reveal now delay={0.75} className="hidden lg:col-span-2 lg:col-start-11 lg:block">
-                  <p className="text-end text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    Scroll
-                    <span className="mt-2 block text-ink">↓</span>
-                  </p>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Numbers */}
-        <section aria-label="Opal UI in numbers" className="mx-auto w-full max-w-[90rem] px-4 py-16 sm:px-6">
-          <Reveal>
-            <dl className="grid grid-cols-2 border-y border-[var(--op-line-2)] sm:grid-cols-5">
-              {stats.map((s, i) => (
-                <div key={s.label} className={`grid gap-1 py-7 sm:px-5 ${i ? "sm:border-s sm:border-[var(--op-line-2)]" : ""} ${i > 1 ? "max-sm:border-t max-sm:border-[var(--op-line-2)]" : ""} ${i === stats.length - 1 ? "max-sm:col-span-2" : ""}`}>
-                  <dd className="text-5xl font-semibold tracking-[-0.04em] tabular-nums">{s.value}</dd>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <a href="https://opal.makeitpretty.app" target="_blank" rel="noopener" className="group flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--op-line-2)] py-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--op-primary)] sm:px-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground max-sm:w-full">Used in</span>
-              <span className="text-2xl font-semibold tracking-[-0.03em]">Make It Pretty</span>
-              <span className="text-pretty text-muted-foreground max-sm:order-last max-sm:w-full">Opal is a built-in kit in this design app for Windows and Mac.</span>
-              <span className="ms-auto inline-flex items-center gap-1.5 text-sm font-semibold">
-                See the demo
-                <ArrowUpRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </a>
-          </Reveal>
-        </section>
+        <Hero />
+        <UsedIn />
 
         {/* Components, live */}
         <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 pt-8 sm:px-6">

@@ -93,7 +93,7 @@ export function BarChart({
           transition={t(1)}
           aria-hidden="true"
         >
-          <span className="absolute -top-[21px] end-0 rounded-md bg-info-soft px-[7px] py-px text-[11px] font-semibold text-info"><bdi>{avgLabel(avg)}</bdi></span>
+          <span className="absolute -top-[21px] end-0 rounded-md bg-[var(--op-bg)] bg-[linear-gradient(var(--op-sea-soft),var(--op-sea-soft))] px-[7px] py-px text-[11px] font-semibold text-info"><bdi>{avgLabel(avg)}</bdi></span>
         </motion.div>
         <div
           role="group"

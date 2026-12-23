@@ -3,20 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
-  useMotionValue,
   useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
 } from "motion/react";
 import { EnvelopeSimple, Phone, Trophy } from "@phosphor-icons/react";
-import { OpalMark } from "@/components/admin/logo";
-import { useInitialAppearance } from "@/lib/appearance-client";
+import { useAppearance } from "@/lib/appearance-client";
 import {
-  PALETTE_COOKIE,
   palettes,
   paletteSwatches,
-  savePref,
   type Palette,
 } from "@/lib/prefs";
 import { ActivityFeed } from "@/registry/opal/activity-feed";
@@ -31,99 +24,6 @@ import {
 
 const CALM = [0.22, 1, 0.36, 1] as const;
 const EXPO = [0.16, 1, 0.3, 1] as const;
-
-/**
- * The hero's giant opal ring, on the right and cut by the edge. It blooms in,
- * keeps turning its wavy edge like the logo, floats, and its blur breathes so
- * it reads like light behind glass. It also drifts slower than the page on scroll.
- */
-export function HeroLogo() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  // Pointer parallax: the ring leans a little toward the cursor inside the hero.
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const spring = { stiffness: 60, damping: 18, mass: 0.8 };
-  const mx = useSpring(useTransform(px, [-1, 1], [-36, 36]), spring);
-  const my = useSpring(useTransform(py, [-1, 1], [-24, 24]), spring);
-  const tilt = useSpring(useTransform(px, [-1, 1], [-6, 6]), spring);
-  useEffect(() => {
-    const hero = ref.current?.parentElement;
-    if (!hero || reduce || !matchMedia("(pointer: fine)").matches) return;
-    const move = (e: PointerEvent) => {
-      const r = hero.getBoundingClientRect();
-      px.set(((e.clientX - r.left) / r.width) * 2 - 1);
-      py.set(((e.clientY - r.top) / r.height) * 2 - 1);
-    };
-    const leave = () => {
-      px.set(0);
-      py.set(0);
-    };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", leave);
-    return () => {
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", leave);
-    };
-  }, [reduce, px, py]);
-  return (
-    <div
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-    >
-      <motion.div
-        style={reduce ? undefined : { y, scale }}
-        className="absolute -end-[22%] top-[8%] sm:-end-[14%] lg:-end-[8%] lg:top-1/2 lg:-translate-y-1/2"
-      >
-        <motion.div
-          initial={
-            reduce
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.7, rotate: -30, filter: "blur(30px)" }
-          }
-          animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.8, ease: EXPO, delay: 0.1 }}
-        >
-          <motion.div
-            style={reduce ? undefined : { x: mx, y: my, rotate: tilt }}
-          >
-            <motion.div
-              animate={
-                reduce
-                  ? undefined
-                  : {
-                      y: [0, -26, 0, 18, 0],
-                      filter: [
-                        "blur(3px)",
-                        "blur(9px)",
-                        "blur(4px)",
-                        "blur(10px)",
-                        "blur(3px)",
-                      ],
-                    }
-              }
-              transition={{
-                duration: 12,
-                ease: "easeInOut",
-                repeat: Infinity,
-                delay: 1.8,
-              }}
-            >
-              <OpalMark className="size-[min(96vw,860px)] opacity-90 drop-shadow-[0_40px_120px_rgba(169,159,248,.45)]" />
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </div>
-  );
-}
 
 /** One dashboard card that lands (fade, rise, settle) in reading order when it scrolls into view. */
 function Land({
@@ -345,17 +245,11 @@ const paletteLabel: Record<Palette, string> = {
 
 /** Switches the whole site's palette live, using the kit's palette picker. */
 export function PalettePicker() {
-  const [current, setCurrent] = useState<string>(
-    useInitialAppearance().palette,
-  );
+  const { palette, setPalette } = useAppearance();
   return (
     <Picker
-      value={current}
-      onChange={(p) => {
-        document.documentElement.dataset.palette = p;
-        savePref(PALETTE_COOKIE, p);
-        setCurrent(p);
-      }}
+      value={palette}
+      onChange={(p) => setPalette(p as Palette)}
       options={palettes.map((p) => ({
         id: p,
         label: paletteLabel[p],
