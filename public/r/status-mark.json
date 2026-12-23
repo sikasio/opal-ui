@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-mark",
+  "title": "Status mark",
+  "description": "A tinted dot that settles into place, then draws its check, cross or sign.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/status-mark.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type MarkTone = \"success\" | \"error\" | \"warning\" | \"info\" | \"loading\";\n\nconst CALM = [0.22, 1, 0.36, 1] as const;\n/** Drawing speeds up and slows down like a hand, so the whole stroke can be seen. */\nconst DRAW = [0.65, 0, 0.35, 1] as const;\n\nconst tint: Record<MarkTone, string> = {\n  success: \"bg-mint text-[#14202a]\",\n  error: \"bg-coral text-[#2a1414]\",\n  warning: \"bg-lemon text-[#2a2414]\",\n  info: \"bg-sky text-[#14202a]\",\n  loading: \"bg-brand text-white\",\n};\n\n/** The strokes of each icon, in the order a hand would draw them, on a 24 by 24 grid. */\nconst strokes: Record<Exclude<MarkTone, \"loading\">, string[]> = {\n  success: [\"M5.5 12.8 L10.2 17.3 L18.8 7.4\"],\n  error: [\"M7 7 L17 17\", \"M17 7 L7 17\"],\n  warning: [\"M12 5.5 V13\", \"M12 18 V18.01\"],\n  info: [\"M12 6 V6.01\", \"M12 11 V18.5\"],\n};\n\n/**\n * A result, drawn: the tinted dot settles into place, then the icon draws itself\n * stroke by stroke. Give it a new `key` to play it again.\n */\nexport function StatusMark({ tone, size = 26, delay = 0, className }: { tone: MarkTone; size?: number; delay?: number; className?: string }) {\n  const reduce = useReducedMotion();\n  return (\n    <motion.span\n      aria-hidden\n      className={cn(\"inline-grid flex-none place-items-center rounded-full\", tint[tone], className)}\n      style={{ width: size, height: size }}\n      initial={reduce ? false : { opacity: 0, scale: 0.4 }}\n      animate={{ opacity: 1, scale: 1 }}\n      transition={{ duration: 0.5, ease: CALM, delay }}\n    >\n      <svg viewBox=\"0 0 24 24\" width={size * 0.62} height={size * 0.62} fill=\"none\" stroke=\"currentColor\" strokeWidth={3} strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        {tone === \"loading\" ? (\n          <g className=\"origin-center animate-spin motion-reduce:animate-none\">\n            <circle cx=\"12\" cy=\"12\" r=\"8.5\" opacity={0.3} />\n            <path d=\"M12 3.5 A8.5 8.5 0 0 1 20.5 12\" />\n          </g>\n        ) : (\n          strokes[tone].map((d, i) => (\n            <motion.path\n              key={d}\n              d={d}\n              initial={reduce ? false : { pathLength: 0, pathSpacing: 2, opacity: 0 }}\n              animate={{ pathLength: 1, pathSpacing: 2, opacity: 1 }}\n              transition={{\n                pathLength: { duration: 0.55, ease: DRAW, delay: delay + 0.2 + i * 0.16 },\n                opacity: { duration: 0.01, delay: delay + 0.2 + i * 0.16 },\n              }}\n            />\n          ))\n        )}\n      </svg>\n    </motion.span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

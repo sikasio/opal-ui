@@ -30,6 +30,12 @@ export function NoDeals() {
 }
 ```
 
+## Right to left
+
+**Same in both.** Everything is centred, so only the text changes.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do say what to do next in `description` and offer one `action`.

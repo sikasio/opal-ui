@@ -29,6 +29,8 @@ export function NotificationCenter({
   onReadAll,
   title = "Notifications",
   empty = "You're all caught up.",
+  readAllLabel = "Mark all read",
+  unreadLabel = "unread",
   align = "end",
 }: {
   items: Notice[];
@@ -36,6 +38,9 @@ export function NotificationCenter({
   onReadAll: () => void;
   title?: string;
   empty?: ReactNode;
+  readAllLabel?: string;
+  /** Read out after the number of unread notices. */
+  unreadLabel?: string;
   align?: "start" | "end";
 }) {
   const [open, setOpen] = useState(false);
@@ -64,7 +69,7 @@ export function NotificationCenter({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={unread ? `${title}, ${unread} unread` : title}
+        aria-label={unread ? `${title}, ${unread} ${unreadLabel}` : title}
         className="relative grid size-10 place-items-center rounded-full transition-colors duration-300 hover:bg-well"
       >
         <motion.span
@@ -96,8 +101,7 @@ export function NotificationCenter({
           <motion.div
             role="dialog"
             aria-label={title}
-            className={cn("float absolute top-[calc(100%+10px)] z-50 w-[min(360px,calc(100vw-24px))] overflow-hidden rounded-[22px] text-ink", align === "end" ? "end-0" : "start-0")}
-            style={{ transformOrigin: align === "end" ? "top right" : "top left" }}
+            className={cn("float absolute top-[calc(100%+10px)] z-50 w-[min(360px,calc(100vw-24px))] overflow-hidden rounded-[22px] text-ink", align === "end" ? "end-0 origin-top-right rtl:origin-top-left" : "start-0 origin-top-left rtl:origin-top-right")}
             initial={{ opacity: 0, scale: 0.95, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -4, transition: { duration: 0.15 } }}
@@ -108,7 +112,7 @@ export function NotificationCenter({
               {unread > 0 && (
                 <button type="button" onClick={onReadAll} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-well hover:text-ink">
                   <Checks className="size-3.5" weight="bold" />
-                  Mark all read
+                  {readAllLabel}
                 </button>
               )}
             </header>
@@ -134,7 +138,7 @@ export function NotificationCenter({
                         <span className="text-[11px] text-faint">{n.time}</span>
                       </span>
                       <span
-                        aria-label={n.read ? undefined : "Unread"}
+                        aria-label={n.read ? undefined : unreadLabel}
                         className={cn("mt-1.5 size-2 flex-none rounded-full bg-[var(--op-primary)] transition-opacity duration-300", n.read && "opacity-0")}
                       />
                     </button>

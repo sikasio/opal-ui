@@ -16,6 +16,7 @@ Letting the user pick a rating; this one only displays.
 | --- | --- | --- | --- |
 | `value` | `number` | required | Rating from 0 to 5, decimals fill partly |
 | `count` | `number` |  | Number of reviews shown next to it |
+| `label` | `(value: number, count?: number) => string` | `4.7 out of 5, 312 reviews` | What screen readers say |
 
 ## Example
 
@@ -26,6 +27,12 @@ export function ProviderScore() {
   return <Rating value={4.6} count={128} />;
 }
 ```
+
+## Right to left
+
+**Flips.** Stars fill from the right, so half a star is on its right side.
+
+Nothing to pass. Translate `label` for screen readers.
 
 ## Do and don't
 

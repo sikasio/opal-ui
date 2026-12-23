@@ -48,17 +48,82 @@ Opal is soft glass on a light mesh background.
 
 ## motion
 
-- Components already animate: numbers count up, bars grow, cards land in order, the toast rises. Do not wrap them in extra animations or add another animation library.
-- When you add motion of your own, use Motion (`motion/react`) with the curve `[0.22, 1, 0.36, 1]`, about 0.3 to 0.6 seconds, and animate only `transform` and `opacity`.
-- Pass `index` (KPI tile) or keep list order so entrances stagger in reading order.
-- Reduced motion is handled inside the components. Respect it in your own code with `useReducedMotion()`.
+Opal motion is calm: things settle, fill, draw or slide, and nothing bounces. Every animation in an Opal screen uses the moves below, so the page feels like one piece.
+
+- Components already animate: numbers count up, bars grow, cards land in order, the toast icon draws itself. Do not wrap them in extra animations or add another animation library.
+- When you add motion of your own, use Motion (`motion/react`), pick the closest move below and copy its values. Do not invent a new curve, and do not use springs, bounce or overshoot.
+- Animate only `transform`, `opacity`, `clip-path` and SVG `pathLength`.
+- Reduced motion is handled inside the components. Respect it in your own code with `useReducedMotion()`: show the end state, or fade in 0.2 seconds.
+
+CALM is `[0.22, 1, 0.36, 1]`, in CSS `cubic-bezier(0.22, 1, 0.36, 1)`. EXPO is `[0.16, 1, 0.3, 1]`. DRAW is `[0.65, 0, 0.35, 1]`.
+
+| Move | Use it when | From, to | Time and curve | Ready made |
+| --- | --- | --- | --- | --- |
+| Rise | A card, row or title enters | `y: 14, opacity: 0` to rest | 0.6 s CALM, next item 0.08 s later | `kpi-tile` with `index`; `rise-text` for titles |
+| Settle | A dot, badge or icon appears | `scale: 0.4, opacity: 0` to rest | 0.5 s CALM | `status-mark` |
+| Draw | A check, cross or line confirms something | `pathLength: 0` to `1`, round caps | 0.55 s DRAW, starting 0.2 s after the dot; next stroke 0.16 s later | `status-mark`, `toast` |
+| Fill | A bar or meter is chosen or loads | `y: "100%"` to `"0%"` inside a clipped shape, bottom up | on load 1 s EXPO; when chosen 0.65 s CALM in, 0.45 s out | `bar-chart`, `kpi-tile` charts |
+| Slide | The highlight moves to another tab or item | one shared pill moves, never two that fade | 0.5 s EXPO | `nav-pills`, `segmented-control`, `side-dock` |
+| Count | A number changes | old value to new value | 1.2 s, curve `[0.33, 1, 0.68, 1]` | `count-up` |
+| Sweep | One big change: language, plan, finished step | a wave of soft light crosses from the press; with `gravity` the old content is pulled in first | 3 s, plus 0.9 s for the pull | `sweep` |
+| Leave | A tooltip, menu or message closes | fade out in place | 0.12 to 0.3 s, quicker than it came | |
+| Drawer | A panel opens from an edge | in from its edge, back the same way | 0.5 s CALM, backdrop 0.3 s | `detail-drawer` |
+
+A dot that settles and a check that draws, for your own elements:
+
+```tsx
+const CALM = [0.22, 1, 0.36, 1] as const;
+const DRAW = [0.65, 0, 0.35, 1] as const;
+
+<motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.5, ease: CALM }}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+    <motion.path d="M5.5 12.8 L10.2 17.3 L18.8 7.4" initial={{ pathLength: 0, pathSpacing: 2 }} animate={{ pathLength: 1, pathSpacing: 2 }} transition={{ duration: 0.55, ease: DRAW, delay: 0.2 }} />
+  </svg>
+</motion.span>
+```
+
+`pathSpacing: 2` keeps a round cap from showing as a dot at the far end while the line draws.
+
+One thing moves at a time: a screen has one entrance, and then only what the person touches moves.
 
 ## rtl
 
-- Opal works in Arabic and other right to left languages. Set `dir="rtl"` and `lang="ar"` on `<html>` and layouts, charts and animations flip.
-- Use logical classes in your own code: `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`. Never `ml-`, `mr-`, `left-`, `right-` for layout.
-- `toast`, `detail-drawer`, `flow-diagram`, `segmented-control` and `bar-chart` also take their own `dir`, so one part of a page can read the other way.
-- Keep numbers, prices and codes left to right inside RTL text with `<span dir="ltr">`.
+Right to left is a first class direction in Opal. Build every screen so it works in both directions, even when only one is asked for. Each component's guide has its own "Right to left" section: read it.
+
+Start with these:
+
+1. Set `dir="rtl"` and `lang="ar"` on `<html>`. In one section only, set both on its wrapper. `lang` matters as much as `dir`: it turns off letter spacing, which breaks joined letters.
+2. Use logical classes only: `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`, `text-end`, `rounded-s-`, `rounded-e-`, `border-s`, `border-e`. Never `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right`. Centring with `left-1/2 -translate-x-1/2` is fine.
+3. Keep the order of items the same in both languages. The browser puts the first one on the right.
+4. Translate every word a component takes, including the ones only screen readers hear, such as `closeLabel`, `clearLabel` and `label`.
+
+What flips and what does not:
+
+| Part | On a right to left page | What to do |
+| --- | --- | --- |
+| Layout, text, navigation, tables, drawers | Flips | Logical classes |
+| Ranked and progress bars (`bar-list`), stars (`rating`) | Flips, fills from the right | Nothing |
+| Stages, steps and flows (`pipeline-board`, `flow-diagram`) | Flips | Pass `dir="rtl"` to `flow-diagram`; it does not follow the page |
+| Arrows and carets that mean next, back or open | Flips | `rtl:-scale-x-100` on the icon |
+| Things that slide in from a side | Flips, from the side they sit on | `side="start"` or `"end"`, or negate `x` |
+| Left and right arrow keys | Flips, they follow what is on screen | Nothing in Opal; swap them in your own code |
+| Time charts (`area-chart`, `bar-chart`, small charts in `kpi-tile`) | Stays, time runs left to right | Nothing |
+| Dials (`gauge`) | Stays | Nothing |
+| Numbers, prices, phone numbers, emails, links, code | Stays | `<span dir="ltr">` |
+| Checks, clocks, logos, play and media buttons | Stays | Nothing |
+
+If a team wants time to run right to left, pass `dir="rtl"` to every `bar-chart` and `area-chart` in the product. Never mix the two directions.
+
+Text, numbers and type:
+
+- Letters join in Arabic. Never space them with `tracking-`, never animate them one by one, never use uppercase or italics for emphasis. Use weight.
+- Arabic letters have marks above and below, so give text at least `leading-normal` and avoid `overflow-hidden` on tight lines.
+- Pick a font that has Arabic, such as Tajawal, and list it after the Latin one.
+- Use `dir="auto"` where people type or where the language is not known: names, messages, comments, search.
+- Format dates and money with `Intl` and the locale, such as `ar-EG`. Choose one kind of digits, 123 or ١٢٣, for the whole product.
+- Build a sentence with a number in it as one translated text. Do not join pieces in code.
+
+Check before you finish: open the page in both directions, look for anything stuck to the wrong side, tab through it with the keyboard, and look at it on a phone.
 
 ## layout
 
@@ -110,6 +175,12 @@ export function DealActivity() {
 }
 ```
 
+## Right to left
+
+**Flips.** The icons and the line move to the right. Times stay readable as they are.
+
+Nothing to pass. Write `time` in the page language.
+
 ## Do and don't
 
 - Do use Opal tones for `tone`.
@@ -138,6 +209,7 @@ Comparing many categories (use `bar-list`).
 | `series` | `{ name; values; color? }[]` | required | One or two series, same length as `labels` |
 | `format` | `(n: number) => string` |  | Formats values in the tooltip |
 | `height` | `number` |  | Chart height in pixels |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Which way time runs; `rtl` mirrors the chart |
 
 ## Example
 
@@ -154,6 +226,12 @@ export function Revenue() {
   );
 }
 ```
+
+## Right to left
+
+**Stays.** Time runs left to right in every language, so a peak sits in the same place for everyone. Tooltips read in their own language.
+
+Nothing to pass. Use `dir="rtl"` only if every time chart in the product is mirrored.
 
 ## Do and don't
 
@@ -200,6 +278,12 @@ export function Owner() {
 }
 ```
 
+## Right to left
+
+**Flips.** Stacks overlap from the right. Two Arabic initials are kept apart, so they do not join into one word.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do always pass `name`, even with a photo.
@@ -227,7 +311,7 @@ Ranked categories (use `bar-list`).
 | `valueLabel` | `string` |  | Name of the value in the tooltip |
 | `avgLabel` | `(avg: number) => string` |  | Text for the average line |
 | `height` | `number` |  | Chart height |
-| `dir` | `"ltr" \| "rtl"` |  | Reading direction |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Which way time runs; `rtl` mirrors the chart |
 
 ## Example
 
@@ -244,6 +328,12 @@ export function NewDeals() {
   );
 }
 ```
+
+## Right to left
+
+**Stays.** Time runs left to right in every language. Tooltips read in their own language.
+
+Nothing to pass. Use `dir="rtl"` only if every time chart in the product is mirrored.
 
 ## Do and don't
 
@@ -281,6 +371,12 @@ export function LeadSources() {
 }
 ```
 
+## Right to left
+
+**Flips.** Bars fill from the right, where the label starts.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do sort items from largest to smallest.
@@ -306,6 +402,7 @@ Forms with many fields (use `detail-drawer`) or plain messages (use `toast`).
 | --- | --- | --- | --- |
 | `options` | `ConfirmOptions \| null` | required | Opens the dialog when set, closes when `null` |
 | `onClose` | `() => void` | required | Set `options` back to `null` here |
+| `dir` | `"ltr" \| "rtl"` | the page | Reading direction |
 
 `ConfirmOptions`: `title`, `description`, `confirmLabel`, `cancelLabel?`, `tone?` (`"default" | "danger"`), `reasonLabel?` (shows a required reason field), `reasonPlaceholder?`, `reasonError?`, `onConfirm(reason)`.
 
@@ -331,6 +428,12 @@ export function CloseDeal({ onLost }: { onLost: (reason: string) => void }) {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** Text starts on the right and the buttons move to the left.
+
+Follows the page; pass `dir` when only part of the page is right to left. Translate `cancelLabel` and `reasonError` too.
 
 ## Do and don't
 
@@ -370,6 +473,12 @@ export function Total() {
   return <p className="text-3xl font-semibold">Total: <CountUp value={1284} format={(n) => Math.round(n).toLocaleString()} /></p>;
 }
 ```
+
+## Right to left
+
+**Stays.** Digits run left to right inside Arabic text.
+
+Pass a `format` for the currency. Wrap signs and units in `<span dir="ltr">` when they must stay on one side.
 
 ## Do and don't
 
@@ -423,6 +532,12 @@ export function Deals({ rows }: { rows: Deal[] }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The first column moves to the right and `align: "end"` moves to the left.
+
+Nothing to pass. Translate `empty`.
+
 ## Do and don't
 
 - Do add `sort` to columns people compare.
@@ -457,6 +572,7 @@ Short confirmations (use `confirm-dialog`).
 | `dir` | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Reading direction of the panel |
 | `size` | `number \| string` | 460px / 560px | Width for side drawers, height for top and bottom |
 | `closeOnBackdrop` | `boolean` | `true` | Close when the backdrop is clicked |
+| `closeLabel` | `string` | `"Close"` | Accessible name of the close button |
 
 ## Example
 
@@ -476,6 +592,12 @@ export function DealDrawer() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** `side="end"` opens from the left and `side="start"` from the right.
+
+Follows the page; pass `dir` when only part of the page is right to left. Translate `closeLabel`. Never use `side="left"` or `side="right"` for this.
 
 ## Do and don't
 
@@ -517,6 +639,12 @@ export function NoDeals() {
   return <EmptyState icon={<Tray className="size-6" />} title="No deals yet" description="Deals you add show up here." action={<button>Add a deal</button>} />;
 }
 ```
+
+## Right to left
+
+**Same in both.** Everything is centred, so only the text changes.
+
+Nothing to pass.
 
 ## Do and don't
 
@@ -580,11 +708,16 @@ export function OrderFlow() {
 }
 ```
 
+## Right to left
+
+**Flips.** The layout is mirrored, so the first step sits on the right.
+
+Pass `dir="rtl"`. It does not follow the page. Keep the same `x` values; they are mirrored for you.
+
 ## Do and don't
 
 - Do set `active` only on lines that have something moving.
 - Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
-- Do pass `dir="rtl"` on Arabic pages.
 - Don't light up every line; when everything moves, nothing stands out.
 
 # Gauge (`gauge`)
@@ -619,6 +752,12 @@ export function Health() {
   return <Gauge value={72} delta={0.05} label="Pipeline health" caption="Based on 42 open deals" />;
 }
 ```
+
+## Right to left
+
+**Stays.** It reads like a speedometer, which nobody mirrors.
+
+Nothing to pass. Translate `label` and `caption`.
 
 ## Do and don't
 
@@ -672,6 +811,12 @@ export function Kpis() {
 }
 ```
 
+## Right to left
+
+**Flips.** The number moves to the right and the small chart to the left. The chart itself is not mirrored.
+
+Nothing to pass. Put the unit in the page language in `format`.
+
 ## Do and don't
 
 - Do give each tile in a row its own tone and pass `index` in order.
@@ -708,6 +853,12 @@ export function Online({ count }: { count: number }) {
   return <LivePill value={count} label="online now" />;
 }
 ```
+
+## Right to left
+
+**Flips.** The dot moves to the right of the number.
+
+Nothing to pass.
 
 ## Do and don't
 
@@ -756,6 +907,12 @@ export function TopNav({ current }: { current: string }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The first item sits on the right and the highlight stretches the right way.
+
+Nothing to pass. Keep the same item order.
+
 ## Do and don't
 
 - Do pass `linkAs={Link}` in Next.js so links stay client side.
@@ -784,6 +941,8 @@ One-off results of an action (use `toast`).
 | `onReadAll` | `() => void` | required | Mark all as read |
 | `title` | `string` |  | Panel title |
 | `empty` | `ReactNode` |  | Shown when there are no notices |
+| `readAllLabel` | `string` | `"Mark all read"` | Text of the button that marks everything read |
+| `unreadLabel` | `string` | `"unread"` | Read out after the number of unread notices |
 | `align` | `"start" \| "end"` |  | Which side the panel opens to |
 
 ## Example
@@ -803,6 +962,12 @@ export function Bell() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** The panel opens from the matching corner and text starts on the right.
+
+Nothing to pass. Translate `title`, `empty`, `readAllLabel` and `unreadLabel`.
 
 ## Do and don't
 
@@ -842,6 +1007,12 @@ export function DealsHeader() {
   return <PageHeader eyebrow="Sales" title="Deals" description="Every open deal and where it stands." actions={<button>New deal</button>} />;
 }
 ```
+
+## Right to left
+
+**Flips.** The title starts on the right and the actions move to the left.
+
+Nothing to pass. The title rises word by word in Arabic.
 
 ## Do and don't
 
@@ -893,6 +1064,12 @@ export function Appearance() {
 }
 ```
 
+## Right to left
+
+**Flips.** The first swatch card sits on the right.
+
+Nothing to pass. Translate each `label`.
+
 ## Do and don't
 
 - Do use the real palette ids: opal, mono, pastel, ocean, sage, teal.
@@ -937,6 +1114,12 @@ export function RecentOrders() {
 }
 ```
 
+## Right to left
+
+**Flips.** The title starts on the right and the action moves to the left.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do use `panel` instead of building your own card.
@@ -964,6 +1147,7 @@ Read-only lists (use `data-table`).
 | `cards` | `{ id; column; title; subtitle?; value?; footer? }[]` | required | Cards; `column` is a column id |
 | `onMove` | `(cardId, columnId) => void` | required | Update your data here; the board is controlled |
 | `format` | `(n: number) => string` |  | Formats card values and column totals |
+| `empty` | `ReactNode` | `"Drop a deal here"` | Shown in a stage with no cards |
 
 ## Example
 
@@ -983,6 +1167,12 @@ export function Pipeline() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** The first stage sits on the right, and stages run the way you read.
+
+Nothing to pass. Translate `empty`.
 
 ## Do and don't
 
@@ -1010,6 +1200,7 @@ Letting the user pick a rating; this one only displays.
 | --- | --- | --- | --- |
 | `value` | `number` | required | Rating from 0 to 5, decimals fill partly |
 | `count` | `number` |  | Number of reviews shown next to it |
+| `label` | `(value: number, count?: number) => string` | `4.7 out of 5, 312 reviews` | What screen readers say |
 
 ## Example
 
@@ -1020,6 +1211,12 @@ export function ProviderScore() {
   return <Rating value={4.6} count={128} />;
 }
 ```
+
+## Right to left
+
+**Flips.** Stars fill from the right, so half a star is on its right side.
+
+Nothing to pass. Translate `label` for screen readers.
 
 ## Do and don't
 
@@ -1046,7 +1243,7 @@ Body text or text that changes often.
 | --- | --- | --- | --- |
 | `text` | `string` | required | The text |
 | `as` | `ElementType` |  | Element to render, such as `"h1"` |
-| `by` | `"letter" \| "word"` | `"letter"` | Animate each letter or each word |
+| `by` | `"letter" \| "word"` | `"letter"`, or `"word"` for Arabic | Animate each letter or each word |
 | `delay` | `number` |  | Seconds before it starts |
 
 ## Example
@@ -1059,9 +1256,15 @@ export function Hero() {
 }
 ```
 
+## Right to left
+
+**Flips.** Arabic letters join, so Arabic text rises word by word on its own.
+
+Nothing to pass. Never force `by="letter"` on Arabic.
+
 ## Do and don't
 
-- Do use `by="word"` for long lines and Arabic.
+- Do use `by="word"` for long lines.
 - Don't use it on more than one or two lines per screen.
 
 # Search input (`search-input`)
@@ -1086,6 +1289,7 @@ Site-wide search with results in a menu.
 | `onChange` | `(v: string) => void` | required | Called on every change and on clear |
 | `placeholder` | `string` |  | Hint text |
 | `label` | `string` |  | Accessible name |
+| `clearLabel` | `string` | `"Clear search"` | Accessible name of the clear button |
 
 ## Example
 
@@ -1098,6 +1302,12 @@ export function DealSearch() {
   return <SearchInput label="Search deals" placeholder="Search by name or company" value={q} onChange={setQ} />;
 }
 ```
+
+## Right to left
+
+**Flips.** The magnifier moves to the right and the clear button to the left.
+
+Nothing to pass. Translate `placeholder`, `label` and `clearLabel`.
 
 ## Do and don't
 
@@ -1149,6 +1359,12 @@ export function DealFilter() {
 }
 ```
 
+## Right to left
+
+**Flips.** The first tab sits on the right and the arrow keys follow.
+
+Nothing to pass. Keep the same order of `segments`.
+
 ## Do and don't
 
 - Do keep it controlled with `value` and `onChange`.
@@ -1196,11 +1412,67 @@ export function AppDock({ current }: { current: string }) {
 }
 ```
 
+## Right to left
+
+**Flips.** Badges and tooltips move to the other side.
+
+Put the dock at the start of the page with `start-0`, not `left-0`.
+
 ## Do and don't
 
 - Do pass icon components, not elements.
 - Do keep it to about seven items.
 - Don't write long labels; each one has to fit in a tooltip.
+
+# Status mark (`status-mark`)
+
+A tinted dot that settles into place, then draws its check, cross or sign.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-mark.json`
+
+## Use it for
+
+The moment something finishes: a saved form, a paid invoice, a completed step. The tinted dot settles into place, then the icon draws itself. Toasts already use it.
+
+## Not for
+
+Labels in tables and lists that are always there (use `status-pill`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `tone` | `"success" \| "error" \| "warning" \| "info" \| "loading"` | required | Colour and icon; loading spins |
+| `size` | `number` | `26` | Size of the dot in px; the icon scales with it |
+| `delay` | `number` | `0` | Seconds to wait before it starts |
+| `className` | `string` | | Extra classes |
+
+## Example
+
+```tsx
+import { StatusMark } from "@/components/ui/status-mark";
+
+export function Paid() {
+  return (
+    <div className="grid justify-items-center gap-3 text-center">
+      <StatusMark tone="success" size={56} />
+      <p className="font-semibold">Invoice paid</p>
+    </div>
+  );
+}
+```
+
+## Right to left
+
+**Stays.** A check is a picture, not a direction.
+
+Nothing to pass.
+
+## Do and don't
+
+- Do put words next to it; screen readers skip the mark.
+- Do change its `key` to play it again.
+- Don't show a row of them drawing at the same time; space them with `delay`.
 
 # Status pill (`status-pill`)
 
@@ -1241,11 +1513,89 @@ export function OrderStatus() {
 }
 ```
 
+## Right to left
+
+**Flips.** The icon moves to the right of the text.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do map each status to one tone and keep it the same across the app.
 - Don't pass raw colours; pick a tone.
 - Do use `StatusDot` for a quieter version: text with a dot and no background.
+
+# Sweep (`sweep`)
+
+A wave of soft light that crosses a card or the whole page and leaves the new content behind it.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/sweep.json`
+
+## Use it for
+
+A change worth noticing: a new language, a new plan, a finished step. A wave of soft light leaves the point that was pressed and the new content is behind it. `Sweep` turns one area; `sweepPage` turns the whole page.
+
+## Not for
+
+Tabs, filters and other things people press many times a day. Those should change at once.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `swapKey` | `string \| number` | required | Change it to sweep to the new children |
+| `children` | `ReactNode` | required | The content; the old content stays until the wave has passed |
+| `origin` | `"pointer" \| "center" \| "top" \| "bottom" \| "start" \| "end" \| Element \| { x; y }` | `"pointer"` | Where the wave starts; a point is in window px |
+| `colors` | `string[]` | sky, coral, lemon, mint tokens | Up to 8 CSS colours that flow around the wave |
+| `duration` | `number` | `3` | Seconds to the last light; the content has changed long before |
+| `band` | `number` | `90` | Size of the light in px: a short glow ahead, a long tail behind; 0 hides it |
+| `waves` | `number` | `2` | Slow bulges around the front |
+| `wobble` | `number` | `14` | How far the front bulges in px; 0 is a circle |
+| `softness` | `number` | `10` | Blur of the content under the front in px |
+| `lens` | `number` | `0.5` | How much the content swells as the front passes, 0 to 1 |
+| `shine` | `number` | `0.6` | Light on the crest, 0 to 1 |
+| `edge` | `number` | `0.7` | Colour left on the edges of the box as the wave goes, 0 to 1 |
+| `gravity` | `number` | `0` | How hard the old content is pulled in towards the start before the wave breaks out, 0 to 1 |
+| `particles` | `number` | `0` | Tiny specks that dart in to the start, then drift out with the wave; up to 400 |
+| `gather` | `number` | `0.9` | Seconds the pull lasts, when there is gravity or particles |
+| `onDone` | `() => void` | | Runs when the wave has left |
+| `className` | `string` | | Classes for the box; give it the card's radius |
+
+`sweepPage(change, options)` takes the same options from `origin` to `gather`. Make the change inside it: `sweepPage(() => setLang("ar"))`. It returns a promise. The bends of `gravity` and `lens` show in Chrome, Edge and other Chromium browsers; elsewhere the light, the soft focus and the specks play without them. Without view transitions, or with reduced motion, the page just changes.
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { Sweep } from "@/components/ui/sweep";
+
+export function PlanCard() {
+  const [plan, setPlan] = useState<"Monthly" | "Yearly">("Monthly");
+  return (
+    <div className="grid gap-4">
+      <Sweep swapKey={plan} className="rounded-[24px]" colors={["var(--op-sky)", "var(--op-mint)"]}>
+        <div className="pane p-6 text-2xl font-semibold">{plan}</div>
+      </Sweep>
+      <button onClick={() => setPlan(plan === "Monthly" ? "Yearly" : "Monthly")}>Change plan</button>
+    </div>
+  );
+}
+```
+
+## Right to left
+
+**Flips.** `origin="start"` begins on the right. A wave from the press looks the same.
+
+Nothing to pass. It is a good moment for the language switch itself.
+
+## Do and don't
+
+- Do give each side a solid background, so the old content does not show through.
+- Do use `gravity={0.7} particles={90}` for a big moment such as a payment or a launch, and leave both out for the rest.
+- Do expect the page to hold still while `sweepPage` runs: scrolling waits until the new content is in place.
+- Do keep `duration` between 2 and 4 seconds; a page can be used again after about half of it.
+- Don't use it for more than one moment on a screen.
+- Don't change `swapKey` on every keystroke or poll.
 
 # Theme toggle (`theme-toggle`)
 
@@ -1288,6 +1638,12 @@ export function HeaderTheme() {
   );
 }
 ```
+
+## Right to left
+
+**Same in both.** The sun and the moon are not mirrored.
+
+Translate `label`.
 
 ## Do and don't
 
@@ -1345,9 +1701,16 @@ export function SaveButton({ save }: { save: () => Promise<void> }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The icon moves to the right and the action to the left.
+
+Follows the page. Use `top-center` or `bottom-center`, which suit both directions.
+
 ## Do and don't
 
 - Do mount one `OpalToaster` and import `toast` from the same file.
+- Do leave the icon alone: it draws itself when the toast lands, and again when a promise resolves.
 - Do write calm, specific messages with no exclamation marks.
 - Don't use toasts for errors the user must fix in a form; show those next to the field.
 

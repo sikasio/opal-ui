@@ -29,6 +29,12 @@ export function Health() {
 }
 ```
 
+## Right to left
+
+**Stays.** It reads like a speedometer, which nobody mirrors.
+
+Nothing to pass. Translate `label` and `caption`.
+
 ## Do and don't
 
 - Do keep `value` between 0 and 100.

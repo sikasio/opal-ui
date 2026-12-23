@@ -1,5 +1,5 @@
 ---json
-{"name": "detail-drawer", "exports": {"DetailDrawer": ["open", "onClose", "title", "description", "children", "footer", "side", "dir", "size", "closeOnBackdrop"]}, "related": ["data-table", "confirm-dialog"]}
+{"name": "detail-drawer", "exports": {"DetailDrawer": ["open", "onClose", "title", "description", "children", "footer", "side", "dir", "size", "closeOnBackdrop", "closeLabel"]}, "related": ["data-table", "confirm-dialog"]}
 ---
 
 ## Use it for
@@ -24,6 +24,7 @@ Short confirmations (use `confirm-dialog`).
 | `dir` | `"ltr" \| "rtl" \| "auto"` | `"auto"` | Reading direction of the panel |
 | `size` | `number \| string` | 460px / 560px | Width for side drawers, height for top and bottom |
 | `closeOnBackdrop` | `boolean` | `true` | Close when the backdrop is clicked |
+| `closeLabel` | `string` | `"Close"` | Accessible name of the close button |
 
 ## Example
 
@@ -43,6 +44,12 @@ export function DealDrawer() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** `side="end"` opens from the left and `side="start"` from the right.
+
+Follows the page; pass `dir` when only part of the page is right to left. Translate `closeLabel`. Never use `side="left"` or `side="right"` for this.
 
 ## Do and don't
 

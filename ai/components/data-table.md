@@ -43,6 +43,12 @@ export function Deals({ rows }: { rows: Deal[] }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The first column moves to the right and `align: "end"` moves to the left.
+
+Nothing to pass. Translate `empty`.
+
 ## Do and don't
 
 - Do add `sort` to columns people compare.

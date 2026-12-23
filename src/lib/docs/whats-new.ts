@@ -13,6 +13,30 @@ export const releases: Release[] = [
     intro: "Two developers asked for the same thing after our launch, so we built it.",
     changes: [
       {
+        title: "Sweep",
+        text: "A wave of soft light that crosses a card or the whole page and leaves the new content behind it. Add gravity and particles for a big moment, tune everything with sliders, then copy the code.",
+        href: "/components/foundation/sweep",
+        link: "Play with it",
+      },
+      {
+        title: "Checks that draw themselves",
+        text: "In a toast, the dot settles into place and the check draws itself. Use the same mark anywhere with the new Status mark.",
+        href: "/components/feedback/status-mark",
+        link: "See the status mark",
+      },
+      {
+        title: "Opal motion for your AI",
+        text: "The MCP server and the skill now describe Opal's animations by name, with exact timing and curves, so what your AI adds moves like the rest.",
+        href: "/components/mcp",
+        link: "Connect the MCP server",
+      },
+      {
+        title: "Every component in Arabic",
+        text: "Each component page now switches between English and Arabic, so you can see what flips and what stays. There is a full right to left guide, and your AI follows it: check_code points out classes that would sit on the wrong side.",
+        href: "/components/right-to-left",
+        link: "Read the guide",
+      },
+      {
         title: "Wrong props get caught",
         text: "The MCP server has a new tool, check_code. Your AI sends it the file it wrote and hears about props that do not exist, missing props, wrong values and wrong imports, each with a fix.",
         href: "/components/mcp#check-code",

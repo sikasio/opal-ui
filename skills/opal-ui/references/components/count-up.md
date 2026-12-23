@@ -29,6 +29,12 @@ export function Total() {
 }
 ```
 
+## Right to left
+
+**Stays.** Digits run left to right inside Arabic text.
+
+Pass a `format` for the currency. Wrap signs and units in `<span dir="ltr">` when they must stay on one side.
+
 ## Do and don't
 
 - Do pass a `format` for money and large numbers.

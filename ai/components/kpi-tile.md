@@ -43,6 +43,12 @@ export function Kpis() {
 }
 ```
 
+## Right to left
+
+**Flips.** The number moves to the right and the small chart to the left. The chart itself is not mirrored.
+
+Nothing to pass. Put the unit in the page language in `format`.
+
 ## Do and don't
 
 - Do give each tile in a row its own tone and pass `index` in order.

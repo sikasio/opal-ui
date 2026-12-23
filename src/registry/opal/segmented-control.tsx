@@ -22,7 +22,7 @@ export function SegmentedControl<T extends string>({
   segments,
   label,
   size = "md",
-  dir = "ltr",
+  dir,
 }: {
   value: T;
   onChange: (v: T) => void;
@@ -30,6 +30,7 @@ export function SegmentedControl<T extends string>({
   /** Accessible name of the tab list. */
   label: string;
   size?: "sm" | "md";
+  /** Reading direction. Follows the page when left out. */
   dir?: "ltr" | "rtl";
 }) {
   const i = Math.max(0, segments.findIndex((s) => s.value === value));
@@ -47,16 +48,18 @@ export function SegmentedControl<T extends string>({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [i, segments.length]);
+  }, [i, segments.length, dir]);
   return (
     <div className="noscroll max-w-full overflow-x-auto rounded-full">
       <div
         ref={list}
+        dir={dir}
         role="tablist"
         aria-label={label}
         onKeyDown={(e) => {
-          const fwd = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
-          const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+          const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+          const fwd = rtl ? "ArrowLeft" : "ArrowRight";
+          const back = rtl ? "ArrowRight" : "ArrowLeft";
           if (e.key !== fwd && e.key !== back) return;
           e.preventDefault();
           const n = (i + (e.key === fwd ? 1 : segments.length - 1)) % segments.length;

@@ -35,6 +35,12 @@ export function OrderStatus() {
 }
 ```
 
+## Right to left
+
+**Flips.** The icon moves to the right of the text.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do map each status to one tone and keep it the same across the app.

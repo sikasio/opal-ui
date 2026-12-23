@@ -9,12 +9,15 @@ export function SearchInput({
   onChange,
   placeholder = "Search",
   label = "Search",
+  clearLabel = "Clear search",
   className,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   label?: string;
+  /** Accessible name of the clear button. */
+  clearLabel?: string;
   className?: string;
 }) {
   return (
@@ -32,7 +35,7 @@ export function SearchInput({
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Clear search"
+          aria-label={clearLabel}
           className="absolute end-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-well hover:text-ink"
         >
           <X className="size-3.5" weight="bold" />

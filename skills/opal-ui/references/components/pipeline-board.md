@@ -18,6 +18,7 @@ Read-only lists (use `data-table`).
 | `cards` | `{ id; column; title; subtitle?; value?; footer? }[]` | required | Cards; `column` is a column id |
 | `onMove` | `(cardId, columnId) => void` | required | Update your data here; the board is controlled |
 | `format` | `(n: number) => string` |  | Formats card values and column totals |
+| `empty` | `ReactNode` | `"Drop a deal here"` | Shown in a stage with no cards |
 
 ## Example
 
@@ -37,6 +38,12 @@ export function Pipeline() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** The first stage sits on the right, and stages run the way you read.
+
+Nothing to pass. Translate `empty`.
 
 ## Do and don't
 

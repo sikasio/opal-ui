@@ -34,6 +34,12 @@ export function RecentOrders() {
 }
 ```
 
+## Right to left
+
+**Flips.** The title starts on the right and the action moves to the left.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do use `panel` instead of building your own card.

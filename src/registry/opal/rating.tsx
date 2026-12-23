@@ -3,9 +3,20 @@ import { cn } from "@/lib/utils";
 const STAR = "M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z";
 
 /** Five stars filled to the value (halves included), with an optional review count. */
-export function Rating({ value, count, className }: { value: number; count?: number; className?: string }) {
+export function Rating({
+  value,
+  count,
+  label = (v, n) => `${v.toFixed(1)} out of 5${n !== undefined ? `, ${n} reviews` : ""}`,
+  className,
+}: {
+  value: number;
+  count?: number;
+  /** What screen readers say. */
+  label?: (value: number, count?: number) => string;
+  className?: string;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-sm", className)} aria-label={`${value.toFixed(1)} out of 5${count !== undefined ? `, ${count} reviews` : ""}`}>
+    <span className={cn("inline-flex items-center gap-1.5 text-sm", className)} role="img" aria-label={label(value, count)}>
       <span className="relative inline-flex" aria-hidden>
         <span className="flex gap-0.5">
           {Array.from({ length: 5 }, (_, i) => (

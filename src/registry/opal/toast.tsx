@@ -1,34 +1,19 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Check, CircleNotch, Info, Warning, X } from "@phosphor-icons/react";
 import { Toaster as Sonner, toast as sonner, type ExternalToast, type ToasterProps } from "sonner";
+import { StatusMark } from "./status-mark";
 
 /**
- * Opal toasts: dark pills that rise in, with a tinted icon per tone and an
- * optional action. Mount <OpalToaster /> once, then call toast.success(...) etc.
+ * Opal toasts: dark pills that rise in. The tinted dot settles, then its icon
+ * draws itself. An action is optional. Mount <OpalToaster /> once, then call toast.success(...) etc.
  */
 
-type Tone = "success" | "error" | "warning" | "info" | "loading";
-
-const tint: Record<Tone, string> = {
-  success: "bg-mint text-[#14202a]",
-  error: "bg-coral text-[#2a1414]",
-  warning: "bg-lemon text-[#2a2414]",
-  info: "bg-sky text-[#14202a]",
-  loading: "bg-brand text-white",
-};
-
-function Dot({ tone, children }: { tone: Tone; children: ReactNode }) {
-  return <span className={`grid size-[26px] place-items-center rounded-full ${tint[tone]}`}>{children}</span>;
-}
-
 const icons = {
-  success: <Dot tone="success"><Check weight="bold" className="size-3.5" /></Dot>,
-  error: <Dot tone="error"><X weight="bold" className="size-3.5" /></Dot>,
-  warning: <Dot tone="warning"><Warning weight="bold" className="size-3.5" /></Dot>,
-  info: <Dot tone="info"><Info weight="bold" className="size-3.5" /></Dot>,
-  loading: <Dot tone="loading"><CircleNotch weight="bold" className="size-3.5 animate-spin motion-reduce:animate-none" /></Dot>,
+  success: <StatusMark tone="success" />,
+  error: <StatusMark tone="error" />,
+  warning: <StatusMark tone="warning" />,
+  info: <StatusMark tone="info" />,
+  loading: <StatusMark tone="loading" />,
 };
 
 export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";

@@ -31,11 +31,14 @@ export function PipelineBoard({
   cards,
   onMove,
   format = (n) => `$${n.toLocaleString()}`,
+  empty = "Drop a deal here",
 }: {
   columns: PipelineColumn[];
   cards: PipelineCard[];
   onMove: (cardId: string, columnId: string) => void;
   format?: (n: number) => string;
+  /** Shown in a stage with no cards. */
+  empty?: ReactNode;
 }) {
   const reduce = useReducedMotion();
   // Unique per instance, so two of these on one page never share a highlight.
@@ -112,7 +115,7 @@ export function PipelineBoard({
                 </motion.div>
               ))}
               {list.length === 0 && (
-                <p className="rounded-[16px] border border-dashed border-line-2 px-3 py-6 text-center text-xs text-faint">Drop a deal here</p>
+                <p className="rounded-[16px] border border-dashed border-line-2 px-3 py-6 text-center text-xs text-faint">{empty}</p>
               )}
             </section>
           );

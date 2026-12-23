@@ -35,6 +35,12 @@ export function Owner() {
 }
 ```
 
+## Right to left
+
+**Flips.** Stacks overlap from the right. Two Arabic initials are kept apart, so they do not join into one word.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do always pass `name`, even with a photo.

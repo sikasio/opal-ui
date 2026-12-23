@@ -38,6 +38,12 @@ export function HeaderTheme() {
 }
 ```
 
+## Right to left
+
+**Same in both.** The sun and the moon are not mirrored.
+
+Translate `label`.
+
 ## Do and don't
 
 - Do set `data-theme` on `<html>` in `onChange`; Opal colours read it.

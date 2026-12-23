@@ -33,6 +33,7 @@ export function BarChart({
   valueLabel?: string;
   avgLabel?: (avg: number) => string;
   height?: number;
+  /** Which way time runs. Default ltr, on right to left pages too; rtl mirrors the chart. */
   dir?: "ltr" | "rtl";
 }) {
   const reduce = useReducedMotion();
@@ -166,15 +167,18 @@ export function BarChart({
           transition={{ duration: 0.35, ease: CALM }}
           aria-hidden="true"
         >
-          <p className="mb-[7px] font-semibold">{cur.label}</p>
-          <dl className="grid gap-1">
-            {[{ label: valueLabel, value: cur.value }, ...(cur.details ?? [])].map((r) => (
-              <div key={r.label} className="flex justify-between gap-[18px]">
-                <dt className="opacity-70">{r.label}</dt>
-                <dd className="font-semibold tabular-nums">{r.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* The tooltip reads in its own language, whichever way the chart runs. */}
+          <div dir="auto">
+            <p className="mb-[7px] font-semibold">{cur.label}</p>
+            <dl className="grid gap-1">
+              {[{ label: valueLabel, value: cur.value }, ...(cur.details ?? [])].map((r) => (
+                <div key={r.label} className="flex justify-between gap-[18px]">
+                  <dt className="opacity-70">{r.label}</dt>
+                  <dd className="font-semibold tabular-nums">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </motion.div>
       </AnimatePresence>
       <p className="sr-only" aria-live="polite">

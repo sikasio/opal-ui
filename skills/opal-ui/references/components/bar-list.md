@@ -27,6 +27,12 @@ export function LeadSources() {
 }
 ```
 
+## Right to left
+
+**Flips.** Bars fill from the right, where the label starts.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do sort items from largest to smallest.

@@ -53,9 +53,14 @@ export function OrderFlow() {
 }
 ```
 
+## Right to left
+
+**Flips.** The layout is mirrored, so the first step sits on the right.
+
+Pass `dir="rtl"`. It does not follow the page. Keep the same `x` values; they are mirrored for you.
+
 ## Do and don't
 
 - Do set `active` only on lines that have something moving.
 - Do pass `ink="#fff"` on nodes with deep tones so text stays readable.
-- Do pass `dir="rtl"` on Arabic pages.
 - Don't light up every line; when everything moves, nothing stands out.

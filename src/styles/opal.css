@@ -16,6 +16,9 @@
 
 @custom-variant dark (&:is([data-theme="dark"] *));
 
+/* Arabic, Persian and Urdu letters join. Spacing them apart or together breaks the word. */
+:lang(ar), :lang(fa), :lang(ur) { letter-spacing: 0; }
+
 @theme inline {
   --font-sans: var(--font-urbanist), var(--font-tajawal), "Avenir Next", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;

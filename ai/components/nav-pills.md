@@ -38,6 +38,12 @@ export function TopNav({ current }: { current: string }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The first item sits on the right and the highlight stretches the right way.
+
+Nothing to pass. Keep the same item order.
+
 ## Do and don't
 
 - Do pass `linkAs={Link}` in Next.js so links stay client side.

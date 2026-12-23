@@ -27,6 +27,12 @@ export function Online({ count }: { count: number }) {
 }
 ```
 
+## Right to left
+
+**Flips.** The dot moves to the right of the number.
+
+Nothing to pass.
+
 ## Do and don't
 
 - Do use it only for numbers that really update.

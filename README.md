@@ -28,7 +28,7 @@ Copy any piece into your React project with one command and make it yours.
 - **Copy, not install.** Each component lands in your project as a file you own. No package to fight, no lock in.
 - **Motion that settles.** Numbers count up, pills stretch and settle, charts draw in, cards land in reading order. Everything respects reduced motion.
 - **Six palettes, light and dark.** Swap the whole look with one attribute. Every colour is a CSS variable.
-- **Right to left ready.** Built and tested in Arabic and English, so layouts, charts and animations flip correctly.
+- **Right to left ready.** Built and tested in Arabic and English, so layouts and animations flip, while time charts and numbers stay left to right. Every component page has an English and Arabic switch. [See what flips and what stays](https://opalui.sikasio.com/components/right-to-left).
 - **Real dashboards included.** Two full templates show the pieces working together.
 
 ## Install
@@ -83,6 +83,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | [`rise-text`](src/registry/opal/rise-text.tsx) | Text whose letters rise out of a mask one after another, like the dashboard titles. |
 | [`palette-picker`](src/registry/opal/palette-picker.tsx) | Swatch cards to pick a colour palette, with a sliding selection ring. |
 | [`theme-toggle`](src/registry/opal/theme-toggle.tsx) | Light and dark switch: the new theme spreads out of the button as a soft wave. |
+| [`sweep`](src/registry/opal/sweep.tsx) | A wave of soft light that crosses a card or the whole page and leaves the new content behind it. |
 
 **Layout**
 
@@ -142,6 +143,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | [`notification-center`](src/registry/opal/notification-center.tsx) | A bell with an unread badge that opens a panel of notices. |
 | [`confirm-dialog`](src/registry/opal/confirm-dialog.tsx) | One dialog for every confirmation, with an optional required reason. |
 | [`toast`](src/registry/opal/toast.tsx) | Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. |
+| [`status-mark`](src/registry/opal/status-mark.tsx) | A tinted dot that settles into place, then draws its check, cross or sign. |
 
 **Illustrations**
 
@@ -161,7 +163,7 @@ Every component takes plain props, no context or provider. A few that come up of
 | `flow-diagram` | `nodes`, `edges`, `pulseDuration` (speed), `pulseLength`, `pulseGlow`, `lineStyle`, `hubStyle`, `dir`, `onNodeClick` |
 | `confirm-dialog` | `options` (`title`, `description`, `confirmLabel`, `tone`, `reasonLabel`), `onClose` |
 
-**Right to left.** Components follow `dir="rtl"` on the page. The toast, drawer and flow diagram also take their own `dir`, so one part of a page can read the other way.
+**Right to left.** Components follow `dir="rtl"` on the page. Time charts, dials and numbers stay left to right on purpose; pass `dir="rtl"` to the bar and area charts to mirror them. The flow diagram needs `dir="rtl"` to flip, and the toast and drawer take their own `dir`, so one part of a page can read the other way.
 
 <img src="brand/screenshots/components.jpg" alt="Bar chart component page with a live preview, Preview and Code tabs and the install steps" width="100%" />
 

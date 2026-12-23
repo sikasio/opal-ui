@@ -1,4 +1,6 @@
 import {
+  CheckCircle,
+  Drop,
   AppWindow,
   Article,
   BellRinging,
@@ -61,6 +63,8 @@ export const docIcon: Record<string, Icon> = {
   "search-input": MagnifyingGlass,
   "pipeline-board": Kanban,
   toast: ChatCircleDots,
+  "status-mark": CheckCircle,
+  sweep: Drop,
   "flow-diagram": FlowArrow,
 };
 

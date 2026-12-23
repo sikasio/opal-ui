@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import {
-  AnimatePresence,
   animate,
   motion,
   useMotionValue,
@@ -17,6 +16,7 @@ import { Count, CALM, EXPO, IN_OUT } from "@/components/admin/motion";
 import { useI18n } from "@/lib/i18n/client";
 import { formatDate, formatNumber, formatPercent } from "@/lib/format";
 import type { DailyPoint } from "@/lib/types";
+import { BarChart } from "@/registry/opal/bar-chart";
 import { cn } from "@/lib/utils";
 
 const fillY = (v: number, max: number) => (1 - Math.min(1, v / Math.max(max, 1e-9))) * 100;
@@ -306,29 +306,7 @@ export function ScoreCard({
 export function RequestsChart({ daily }: { daily: DailyPoint[] }) {
   const { t, locale } = useI18n();
   const o = t.overview;
-  const last = daily.length - 1;
-  const [pinned, setPinned] = useState(last);
-  const [shown, setShown] = useState(last);
-  const btns = useRef<(HTMLButtonElement | null)[]>([]);
-  const values = daily.map((d) => d.requests);
-  const top = Math.max(...values) * 1.08;
-  const step = [5, 10, 15, 20, 25, 30].find((s) => s * 4 >= top) ?? 30;
-  const max = step * 4;
-  const avg = values.reduce((a, b) => a + b, 0) / values.length;
-  const total = values.reduce((a, b) => a + b, 0);
-  const cur = daily[shown];
-  const fwd = locale === "ar" ? "ArrowLeft" : "ArrowRight";
-  const back = locale === "ar" ? "ArrowRight" : "ArrowLeft";
-
-  const onKey = (i: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
-    const n = e.key === fwd ? i + 1 : e.key === back ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
-    if (n < 0 || n > last) return;
-    e.preventDefault();
-    setPinned(n);
-    setShown(n);
-    btns.current[n]?.focus();
-  };
-
+  const total = daily.reduce((a, d) => a + d.requests, 0);
   return (
     <>
       <header className="mb-3.5 flex min-h-8 flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -337,128 +315,20 @@ export function RequestsChart({ daily }: { daily: DailyPoint[] }) {
         </h2>
         <span className="text-[12.5px] text-faint">{o.chartTotal(formatNumber(total, locale))}</span>
       </header>
-      <div className="relative pb-7">
-        <div className="relative h-[238px] max-sm:h-[210px]">
-          {/* y axis */}
-          <div className="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, i) => (
-              <div key={i} className="relative h-0 ps-10">
-                <motion.i
-                  className="block origin-[inherit] border-t border-dashed border-line-2 ltr:origin-left rtl:origin-right"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1.1, ease: EXPO, delay: 0.55 + i * 0.06 }}
-                />
-                <span className="absolute start-0 -top-2 w-8 text-end text-[11px] text-faint">{Math.round(max * (1 - i / 4))}</span>
-              </div>
-            ))}
-          </div>
-          {/* average line */}
-          <motion.div
-            className="pointer-events-none absolute end-0 start-10 top-0 z-[2] h-0 border-t-[1.5px] border-dashed border-[var(--op-c4)]"
-            initial={{ opacity: 0, top: "100%" }}
-            animate={{ opacity: 1, top: `${fillY(avg, max)}%` }}
-            transition={{ duration: 1, ease: EXPO, delay: 1.3 }}
-            aria-hidden="true"
-          >
-            <span className="absolute -top-[21px] end-0 rounded-md bg-info-soft px-[7px] py-px text-[11px] font-semibold text-info">
-              {o.avg(avg.toFixed(1))}
-            </span>
-          </motion.div>
-          <div
-            role="group"
-            aria-label={o.chartAria}
-            className="absolute inset-y-0 end-0 start-10 grid"
-            style={{ gridTemplateColumns: `repeat(${daily.length}, minmax(0, 1fr))` }}
-            onPointerLeave={(e) => e.pointerType === "mouse" && setShown(pinned)}
-          >
-            {daily.map((d, i) => {
-              const on = i === shown;
-              return (
-                <button
-                  key={d.date}
-                  ref={(el) => {
-                    btns.current[i] = el;
-                  }}
-                  type="button"
-                  tabIndex={i === pinned ? 0 : -1}
-                  aria-label={`${formatDate(d.date, locale)}: ${d.requests}`}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setShown(i)}
-                  onFocus={() => setShown(i)}
-                  onClick={() => {
-                    setPinned(i);
-                    setShown(i);
-                  }}
-                  onKeyDown={onKey(i)}
-                  className="group relative flex h-full justify-center rounded-[10px] focus-visible:outline-offset-[-2px]"
-                >
-                  <span className="relative h-full w-[min(26px,66%)] overflow-hidden rounded-full">
-                    <motion.span
-                      className="hatch absolute inset-0 rounded-full"
-                      initial={{ y: "100%" }}
-                      animate={{ y: `${fillY(d.requests, max)}%` }}
-                      transition={{ duration: 1.1, ease: EXPO, delay: 0.55 + i * 0.04 }}
-                    />
-                    {on && (
-                      <motion.span
-                        layoutId="lens"
-                        className="lens absolute inset-x-0 bottom-0 rounded-full"
-                        style={{ top: `${fillY(d.requests, max)}%` }}
-                        transition={{ duration: 0.55, ease: EXPO }}
-                      >
-                        <span className="absolute left-1/2 top-[7px] -ml-[5px] size-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,.3)]" />
-                      </motion.span>
-                    )}
-                  </span>
-                  <span
-                    className={cn(
-                      "absolute -bottom-[25px] whitespace-nowrap text-[11px] transition-colors",
-                      on ? "font-semibold" : "text-faint",
-                      i % 2 === 1 && !on && "max-sm:opacity-0",
-                    )}
-                  >
-                    {new Date(d.date).getDate()}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {/* tooltip card for the chosen day */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={shown}
-            className="tip pointer-events-none absolute top-0 z-[3] min-w-[170px] rounded-xl px-3 py-2.5 text-xs"
-            style={
-              shown > last / 2
-                ? { insetInlineEnd: `calc(${((last - shown) / daily.length) * 100}% + 4px)` }
-                : { insetInlineStart: `calc(40px + ${(shown / daily.length) * 100}% )` }
-            }
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            transition={{ duration: 0.35, ease: CALM }}
-            aria-hidden="true"
-          >
-            <p className="mb-[7px] font-semibold">{formatDate(cur.date, locale)}</p>
-            <dl className="grid gap-1">
-              {[
-                [o.tipRequests, cur.requests],
-                [o.tipAccepted, cur.accepted],
-                [o.tipCompleted, cur.completed],
-              ].map(([k, v]) => (
-                <div key={k as string} className="flex justify-between gap-[18px]">
-                  <dt className="opacity-70">{k}</dt>
-                  <dd className="font-semibold">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </motion.div>
-        </AnimatePresence>
-        <p className="sr-only" aria-live="polite">
-          {formatDate(cur.date, locale)}: {cur.requests}
-        </p>
-      </div>
+      {/* Time runs left to right in Arabic too. */}
+      <BarChart
+        points={daily.map((d) => ({
+          label: formatDate(d.date, locale),
+          short: String(new Date(d.date).getDate()),
+          value: d.requests,
+          details: [
+            { label: o.tipAccepted, value: d.accepted },
+            { label: o.tipCompleted, value: d.completed },
+          ],
+        }))}
+        valueLabel={o.tipRequests}
+        avgLabel={(avg) => o.avg(avg.toFixed(1))}
+      />
     </>
   );
 }

@@ -6,7 +6,8 @@ const initials = (name: string) =>
     .split(/\s+/)
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
+    // The invisible joint keeps two Arabic initials from joining into one word.
+    .join("\u200c");
 
 /** A soft colour picked from the name, so the same person always gets the same tint. */
 const hue = (name: string) => ([...name].reduce((a, c) => a + c.charCodeAt(0), 0) * 47) % 360;

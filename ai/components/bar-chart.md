@@ -18,7 +18,7 @@ Ranked categories (use `bar-list`).
 | `valueLabel` | `string` |  | Name of the value in the tooltip |
 | `avgLabel` | `(avg: number) => string` |  | Text for the average line |
 | `height` | `number` |  | Chart height |
-| `dir` | `"ltr" \| "rtl"` |  | Reading direction |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Which way time runs; `rtl` mirrors the chart |
 
 ## Example
 
@@ -35,6 +35,12 @@ export function NewDeals() {
   );
 }
 ```
+
+## Right to left
+
+**Stays.** Time runs left to right in every language. Tooltips read in their own language.
+
+Nothing to pass. Use `dir="rtl"` only if every time chart in the product is mirrored.
 
 ## Do and don't
 

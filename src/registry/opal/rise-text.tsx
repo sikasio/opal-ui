@@ -4,23 +4,26 @@ import type { ElementType } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
+/** Scripts whose letters join: Arabic, Persian, Urdu and Syriac. Splitting them breaks the word. */
+const JOINED = /[\u0600-\u074f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/;
 const EXPO = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Text whose letters rise out of a mask one after another, like the
- * dashboard page titles. Use `by="word"` for scripts with joined letters
- * (Arabic) or long sentences. Re-key it to replay.
+ * dashboard page titles. Arabic rises word by word, because its letters join.
+ * Use `by="word"` for long sentences. Re-key it to replay.
  */
 export function RiseText({
   text,
   as: Tag = "h1",
-  by = "letter",
+  by,
   delay = 0,
   className,
   letterClassName,
 }: {
   text: string;
   as?: ElementType;
+  /** Default letter, or word when the text is Arabic. */
   by?: "letter" | "word";
   delay?: number;
   className?: string;
@@ -29,7 +32,8 @@ export function RiseText({
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
-  const step = by === "word" ? 0.06 : 0.02;
+  const whole = by === "word" || JOINED.test(text);
+  const step = whole ? 0.06 : 0.02;
   let n = 0;
   return (
     <Tag aria-label={text} className={cn("text-balance", className)}>
@@ -37,7 +41,7 @@ export function RiseText({
         <span key={`${w}-${wi}`} aria-hidden="true">
           {/* Extra room above and below (taken back with negative margins) so tall letters and gradient text are never cut. */}
           <span className="-my-[.2em] inline-block overflow-hidden py-[.2em] align-top">
-            {(by === "word" ? [w] : [...w]).map((c, ci) => {
+            {(whole ? [w] : [...w]).map((c, ci) => {
               const d = delay + n++ * step;
               return (
                 <motion.span

@@ -13,8 +13,8 @@ export const metadata = {
 
 const tools = [
   ["list_components", "Every component with a one line description and its install command."],
-  ["get_component", "When to use a component, its exact props, an example, and do and don't. Add include_source for the code, or include_schema for the props as JSON."],
-  ["check_code", "Reads the code your AI wrote and points out props that do not exist, missing props, wrong values and wrong imports, each with a fix."],
+  ["get_component", "When to use a component, its exact props, an example, what it does right to left, and do and don't. Add include_source for the code, or include_schema for the props as JSON."],
+  ["check_code", "Reads the code your AI wrote and points out props that do not exist, missing props, wrong values, wrong imports and classes that break right to left, each with a fix."],
   ["get_guidelines", "Opal's rules for setup, colours, surfaces, motion, right to left and layout."],
   ["get_template", "How the sales CRM and operations admin screens are put together."],
   ["search, fetch", "Find anything in Opal by keyword. ChatGPT uses these two."],

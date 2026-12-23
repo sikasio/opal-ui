@@ -37,6 +37,12 @@ export function AppDock({ current }: { current: string }) {
 }
 ```
 
+## Right to left
+
+**Flips.** Badges and tooltips move to the other side.
+
+Put the dock at the start of the page with `start-0`, not `left-0`.
+
 ## Do and don't
 
 - Do pass icon components, not elements.

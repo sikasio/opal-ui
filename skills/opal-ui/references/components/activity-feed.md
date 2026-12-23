@@ -34,6 +34,12 @@ export function DealActivity() {
 }
 ```
 
+## Right to left
+
+**Flips.** The icons and the line move to the right. Times stay readable as they are.
+
+Nothing to pass. Write `time` in the page language.
+
 ## Do and don't
 
 - Do use Opal tones for `tone`.

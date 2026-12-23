@@ -31,7 +31,7 @@ function smooth(pts: [number, number][]) {
 }
 
 /**
- * A soft area chart for one or two series over time. It draws in from the left,
+ * A soft area chart for one or two series over time. It draws in from the first point,
  * and hovering shows a guide line with every series' value for that point.
  */
 export function AreaChart({
@@ -39,11 +39,14 @@ export function AreaChart({
   series,
   format = (n) => n.toLocaleString(),
   height = 240,
+  dir = "ltr",
 }: {
   labels: string[];
   series: AreaSeries[];
   format?: (n: number) => string;
   height?: number;
+  /** Which way time runs. Default ltr, on right to left pages too; rtl mirrors the chart. */
+  dir?: "ltr" | "rtl";
 }) {
   const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
@@ -51,7 +54,8 @@ export function AreaChart({
   const [hover, setHover] = useState<number | null>(null);
   const n = labels.length;
   const max = Math.max(1, ...series.flatMap((s) => s.values)) * 1.1;
-  const x = (i: number) => PAD.left + (i / Math.max(1, n - 1)) * (W - PAD.left - PAD.right);
+  const rtl = dir === "rtl";
+  const x = (i: number) => PAD.left + ((rtl ? n - 1 - i : i) / Math.max(1, n - 1)) * (W - PAD.left - PAD.right);
   const y = (v: number) => PAD.top + (1 - v / max) * (H - PAD.top - PAD.bottom);
   const colors = ["var(--op-c1)", "var(--op-c3)", "var(--op-c4)"];
   const step = Math.ceil(n / 7);
@@ -61,11 +65,12 @@ export function AreaChart({
     if (!r) return;
     const rel = ((e.clientX - r.left) / r.width) * W;
     const i = Math.round(((rel - PAD.left) / (W - PAD.left - PAD.right)) * (n - 1));
-    setHover(Math.max(0, Math.min(n - 1, i)));
+    const at = Math.max(0, Math.min(n - 1, i));
+    setHover(rtl ? n - 1 - at : at);
   };
 
   return (
-    <div ref={box} className="relative w-full" style={{ height }} onPointerMove={onMove} onPointerLeave={() => setHover(null)} dir="ltr">
+    <div ref={box} className="relative w-full" style={{ height }} onPointerMove={onMove} onPointerLeave={() => setHover(null)} dir={dir}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" role="img" aria-label={series.map((s) => s.name).join(", ")}>
         <defs>
           {series.map((s, si) => (
@@ -75,7 +80,7 @@ export function AreaChart({
             </linearGradient>
           ))}
           <clipPath id={`${id}reveal`}>
-            <motion.rect x="0" y="0" height={H} initial={{ width: reduce ? W : 0 }} animate={{ width: W }} transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }} />
+            <motion.rect y="0" height={H} initial={{ width: reduce ? W : 0, attrX: rtl && !reduce ? W : 0 }} animate={{ width: W, attrX: 0 }} transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }} />
           </clipPath>
         </defs>
         {[0.25, 0.5, 0.75].map((g) => (
@@ -109,8 +114,9 @@ export function AreaChart({
       </div>
       {hover !== null && (
         <div
+          dir="auto"
           className="float pointer-events-none absolute top-2 z-10 grid min-w-32 gap-1 rounded-[14px] px-3 py-2 text-xs"
-          style={{ left: `${(x(hover) / W) * 100}%`, transform: `translateX(${hover > n / 2 ? "calc(-100% - 12px)" : "12px"})` }}
+          style={{ left: `${(x(hover) / W) * 100}%`, transform: `translateX(${x(hover) > W / 2 ? "calc(-100% - 12px)" : "12px"})` }}
         >
           <b className="font-semibold">{labels[hover]}</b>
           {series.map((s, si) => (

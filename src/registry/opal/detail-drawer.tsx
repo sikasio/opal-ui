@@ -26,6 +26,8 @@ export interface DetailDrawerProps {
   size?: number | string;
   /** Close when the backdrop is clicked. Default true. */
   closeOnBackdrop?: boolean;
+  /** Accessible name of the close button. Default Close. */
+  closeLabel?: string;
 }
 
 /**
@@ -43,6 +45,7 @@ export function DetailDrawer({
   dir = "auto",
   size,
   closeOnBackdrop = true,
+  closeLabel = "Close",
 }: DetailDrawerProps) {
   const panel = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -113,7 +116,7 @@ export function DetailDrawer({
                 <h2 className="text-xl font-semibold tracking-[-0.02em]">{title}</h2>
                 {description && <p className="text-sm text-muted-foreground">{description}</p>}
               </div>
-              <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 flex-none place-items-center rounded-full transition-colors hover:bg-well">
+              <button type="button" onClick={onClose} aria-label={closeLabel} className="grid size-9 flex-none place-items-center rounded-full transition-colors hover:bg-well">
                 <X className="size-4" weight="bold" />
               </button>
             </header>

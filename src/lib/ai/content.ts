@@ -113,6 +113,18 @@ export function dosAndDonts(slug: string): { dos: string[]; donts: string[] } {
   return { dos: pick("Do"), donts: pick("Don't") };
 }
 
+export interface RtlNote {
+  kind: "flips" | "stays" | "same";
+  what: string;
+  todo: string;
+}
+
+/** What a component does on a right to left page, from its guide. */
+export function rtlNote(slug: string): RtlNote | null {
+  const m = /## Right to left\n\n\*\*(Flips|Stays|Same in both)\.\*\* (.+)\n\n(.+)\n/.exec(guides[slug]?.body ?? "");
+  return m ? { kind: m[1] === "Flips" ? "flips" : m[1] === "Stays" ? "stays" : "same", what: m[2], todo: m[3] } : null;
+}
+
 export function getGuidelines(topic?: GuidelineTopic): string {
   if (topic) return guidelines[topic];
   return GUIDELINE_TOPICS.map((t) => guidelines[t]).join("\n\n");

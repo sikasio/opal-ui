@@ -102,4 +102,25 @@ describe("check_code", () => {
       for (const [exp, props] of Object.entries(g.meta.exports)) for (const p of props) expect(rules[name].components[exp], `${name} ${exp}`).toHaveProperty(p);
     }
   });
+
+  const rtl = (code: string) => checkCode(code).rtl.map((p) => p.message);
+  it("finds classes that name a side and gives the logical one", () => {
+    expect(rtl(kpi(`<div className="ml-4 hover:-mr-2 text-left md:rounded-l-xl border-r">x</div>`))).toEqual([
+      expect.stringContaining("`ms-4`"),
+      expect.stringContaining("`hover:-me-2`"),
+      expect.stringContaining("`text-start`"),
+      expect.stringContaining("`md:rounded-s-xl`"),
+      expect.stringContaining("`border-e`"),
+    ]);
+    expect(rtl(kpi(`<div className={cn("p-2", on && "pl-[calc(1px+2px)]")}>x</div>`))[0]).toContain("`ps-[calc(1px+2px)]`");
+  });
+  it("leaves centring, full width and deliberate classes alone", () => {
+    for (const c of ["left-1/2 -translate-x-1/2", "left-0 right-0", "ltr:ml-2 rtl:mr-2", "ms-4 pe-2 start-0 rounded-lg border-line text-ink", "leading-tight"]) expect(rtl(kpi(`<div className="${c}">x</div>`)), c).toEqual([]);
+  });
+  it("asks for dir on a flow in an Arabic file only", () => {
+    const flow = (label: string, extra = "") => `import { FlowDiagram } from "@/components/ui/flow-diagram";\nexport const A = () => <FlowDiagram ${extra} nodes={[{ id: "a", x: 1, y: 1, label: "${label}" }]} edges={[]} />;`;
+    expect(rtl(flow("طلب"))[0]).toContain('dir="rtl"');
+    expect(rtl(flow("طلب", 'dir="rtl"'))).toEqual([]);
+    expect(rtl(flow("Request"))).toEqual([]);
+  });
 });

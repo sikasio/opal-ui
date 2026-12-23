@@ -18,6 +18,7 @@ Comparing many categories (use `bar-list`).
 | `series` | `{ name; values; color? }[]` | required | One or two series, same length as `labels` |
 | `format` | `(n: number) => string` |  | Formats values in the tooltip |
 | `height` | `number` |  | Chart height in pixels |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Which way time runs; `rtl` mirrors the chart |
 
 ## Example
 
@@ -34,6 +35,12 @@ export function Revenue() {
   );
 }
 ```
+
+## Right to left
+
+**Stays.** Time runs left to right in every language, so a peak sits in the same place for everyone. Tooltips read in their own language.
+
+Nothing to pass. Use `dir="rtl"` only if every time chart in the product is mirrored.
 
 ## Do and don't
 

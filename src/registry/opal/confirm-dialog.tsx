@@ -21,7 +21,16 @@ export interface ConfirmOptions {
  * One dialog for every "are you sure?" moment. Open it by passing options,
  * close it by setting them back to null.
  */
-export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | null; onClose: () => void }) {
+export function ConfirmDialog({
+  options,
+  onClose,
+  dir,
+}: {
+  options: ConfirmOptions | null;
+  onClose: () => void;
+  /** Reading direction. Follows the page when left out. */
+  dir?: "ltr" | "rtl";
+}) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
   // Keep the last options while the dialog animates out, so its text and buttons
@@ -46,7 +55,7 @@ export function ConfirmDialog({ options, onClose }: { options: ConfirmOptions | 
 
   return (
     <Dialog open={!!options} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="gap-6 rounded-2xl p-6 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:duration-200 sm:max-w-md">
+      <DialogContent dir={dir} className="gap-6 rounded-2xl p-6 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:duration-200 sm:max-w-md">
         <DialogHeader className="gap-1 text-start">
           <DialogTitle className="text-xl font-semibold text-ink">{o?.title}</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">{o?.description}</DialogDescription>

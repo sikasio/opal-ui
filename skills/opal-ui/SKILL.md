@@ -1,6 +1,6 @@
 ---
 name: opal-ui
-description: Build React dashboard and CRM screens with Opal UI components (KPI tiles, charts, tables, pipeline board, toasts, drawers, flow diagrams). Use when the user mentions Opal or Opal UI, or asks for a dashboard in a project that has components/ui from opalui.sikasio.com or styles/opal.css.
+description: Build React dashboard and CRM screens with Opal UI components (KPI tiles, charts, tables, pipeline board, toasts, drawers, flow diagrams). Use when the user mentions Opal or Opal UI, or asks for a dashboard, or for an Arabic or right to left (RTL) screen, in a project that has components/ui from opalui.sikasio.com or styles/opal.css.
 ---
 
 # Opal UI
@@ -11,8 +11,10 @@ Opal UI is a kit of React components installed with the shadcn CLI. The code lan
 
 1. Read `references/guidelines.md` (setup section first). Install the theme before any component: `npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json`, then import `styles/opal.css` after Tailwind.
 2. Pick components from the list below. Before using one, read `references/components/<name>.md` and use only the props it lists.
-3. Use Opal's colour tokens and surfaces (`pane`, `well`, `tile-*`), never raw colours. Use logical classes (`ms-`, `pe-`, `start-`) so right to left works.
-4. For a full screen, follow `references/template-sales.md` or `references/template-operations.md`.
+3. Use Opal's colour tokens and surfaces (`pane`, `well`, `tile-*`), never raw colours.
+4. Before writing any animation, read the motion section of `references/guidelines.md` and use one of its named moves with the exact values. Prefer the ready made component next to each move.
+5. Build every screen for both directions. Use logical classes (`ms-`, `pe-`, `start-`), read the "Right to left" section of each component, and read the rtl section of `references/guidelines.md` before any Arabic, Hebrew, Persian or Urdu screen. Layout, bars and flows flip; time charts, dials and numbers do not.
+6. For a full screen, follow `references/template-sales.md` or `references/template-operations.md`.
 
 If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools give the same content. After writing a file that uses Opal, pass it to `check_code` and fix what it reports.
 
@@ -43,6 +45,8 @@ If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools 
 - `search-input`: A round search field with a clear button.
 - `segmented-control`: Tabs with a sliding highlight, icons and counts.
 - `side-dock`: The dark icon rail: a light circle slides to the active item, with badges and tooltips.
+- `status-mark`: A tinted dot that settles into place, then draws its check, cross or sign.
 - `status-pill`: Tinted labels with a dot or an icon, for badges and table cells.
+- `sweep`: A wave of soft light that crosses a card or the whole page and leaves the new content behind it.
 - `theme-toggle`: Light and dark switch: the new theme spreads out of the button as a soft wave.
 - `toast`: Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states.

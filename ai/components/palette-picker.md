@@ -40,6 +40,12 @@ export function Appearance() {
 }
 ```
 
+## Right to left
+
+**Flips.** The first swatch card sits on the right.
+
+Nothing to pass. Translate each `label`.
+
 ## Do and don't
 
 - Do use the real palette ids: opal, mono, pastel, ocean, sage, teal.

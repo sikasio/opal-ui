@@ -18,6 +18,7 @@ Site-wide search with results in a menu.
 | `onChange` | `(v: string) => void` | required | Called on every change and on clear |
 | `placeholder` | `string` |  | Hint text |
 | `label` | `string` |  | Accessible name |
+| `clearLabel` | `string` | `"Clear search"` | Accessible name of the clear button |
 
 ## Example
 
@@ -30,6 +31,12 @@ export function DealSearch() {
   return <SearchInput label="Search deals" placeholder="Search by name or company" value={q} onChange={setQ} />;
 }
 ```
+
+## Right to left
+
+**Flips.** The magnifier moves to the right and the clear button to the left.
+
+Nothing to pass. Translate `placeholder`, `label` and `clearLabel`.
 
 ## Do and don't
 

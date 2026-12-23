@@ -8,6 +8,7 @@ MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_componen
 
 - [Introduction](https://opalui.sikasio.com/components)
 - [Installation](https://opalui.sikasio.com/components/installation)
+- [Right to left](https://opalui.sikasio.com/components/right-to-left): what flips in Arabic and what does not
 - [MCP and AI](https://opalui.sikasio.com/components/mcp)
 - [Full text for AI](https://opalui.sikasio.com/llms-full.txt)
 
@@ -38,7 +39,9 @@ MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_componen
 - [Search input](https://opalui.sikasio.com/components/inputs/search-input): A round search field with a clear button. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/search-input.json`
 - [Segmented control](https://opalui.sikasio.com/components/navigation/segmented-control): Tabs with a sliding highlight, icons and counts. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/segmented-control.json`
 - [Side dock](https://opalui.sikasio.com/components/navigation/side-dock): The dark icon rail: a light circle slides to the active item, with badges and tooltips. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/side-dock.json`
+- [Status mark](https://opalui.sikasio.com/components/feedback/status-mark): A tinted dot that settles into place, then draws its check, cross or sign. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-mark.json`
 - [Status pill](https://opalui.sikasio.com/components/data-display/status-pill): Tinted labels with a dot or an icon, for badges and table cells. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/status-pill.json`
+- [Sweep](https://opalui.sikasio.com/components/foundation/sweep): A wave of soft light that crosses a card or the whole page and leaves the new content behind it. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/sweep.json`
 - [Theme toggle](https://opalui.sikasio.com/components/foundation/theme-toggle): Light and dark switch: the new theme spreads out of the button as a soft wave. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/theme-toggle.json`
 - [Toast](https://opalui.sikasio.com/components/feedback/toast): Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. Install: `npx shadcn@latest add https://opalui.sikasio.com/r/toast.json`
 

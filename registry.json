@@ -493,16 +493,23 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Dark pill toasts with a tinted icon per tone, actions and loading states.",
+      "description": "Dark pill toasts whose icon draws itself, with actions and loading states.",
       "dependencies": [
         "sonner",
-        "@phosphor-icons/react"
+        "motion"
       ],
       "files": [
         {
           "path": "src/registry/opal/toast.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/opal/status-mark.tsx",
+          "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -519,6 +526,39 @@
       "files": [
         {
           "path": "src/registry/opal/flow-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-mark",
+      "type": "registry:ui",
+      "title": "Status mark",
+      "description": "A tinted dot that settles into place, then draws its check, cross or sign.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/status-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sweep",
+      "type": "registry:ui",
+      "title": "Sweep",
+      "description": "A wave of soft light that crosses a card or the whole page and leaves the new content behind it.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/sweep.tsx",
           "type": "registry:ui"
         }
       ]

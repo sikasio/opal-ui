@@ -1,5 +1,5 @@
 ---json
-{"name": "notification-center", "exports": {"NotificationCenter": ["items", "onRead", "onReadAll", "title", "empty", "align"]}, "related": ["toast", "activity-feed"]}
+{"name": "notification-center", "exports": {"NotificationCenter": ["items", "onRead", "onReadAll", "title", "empty", "align", "readAllLabel", "unreadLabel"]}, "related": ["toast", "activity-feed"]}
 ---
 
 ## Use it for
@@ -19,6 +19,8 @@ One-off results of an action (use `toast`).
 | `onReadAll` | `() => void` | required | Mark all as read |
 | `title` | `string` |  | Panel title |
 | `empty` | `ReactNode` |  | Shown when there are no notices |
+| `readAllLabel` | `string` | `"Mark all read"` | Text of the button that marks everything read |
+| `unreadLabel` | `string` | `"unread"` | Read out after the number of unread notices |
 | `align` | `"start" \| "end"` |  | Which side the panel opens to |
 
 ## Example
@@ -38,6 +40,12 @@ export function Bell() {
   );
 }
 ```
+
+## Right to left
+
+**Flips.** The panel opens from the matching corner and text starts on the right.
+
+Nothing to pass. Translate `title`, `empty`, `readAllLabel` and `unreadLabel`.
 
 ## Do and don't
 

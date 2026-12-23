@@ -29,6 +29,12 @@ export function DealsHeader() {
 }
 ```
 
+## Right to left
+
+**Flips.** The title starts on the right and the actions move to the left.
+
+Nothing to pass. The title rises word by word in Arabic.
+
 ## Do and don't
 
 - Do use one per screen, at the top.

@@ -21,6 +21,7 @@ import {
   SidebarSimple,
   Sparkle,
   SquaresFour,
+  Translate,
   X,
   type IconProps,
 } from "@phosphor-icons/react";
@@ -40,6 +41,7 @@ const getStarted: NavLink[] = [
   { href: "/components", title: "Introduction", icon: House },
   { href: "/components/installation", title: "Installation", icon: DownloadSimple },
   { href: "/components/mcp", title: "MCP and AI", icon: Sparkle, badge: "New" },
+  { href: "/components/right-to-left", title: "Right to left", icon: Translate, badge: "New" },
   { href: "/components/browse", title: "Browse all", icon: SquaresFour },
   { href: "/templates", title: "Templates", icon: Layout },
   { href: "/components/whats-new", title: "What's new", icon: Megaphone },

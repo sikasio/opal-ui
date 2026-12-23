@@ -40,6 +40,12 @@ export function DealFilter() {
 }
 ```
 
+## Right to left
+
+**Flips.** The first tab sits on the right and the arrow keys follow.
+
+Nothing to pass. Keep the same order of `segments`.
+
 ## Do and don't
 
 - Do keep it controlled with `value` and `onChange`.

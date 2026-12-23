@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { dosAndDonts } from "@/lib/ai/content";
+import { dosAndDonts, rtlNote } from "@/lib/ai/content";
 import { guides } from "@/lib/ai/generated";
 import { readExports } from "./props";
 
 const registry = JSON.parse(fs.readFileSync("registry.json", "utf8")) as { items: { name: string; files: { path: string }[] }[] };
 const items = registry.items.filter((i) => i.name !== "opal-theme");
-const SECTIONS = ["## Use it for", "## Not for", "## Props", "## Example", "## Do and don't"];
+const SECTIONS = ["## Use it for", "## Not for", "## Props", "## Example", "## Right to left", "## Do and don't"];
 
 /** Props a guide lists that the component does not accept. */
 export function unknownProps(meta: { exports: Record<string, string[]> }, real: Record<string, string[]>): string[] {
@@ -29,7 +29,7 @@ describe("guides match the registry", () => {
       expect(unknownProps(g.meta, real)).toEqual([]);
     });
 
-    it(`${item.name}: has the five sections in order and a correct import`, () => {
+    it(`${item.name}: has the six sections in order and a correct import`, () => {
       const at = SECTIONS.map((s) => g.body.indexOf(s));
       expect(at.every((i) => i >= 0)).toBe(true);
       expect([...at].sort((a, b) => a - b)).toEqual(at);
@@ -42,6 +42,12 @@ describe("guides match the registry", () => {
       expect(donts.length).toBeGreaterThan(0);
       const lines = g.body.split("## Do and don't")[1].split("\n").filter((l) => l.trim());
       expect(lines).toHaveLength(dos.length + donts.length);
+    });
+
+    it(`${item.name}: says what it does right to left`, () => {
+      const note = rtlNote(item.name);
+      expect(note?.what.length).toBeGreaterThan(10);
+      expect(note?.todo.length).toBeGreaterThan(10);
     });
 
     it(`${item.name}: related names are components`, () => {

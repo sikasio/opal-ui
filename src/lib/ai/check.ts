@@ -13,6 +13,8 @@ export interface CodeProblem {
 }
 export interface CodeCheck {
   problems: CodeProblem[];
+  /** Styles and props that break on a right to left page. */
+  rtl: CodeProblem[];
   /** The Opal components found in the code. */
   checked: string[];
 }
@@ -125,6 +127,32 @@ function wrongValue(component: string, prop: string, rule: PropRule, value: Valu
   return `${code(prop)} should be ${KIND_WORDS[rule.kind]} on ${code(component)}.${fix}`;
 }
 
+const LOGICAL: [RegExp, string][] = [
+  [/^(-?)ml-/, "$1ms-"], [/^(-?)mr-/, "$1me-"], [/^pl-/, "ps-"], [/^pr-/, "pe-"],
+  [/^(-?)left-/, "$1start-"], [/^(-?)right-/, "$1end-"],
+  [/^text-left$/, "text-start"], [/^text-right$/, "text-end"],
+  [/^border-l(?=-|$)/, "border-s"], [/^border-r(?=-|$)/, "border-e"],
+  [/^rounded-l(?=-|$)/, "rounded-s"], [/^rounded-r(?=-|$)/, "rounded-e"],
+  [/^rounded-tl(?=-|$)/, "rounded-ss"], [/^rounded-tr(?=-|$)/, "rounded-se"], [/^rounded-bl(?=-|$)/, "rounded-es"], [/^rounded-br(?=-|$)/, "rounded-ee"],
+  [/^float-left$/, "float-start"], [/^float-right$/, "float-end"],
+];
+
+/** Classes that name a side, with the one that follows the reading direction. */
+function sidedClasses(text: string): [string, string][] {
+  const all = text.split(/\s+/).filter(Boolean);
+  // Someone who writes rtl: or ltr: has already thought about it.
+  if (all.some((c) => /(^|:)(rtl|ltr):/.test(c))) return [];
+  const bare = all.map((c) => c.slice(c.lastIndexOf(":", c.includes("[") ? c.indexOf("[") : undefined) + 1).replace(/^!/, ""));
+  const spans = bare.some((c) => /^-?left-/.test(c)) && bare.some((c) => /^-?right-/.test(c));
+  return bare.flatMap((c, i): [string, string][] => {
+    if (/^-?(left|right)-(1\/2|\[50%\])$/.test(c) || (spans && /^-?(left|right)-/.test(c))) return [];
+    const rule = LOGICAL.find(([from]) => from.test(c));
+    return rule ? [[all[i], all[i].replace(c, c.replace(rule[0], rule[1]))]] : [];
+  });
+}
+
+const ARABIC = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
+
 /** React drops blank text that contains a line break, and empty {} blocks. */
 function hasChildren(el: Node): boolean {
   return (el.children as Node[]).some((c) => {
@@ -136,6 +164,7 @@ function hasChildren(el: Node): boolean {
 export function checkCode(source: string): CodeCheck {
   const problems: CodeProblem[] = [];
   const checked = new Set<string>();
+  const rtl: CodeProblem[] = [];
   const add = (n: Node, message: string) => problems.push({ line: n.loc?.start.line ?? 1, message });
 
   let nodes: Node[];
@@ -145,7 +174,7 @@ export function checkCode(source: string): CodeCheck {
   } catch (e) {
     const err = e as { loc?: { line: number }; message?: string };
     const why = e instanceof RangeError ? "it is nested too deeply" : (err.message ?? "unknown error").replace(/\s*\(\d+:\d+\)$/, "");
-    return { problems: [{ line: err.loc?.line ?? 1, message: `The code could not be read: ${why}. Send one whole TSX file.` }], checked: [] };
+    return { problems: [{ line: err.loc?.line ?? 1, message: `The code could not be read: ${why}. Send one whole TSX file.` }], rtl: [], checked: [] };
   }
 
   /** Local name to the Opal component it stands for. */
@@ -181,6 +210,16 @@ export function checkCode(source: string): CodeCheck {
       if (id?.type === "Identifier") declared.add(id.name as string);
     }
   }
+
+  for (const n of nodes) {
+    if (n.type !== "JSXAttribute" || !/^(class|className)$/.test(String((n.name as unknown as { name: unknown }).name))) continue;
+    for (const s of walk(n)) {
+      const text = s.type === "StringLiteral" ? (s.value as string) : s.type === "TemplateElement" ? (s.value as unknown as { raw: string }).raw : "";
+      for (const [from, to] of sidedClasses(text)) rtl.push({ line: s.loc?.start.line ?? 1, message: `${code(from)} stays on one side in Arabic. Use ${code(to)}.` });
+    }
+  }
+  /** The file is written for a right to left page. */
+  const rtlPage = ARABIC.test(source) || /\bdir=\{?["']rtl/.test(source);
 
   for (const n of nodes) {
     if (n.type !== "JSXElement") continue;
@@ -240,10 +279,12 @@ export function checkCode(source: string): CodeCheck {
       if (has(props, "children")) given.add("children");
       else add(open, `${code(name)} does not take children. Use its props: ${list(names.map(code), "and")}.`);
     }
+    if (name === "FlowDiagram" && rtlPage && !spread && !given.has("dir")) rtl.push({ line: open.loc?.start.line ?? 1, message: `${code(name)} does not follow the page. Pass ${code('dir="rtl"')} so the steps run right to left.` });
     const missing = spread ? [] : names.filter((p) => props[p].required && !given.has(p));
     if (missing.length) add(open, `${code(name)} needs ${list(missing.map(code), "and")}.`);
   }
 
   problems.sort((a, b) => a.line - b.line);
-  return { problems, checked: [...checked].sort() };
+  rtl.sort((a, b) => a.line - b.line);
+  return { problems, rtl, checked: [...checked].sort() };
 }

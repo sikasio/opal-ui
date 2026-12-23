@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/components", 0.9),
     page("/components/installation", 0.9),
     page("/components/mcp", 0.9),
+    page("/components/right-to-left", 0.8),
     page("/components/browse", 0.9),
     page("/components/whats-new", 0.7),
     ...GROUPS.map((g) => page(`/components/${groupSlug(g)}`, 0.7)),

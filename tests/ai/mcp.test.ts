@@ -69,7 +69,7 @@ describe("opal mcp", () => {
   });
   it("offers the build-with-opal prompt", async () => {
     const r = await rpc("prompts/list");
-    expect(r.prompts.map((p: { name: string }) => p.name)).toContain("build-with-opal");
+    expect(r.prompts.map((p: { name: string }) => p.name)).toEqual(["build-with-opal", "make-right-to-left"]);
   });
 });
 

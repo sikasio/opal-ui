@@ -2,11 +2,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight, Check, X } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowsLeftRight, ArrowUpRight, Lock, CaretRight, Check, X } from "@phosphor-icons/react/dist/ssr";
 import { librariesFor } from "@/lib/docs/libraries";
 import { docPath, docs, groupFromSlug, groupSlug, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
 import { badgeFor } from "@/lib/docs/badges";
-import { dosAndDonts } from "@/lib/ai/content";
+import { dosAndDonts, rtlNote } from "@/lib/ai/content";
 import { LibraryLogo } from "@/components/site/library-logo";
 import { SITE_URL, author, jsonLd, publisher } from "@/lib/site";
 import { CodeBlock } from "../../code-block";
@@ -80,6 +80,7 @@ export default async function ComponentPage({
   const { deps, files } = src;
   const badge = badgeFor(d);
   const { dos, donts } = dosAndDonts(slug);
+  const rtl = rtlNote(slug);
   const i = docs.indexOf(d);
   const prev = docs[i - 1];
   const next = docs[i + 1];
@@ -164,6 +165,23 @@ export default async function ComponentPage({
             ))}
           </ol>
         </section>
+
+        {rtl && (
+          <section id="right-to-left" className="grid max-w-3xl scroll-mt-24 gap-4">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Right to left</h2>
+            <div className="pane grid gap-3 p-5">
+              <span className={`inline-flex items-center gap-1.5 justify-self-start rounded-full px-2.5 py-1 text-xs font-semibold ${rtl.kind === "flips" ? "bg-brand-soft text-accent-foreground" : "bg-info-soft text-info"}`}>
+                {rtl.kind === "flips" ? <ArrowsLeftRight className="size-3.5" weight="bold" /> : <Lock className="size-3.5" weight="bold" />}
+                {{ flips: "Flips", stays: "Stays", same: "Same in both" }[rtl.kind]}
+              </span>
+              <p className="text-ink text-pretty"><GuideText text={rtl.what} /></p>
+              <p className="text-sm leading-relaxed text-muted-foreground text-pretty"><GuideText text={rtl.todo} /></p>
+              <Link href="/components/right-to-left" className="justify-self-start pt-1 text-sm font-semibold text-ink underline underline-offset-4">
+                Read the right to left guide
+              </Link>
+            </div>
+          </section>
+        )}
 
         <section id="do-and-dont" className="grid max-w-3xl scroll-mt-24 gap-4">
           <h2 className="text-2xl font-semibold tracking-[-0.02em]">Do and don&apos;t</h2>
