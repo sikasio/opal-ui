@@ -11,7 +11,7 @@ export function UsedIn() {
         </a>
         <div className="grid justify-items-start gap-5 max-md:justify-items-center max-md:text-center">
           <p className="text-sm font-semibold text-muted-foreground">Used in</p>
-          <p className="max-w-[440px] text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-balance">Opal is built into <span className="whitespace-nowrap">Make It Pretty</span>, the free AI design app for Windows and Mac.</p>
+          <p className="max-w-[440px] text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-balance">Opal is built into <span className="whitespace-nowrap">Make It Pretty</span>, a free AI design app for Windows and Mac.</p>
           <a href="https://opal.makeitpretty.app" target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 text-base font-semibold underline decoration-[var(--op-line-2)] underline-offset-[6px] transition-colors duration-300 hover:decoration-current">
             See what they made with Opal
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
