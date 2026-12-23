@@ -5,30 +5,108 @@
 # Opal UI
 
 **Dashboard components, softly animated.**<br/>
-Glass panes, coloured KPI tiles, charts, a drag and drop pipeline, toasts, drawers and live flow diagrams for CRM and admin apps.<br/>
-Copy any piece into your React project with one command and make it yours.
+30 React components for CRM and admin apps. Your AI can build with them, and they work in Arabic and English.<br/>
+Copy any piece into your project with one command and make it yours.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-7fe0d6?style=flat-square)](#install)
-[![28 components](https://img.shields.io/badge/components-28-ffd98a?style=flat-square)](#components)
+[![30 components](https://img.shields.io/badge/components-30-ffd98a?style=flat-square)](#components)
+[![MCP server](https://img.shields.io/badge/MCP-server-c9b8ff?style=flat-square)](#build-with-your-ai)
+[![Right to left](https://img.shields.io/badge/RTL-Arabic%20ready-9be7c4?style=flat-square)](#right-to-left)
 [![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-8fd9ff?style=flat-square)](https://tailwindcss.com)
 
 **[Live site: opalui.sikasio.com](https://opalui.sikasio.com)**<br/>
 <sub>An open source project by [Sikasio](https://sikasio.com), created by [Mahmoud Omar](https://github.com/MahmoudSayed0).</sub>
 
-[Install](#install) · [Components](#components) · [Options](#options-you-will-use-most) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
+[Build with your AI](#build-with-your-ai) · [Right to left](#right-to-left) · [Install](#install) · [Components](#components) · [Options](#options-you-will-use-most) · [Templates](#templates) · [Theming](#theme-tokens) · [Run locally](#run-locally)
 
 <img src="brand/screenshots/landing.jpg" alt="Opal UI landing page: 'Dashboard components, softly animated.' next to a floating opal ring" width="100%" />
 
 </div>
+
+## Build with your AI
+
+Opal has its own MCP server. Connect it once, and your AI reads the real components, props and design rules before it writes code. It is free and needs no account or key.
+
+```bash
+# Claude Code
+claude mcp add --transport http opal-ui https://opalui.sikasio.com/mcp
+```
+
+Using Cursor, VS Code, Codex, ChatGPT or the Claude app? The address is the same: [setup for each one](https://opalui.sikasio.com/components/mcp). No MCP support? Install the skill instead:
+
+```bash
+npx skills add sikasio/opal-ui
+```
+
+**It also checks what your AI wrote.** Say your AI writes this:
+
+```tsx
+<div className="ml-4">
+  <KpiTile label="New leads" value="48" trend={0.2} tone="purple" />
+</div>
+```
+
+`check_code` answers with each problem and its fix:
+
+```text
+`value` should be a number on `KpiTile`. Write `value={48}`.
+`KpiTile` has no prop called `trend`. Did you mean `delta`?
+`"purple"` is not allowed for `tone` on `KpiTile`. Use "sky", "mint", "lemon" or "coral".
+`ml-4` stays on one side in Arabic. Use `ms-4`.
+```
+
+Your code is only read, never run or stored. Then try asking:
+
+- "Build a deals dashboard with Opal: KPI tiles, a pipeline board and a deals table."
+- "Make this page right to left in Arabic, using Opal's rules."
+
+<details>
+<summary>All the MCP tools</summary>
+
+| Tool | What it gives your AI |
+| --- | --- |
+| `list_components` | Every component with a one line description and its install command |
+| `get_component` | When to use it, its exact props, an example, right to left notes, do and don't, and the source if asked |
+| `check_code` | Wrong props, values, imports and classes that break right to left, each with a fix |
+| `get_guidelines` | The rules for setup, colours, surfaces, motion, right to left and layout |
+| `get_template` | How the sales and operations dashboards are put together |
+| `search`, `fetch` | Find anything in Opal by keyword |
+
+Any other assistant can read the whole kit as plain text: [llms.txt](https://opalui.sikasio.com/llms.txt) or [llms-full.txt](https://opalui.sikasio.com/llms-full.txt).
+
+</details>
+
+## Right to left
+
+Flipping a dashboard for Arabic is easy. Knowing **what should not flip** is the hard part, and Opal makes that call for you.
+
+<img src="brand/screenshots/arabic.jpg" alt="The operations dashboard in Arabic: the menu, tiles and text are mirrored, while the daily chart and the gauge still run left to right" width="100%" />
+
+| Flips | Stays left to right |
+| --- | --- |
+| Layout, text, navigation, tables, drawers | Time charts, so the newest day is on the right |
+| Ranked bars, stars, pipeline stages | Gauges |
+| Arrows that mean next or back, and the arrow keys | Numbers, prices, phone numbers, links and code |
+
+Set the direction and the language on the page:
+
+```tsx
+<html lang="ar" dir="rtl">
+```
+
+- **See it on every component.** Each component page switches between English and Arabic.
+- **Your AI knows the rules.** The MCP server and the skill carry them, and `check_code` flags classes that sit on the wrong side.
+- **You can choose differently.** Pass `dir="rtl"` to the bar and area charts to mirror time. The flow diagram needs `dir="rtl"` to flip, and the toast and drawer take their own `dir`.
+
+[Read the full right to left guide](https://opalui.sikasio.com/components/right-to-left)
 
 ## Why Opal
 
 - **Copy, not install.** Each component lands in your project as a file you own. No package to fight, no lock in.
 - **Motion that settles.** Numbers count up, pills stretch and settle, charts draw in, cards land in reading order. Everything respects reduced motion.
 - **Six palettes, light and dark.** Swap the whole look with one attribute. Every colour is a CSS variable.
-- **Right to left ready.** Built and tested in Arabic and English, so layouts and animations flip, while time charts and numbers stay left to right. Every component page has an English and Arabic switch. [See what flips and what stays](https://opalui.sikasio.com/components/right-to-left).
 - **Real dashboards included.** Two full templates show the pieces working together.
 
 ## Install
@@ -74,7 +152,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 
 ## Components
 
-28 components, each with a live preview, its install command and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
+30 components, each with a live preview in English and Arabic, its install command, do and don't, and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
 
 **Foundation**
 
@@ -163,8 +241,6 @@ Every component takes plain props, no context or provider. A few that come up of
 | `flow-diagram` | `nodes`, `edges`, `pulseDuration` (speed), `pulseLength`, `pulseGlow`, `lineStyle`, `hubStyle`, `dir`, `onNodeClick` |
 | `confirm-dialog` | `options` (`title`, `description`, `confirmLabel`, `tone`, `reasonLabel`), `onClose` |
 
-**Right to left.** Components follow `dir="rtl"` on the page. Time charts, dials and numbers stay left to right on purpose; pass `dir="rtl"` to the bar and area charts to mirror them. The flow diagram needs `dir="rtl"` to flip, and the toast and drawer take their own `dir`, so one part of a page can read the other way.
-
 <img src="brand/screenshots/components.jpg" alt="Bar chart component page with a live preview, Preview and Code tabs and the install steps" width="100%" />
 
 ### Built with
@@ -221,16 +297,17 @@ npm run dev
 | <http://localhost:3000> | Landing page |
 | `/components` | Docs: every component with a live preview and its code |
 | `/templates` | The full dashboards |
+| `/mcp` | The MCP server |
 
-After changing a component, rebuild the registry with `npx shadcn@latest build`.
+After changing a component, rebuild the registry with `npx shadcn@latest build`. After changing a guide in [`ai/`](ai), run `npm run ai`: it updates the MCP server, the skill and `llms.txt` together. Run the tests with `npm test`.
 
 ## Contributing
 
-Issues and pull requests are welcome. Every component page has **Report an issue**, **Request a feature** and **Edit this page** links. Components live in [`src/registry/opal`](src/registry/opal), are listed in [`registry.json`](registry.json) and documented in [`src/lib/docs/components.ts`](src/lib/docs/components.ts).
+Issues and pull requests are welcome. Every component page has **Report an issue**, **Request a feature** and **Edit this page** links. Components live in [`src/registry/opal`](src/registry/opal), are listed in [`registry.json`](registry.json) and documented in [`src/lib/docs/components.ts`](src/lib/docs/components.ts). Each one also has a guide for AI in [`ai/components`](ai/components).
 
 ## Roadmap
 
-More CRM blocks are next: contacts, notes and tasks, inbox and calendar. See [ROADMAP.md](ROADMAP.md).
+See [what's new](https://opalui.sikasio.com/components/whats-new) for the latest changes. More CRM blocks are next: contacts, notes and tasks, inbox and calendar. See [ROADMAP.md](ROADMAP.md).
 
 ## License
 
