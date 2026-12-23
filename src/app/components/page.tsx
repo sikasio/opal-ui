@@ -95,6 +95,17 @@ export default function Introduction() {
           ))}
         </ul>
       </section>
+
+      <section className="grid gap-2">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Used in</h2>
+        <p className="max-w-[680px] text-muted-foreground text-pretty">
+          Opal UI is a built-in kit in{" "}
+          <a href="https://opal.makeitpretty.app" target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-primary/40 underline-offset-4 transition-colors duration-300 hover:decoration-primary">
+            Make It Pretty
+          </a>
+          , a design app for Windows and Mac.
+        </p>
+      </section>
     </article>
   );
 }

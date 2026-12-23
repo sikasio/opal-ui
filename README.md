@@ -301,6 +301,12 @@ npm run dev
 
 After changing a component, rebuild the registry with `npx shadcn@latest build`. After changing a guide in [`ai/`](ai), run `npm run ai`: it updates the MCP server, the skill and `llms.txt` together. Run the tests with `npm test`.
 
+## Used in
+
+- **[Make It Pretty](https://opal.makeitpretty.app)**: Opal UI is one of the design app's built-in kits, on Windows and Mac. The page is a full demo built from Opal, in English and Arabic.
+
+Using Opal in your product? [Open an issue](https://github.com/sikasio/opal-ui/issues/new) and we will add it here.
+
 ## Contributing
 
 Issues and pull requests are welcome. Every component page has **Report an issue**, **Request a feature** and **Edit this page** links. Components live in [`src/registry/opal`](src/registry/opal), are listed in [`registry.json`](registry.json) and documented in [`src/lib/docs/components.ts`](src/lib/docs/components.ts). Each one also has a guide for AI in [`ai/components`](ai/components).
