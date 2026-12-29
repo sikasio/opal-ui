@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Warning } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { revealTheme, type RevealPoint } from "./theme-toggle";
@@ -146,8 +146,24 @@ const force = [
   { bar: 19, swings: 11, hop: 15, tilt: 0.8, pop: 0.07, page: 5, time: 0.85, buzz: [70, 40, 70, 40, 110] },
   { bar: 21, swings: 14, hop: 20, tilt: 1, pop: 0.08, page: 7, time: 1.05, buzz: [90, 40, 90, 40, 90, 40, 160] },
 ];
-/** Left and right, fading out. */
-const swing = (size: number, n: number) => [0, ...Array.from({ length: n }, (_, i) => (i % 2 ? 1 : -1) * size * (1 - i / n)), 0];
+/**
+ * Left and right, fading out, with two hops and a slight turn. Plain `transform`
+ * keyframes run on the graphics chip, so it stays smooth while the page is busy.
+ */
+function shake(el: Element, { x, n, hop = 0, tilt = 0, time }: { x: number; n: number; hop?: number; tilt?: number; time: number }) {
+  const frames = Array.from({ length: n + 2 }, (_, i) => {
+    // Full strength for the first third, so the start of the red wave never hides it.
+    const side = i === 0 || i > n ? 0 : (i % 2 ? -1 : 1) * Math.min(1, 1.5 * (1 - (i - 1) / n));
+    const at = i / (n + 1);
+    const lift = -hop * (at < 0.5 ? 1 : 0.5) * Math.abs(Math.sin(at * 2 * Math.PI));
+    return { transform: `translate(${side * x}px, ${lift}px) rotate(${side * tilt}deg)` };
+  });
+  el.animate(frames, { duration: time * 1000 });
+}
+function pop(el: Element, size: number) {
+  const frames = [1, 1 + size, 1, 1 + size * 0.7, 1].map((k) => ({ transform: `scale(${k})`, easing: "ease-in-out" }));
+  el.animate(frames, { duration: 800, delay: 200 });
+}
 
 /** The page's own colours come back after this long without another try. The bar stays red. */
 const CALM_AFTER = 10_000;
@@ -275,7 +291,7 @@ function Bar({
   labels: SaveBarLabels;
 }) {
   const reduce = useReducedMotion();
-  const [scope, animate] = useAnimate<HTMLDivElement>();
+  const scope = useRef<HTMLDivElement>(null);
   const blocked = tries > 0;
 
   useEffect(() => {
@@ -283,14 +299,14 @@ function Bar({
     const f = force[Math.min(tries, force.length) - 1];
     // Android phones buzz. iPhone browsers have no vibration.
     if ("vibrate" in navigator) navigator.vibrate(f.buzz);
-    if (reduce) return;
+    if (reduce || !scope.current) return;
     // Phones have little room at the sides, so nothing moves past the page margin.
     const room = innerWidth >= 640 ? 1 : 0.4;
-    animate(scope.current, { x: swing(f.bar * room, f.swings), y: [0, -f.hop, 0, -f.hop / 2, 0], rotate: swing(f.tilt, f.swings) }, { duration: f.time, ease: "linear" });
-    animate("button", { scale: [1, 1 + f.pop, 1, 1 + f.pop * 0.7, 1] }, { duration: 0.8, delay: 0.2, ease: "easeInOut" });
+    shake(scope.current, { x: f.bar * room, n: f.swings, hop: f.hop, tilt: f.tilt, time: f.time });
+    scope.current.querySelectorAll("button").forEach((b) => pop(b, f.pop));
     const page = area ? area.current : scope.current.closest("main");
-    if (page && f.page) animate(page, { x: swing(f.page * room, f.swings) }, { duration: f.time, ease: "linear" });
-  }, [tries, reduce, animate, scope, area]);
+    if (page && f.page) shake(page, { x: f.page * room, n: f.swings, time: f.time });
+  }, [tries, reduce, area]);
 
   const text = !canSave ? l.fix : blocked ? l.blocked[Math.min(tries, l.blocked.length) - 1] : message;
   const button = "inline-flex h-9 flex-none items-center justify-center whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-semibold outline-none transition-[background-color,opacity] duration-300 focus-visible:ring-2 focus-visible:ring-current disabled:pointer-events-none disabled:opacity-50";

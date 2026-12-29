@@ -873,6 +873,20 @@
   z-index: 2;
 }
 
+/* Every colour changes in the same moment, so hundreds of small fades would start
+   together under the wave and slow it down. The wave is the fade. */
+:root[data-theme-switch] *,
+:root[data-theme-switch] *::before,
+:root[data-theme-switch] *::after {
+  transition: none !important;
+}
+/* The big blurred background holds still, so the screen only draws what matters. */
+:root[data-theme-switch] .mesh i,
+:root[data-theme-switch] .op-logo-spin,
+:root[data-theme-switch] .op-logo-counter,
+:root[data-alarm] .mesh i {
+  animation-play-state: paused;
+}
 /* The page stays usable while the colours spread. */
 :root[data-theme-switch]::view-transition {
   pointer-events: none;

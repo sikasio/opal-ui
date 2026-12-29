@@ -56,8 +56,11 @@ export async function revealTheme(origin: Element | RevealPoint | null, apply: (
   const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!origin || reduce || typeof document.startViewTransition !== "function") return apply();
   const root = document.documentElement;
-  root.dataset.themeSwitch = "";
-  const vt = document.startViewTransition(() => flushSync(apply));
+  const vt = document.startViewTransition(() => {
+    // Set together with the new colours, so the page is worked out once, not twice.
+    root.dataset.themeSwitch = "";
+    flushSync(apply);
+  });
   latest = vt;
   try {
     await vt.ready;
