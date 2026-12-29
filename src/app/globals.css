@@ -2,3 +2,13 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "../styles/opal.css";
+
+/* The small services around the Easy Services logo keep floating a little. */
+@media (prefers-reduced-motion: no-preference) {
+  .es-float {
+    animation: es-float 4s ease-in-out infinite;
+  }
+}
+@keyframes es-float {
+  50% { transform: translateY(-9px); }
+}
