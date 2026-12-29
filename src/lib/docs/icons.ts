@@ -29,6 +29,9 @@ import {
   Tray,
   ChatCircleDots,
   FlowArrow,
+  DotsSixVertical,
+  FloppyDisk,
+  ToggleRight,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
 import type { DocEntry } from "./components";
@@ -66,6 +69,9 @@ export const docIcon: Record<string, Icon> = {
   "status-mark": CheckCircle,
   sweep: Drop,
   "flow-diagram": FlowArrow,
+  "reorder-list": DotsSixVertical,
+  "stretch-switch": ToggleRight,
+  "save-bar": FloppyDisk,
 };
 
 /** Each group gets one of the palette's tile colours, so it follows the palette. */

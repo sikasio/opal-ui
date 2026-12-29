@@ -39,30 +39,43 @@ function waveFrames(x: number, y: number, cover: number, frames = 12) {
   return out;
 }
 
+export interface RevealPoint {
+  x: number;
+  y: number;
+}
+
+let latest: ViewTransition | null = null;
+
 /**
  * Runs `apply` (your theme change) inside a view transition and reveals the new
- * theme as a soft wave spreading out of `origin`. Falls back to a plain switch
- * when the browser lacks view transitions or the user prefers reduced motion.
+ * look as a soft wave spreading out of `origin`: an element or a point on screen.
+ * Falls back to a plain switch when the browser lacks view transitions or the user
+ * prefers reduced motion.
  */
-export async function revealTheme(origin: Element | null, apply: () => void) {
+export async function revealTheme(origin: Element | RevealPoint | null, apply: () => void) {
   const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!origin || reduce || typeof document.startViewTransition !== "function") return apply();
   const root = document.documentElement;
   root.dataset.themeSwitch = "";
   const vt = document.startViewTransition(() => flushSync(apply));
+  latest = vt;
   try {
     await vt.ready;
-    const { top, left, width, height } = origin.getBoundingClientRect();
-    const x = left + width / 2;
-    const y = top + height / 2;
+    const box = origin instanceof Element ? origin.getBoundingClientRect() : null;
+    const { x, y } = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : (origin as RevealPoint);
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.animate(
       { clipPath: waveFrames(x, y, r) },
       { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
     );
     await vt.finished;
+  } catch {
+    // A newer reveal took over, or the tab is hidden. The change itself is applied.
   } finally {
-    delete root.dataset.themeSwitch;
+    if (latest === vt) {
+      latest = null;
+      delete root.dataset.themeSwitch;
+    }
   }
 }
 

@@ -5,12 +5,12 @@
 # Opal UI
 
 **Dashboard components, softly animated.**<br/>
-30 React components for CRM and admin apps. Your AI can build with them, and they work in Arabic and English.<br/>
+33 React components for CRM and admin apps. Your AI can build with them, and they work in Arabic and English.<br/>
 Copy any piece into your project with one command and make it yours.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-7fe0d6?style=flat-square)](#install)
-[![30 components](https://img.shields.io/badge/components-30-ffd98a?style=flat-square)](#components)
+[![33 components](https://img.shields.io/badge/components-33-ffd98a?style=flat-square)](#components)
 [![MCP server](https://img.shields.io/badge/MCP-server-c9b8ff?style=flat-square)](#build-with-your-ai)
 [![Right to left](https://img.shields.io/badge/RTL-Arabic%20ready-9be7c4?style=flat-square)](#right-to-left)
 [![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
@@ -152,7 +152,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 
 ## Components
 
-30 components, each with a live preview in English and Arabic, its install command, do and don't, and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
+33 components, each with a live preview in English and Arabic, its install command, do and don't, and full source on the components site. Press <kbd>⌘</kbd> <kbd>K</kbd> there to search everything.
 
 **Foundation**
 
@@ -207,6 +207,8 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | Component | What it does |
 | --- | --- |
 | [`search-input`](src/registry/opal/search-input.tsx) | A round search field with a clear button. |
+| [`reorder-list`](src/registry/opal/reorder-list.tsx) | A list people put in order by dragging: the row lifts, the others glide out of its way and it lands softly. |
+| [`stretch-switch`](src/registry/opal/stretch-switch.tsx) | An on and off switch whose thumb stretches to its new side while the colour spreads behind it. |
 
 **CRM**
 
@@ -222,6 +224,7 @@ Swap `kpi-tile` for any name below. Each component brings its own dependencies.
 | [`confirm-dialog`](src/registry/opal/confirm-dialog.tsx) | One dialog for every confirmation, with an optional required reason. |
 | [`toast`](src/registry/opal/toast.tsx) | Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states. |
 | [`status-mark`](src/registry/opal/status-mark.tsx) | A tinted dot that settles into place, then draws its check, cross or sign. |
+| [`save-bar`](src/registry/opal/save-bar.tsx) | Rises when something is unsaved, shakes harder each time someone tries to leave, then turns the whole page red. |
 
 **Illustrations**
 

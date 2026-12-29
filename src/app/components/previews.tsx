@@ -22,7 +22,10 @@ import { LivePill } from "@/registry/opal/live-pill";
 import { Panel } from "@/registry/opal/panel";
 import { PipelineBoard, type PipelineCard } from "@/registry/opal/pipeline-board";
 import { Rating } from "@/registry/opal/rating";
+import { ReorderList } from "@/registry/opal/reorder-list";
+import { SaveBar, useLeaveGuard } from "@/registry/opal/save-bar";
 import { SearchInput } from "@/registry/opal/search-input";
+import { StretchSwitch } from "@/registry/opal/stretch-switch";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, type ConfirmOptions } from "@/registry/opal/confirm-dialog";
 import { CountUp } from "@/registry/opal/count-up";
@@ -65,6 +68,140 @@ function StatusPreview({ t }: PreviewProps) {
         <StatusDot tone="success" icon={CheckCircle}>{t("Paid", "مدفوع")}</StatusDot>
         <StatusDot tone="warning" icon={HourglassMedium}>{t("Due in 3 days", "مستحق خلال 3 أيام")}</StatusDot>
         <StatusDot tone="danger">{t("Overdue", "متأخر")}</StatusDot>
+      </div>
+    </div>
+  );
+}
+
+const stageNames = {
+  new: ["New lead", "عميل جديد", "12 deals", "12 صفقة"],
+  call: ["First call", "أول مكالمة", "8 deals", "8 صفقات"],
+  proposal: ["Proposal sent", "تم إرسال العرض", "5 deals", "5 صفقات"],
+  contract: ["Contract", "العقد", "3 deals", "3 صفقات"],
+} as const;
+
+function ReorderPreview({ t, dir }: PreviewProps) {
+  const [stages, setStages] = useState((Object.keys(stageNames) as (keyof typeof stageNames)[]).map((id) => ({ id })));
+  const name = (id: keyof typeof stageNames) => t(stageNames[id][0], stageNames[id][1]);
+  return (
+    <div className="pane w-full max-w-md p-4">
+      <ReorderList
+        dir={dir}
+        items={stages}
+        onReorder={setStages}
+        label={(s) => name(s.id)}
+        handleLabel={(n) => t(`Reorder ${n}: drag, or press the up and down arrow keys`, `رتّب ${n}: اسحب، أو استخدم سهمي أعلى وأسفل`)}
+        movedLabel={(n, place, total) => t(`${n}, ${place} of ${total}`, `${n}، ${place} من ${total}`)}
+      >
+        {(s, { index }) => (
+          <span className="flex items-center gap-3">
+            <span className="grid size-7 flex-none place-items-center rounded-full bg-glass-3 text-xs font-bold tabular-nums text-muted-foreground">{index + 1}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{name(s.id)}</span>
+            <span className="text-xs text-muted-foreground">{t(stageNames[s.id][2], stageNames[s.id][3])}</span>
+          </span>
+        )}
+      </ReorderList>
+    </div>
+  );
+}
+
+function SwitchPreview({ t, dir }: PreviewProps) {
+  const [on, setOn] = useState({ email: true, weekly: false });
+  const [why, setWhy] = useState(false);
+  const row = "flex min-h-11 items-center justify-between gap-6 text-sm font-semibold";
+  return (
+    <div className="pane grid w-full max-w-sm gap-3 p-5">
+      <div className={row}>
+        {t("Email reminders", "تذكير بالبريد")}
+        <StretchSwitch dir={dir} label={t("Email reminders", "تذكير بالبريد")} checked={on.email} onChange={(email) => setOn({ ...on, email })} />
+      </div>
+      <div className={row}>
+        {t("Weekly report", "تقرير أسبوعي")}
+        <StretchSwitch dir={dir} label={t("Weekly report", "تقرير أسبوعي")} checked={on.weekly} onChange={(weekly) => setOn({ ...on, weekly })} />
+      </div>
+      <div className={row}>
+        <span className="grid gap-0.5">
+          {t("Text messages", "رسائل نصية")}
+          <span role="status" className={why ? "text-xs font-medium text-danger" : "text-xs font-medium text-muted-foreground"}>
+            {why ? t("Add a phone number first", "أضف رقم هاتف أولًا") : t("Not set up yet", "غير مفعّلة بعد")}
+          </span>
+        </span>
+        <StretchSwitch dir={dir} label={t("Text messages", "رسائل نصية")} checked={false} onChange={() => {}} locked onLockedPress={() => setWhy(true)} />
+      </div>
+    </div>
+  );
+}
+
+type SettingsTab = "alerts" | "team" | "billing";
+const calmSettings = { email: true, weekly: false };
+
+function SaveBarPreview({ t, dir }: PreviewProps) {
+  const [saved, setSaved] = useState(calmSettings);
+  const [draft, setDraft] = useState(calmSettings);
+  const [tab, setTab] = useState<SettingsTab>("alerts");
+  const count = Number(draft.email !== saved.email) + Number(draft.weekly !== saved.weekly);
+  // `watch` is off here only so the preview never holds you on this page.
+  const guard = useLeaveGuard(count > 0, { watch: false });
+  const edit = (patch: Partial<typeof calmSettings>) => {
+    guard.stay();
+    setDraft({ ...draft, ...patch });
+  };
+  const row = "flex min-h-11 items-center justify-between gap-6 text-sm font-semibold";
+  return (
+    <div className="grid w-full max-w-xl gap-4">
+      <p className="text-center text-sm text-muted-foreground">{t("Flip a switch, then press another tab four times.", "غيّر مفتاحًا، ثم اضغط على تبويب آخر أربع مرات.")}</p>
+      <div className="pane grid min-h-[270px] content-start gap-5 p-5">
+        <SegmentedControl
+          dir={dir}
+          label={t("Settings", "الإعدادات")}
+          value={tab}
+          onChange={(next) => (count ? guard.block(() => setTab(next)) : setTab(next))}
+          segments={[
+            { value: "alerts", label: t("Alerts", "التنبيهات") },
+            { value: "team", label: t("Team", "الفريق") },
+            { value: "billing", label: t("Billing", "الفواتير") },
+          ]}
+        />
+        {tab === "alerts" ? (
+          <div className="grid gap-2">
+            <div className={row}>
+              {t("Email reminders", "تذكير بالبريد")}
+              <StretchSwitch dir={dir} label={t("Email reminders", "تذكير بالبريد")} checked={draft.email} onChange={(email) => edit({ email })} />
+            </div>
+            <div className={row}>
+              {t("Weekly report", "تقرير أسبوعي")}
+              <StretchSwitch dir={dir} label={t("Weekly report", "تقرير أسبوعي")} checked={draft.weekly} onChange={(weekly) => edit({ weekly })} />
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">{tab === "team" ? t("4 people can open this workspace.", "4 أشخاص يمكنهم فتح مساحة العمل.") : t("Your next invoice is on 14 January.", "فاتورتك القادمة في 14 يناير.")}</p>
+        )}
+        <SaveBar
+          dir={dir}
+          className="static mt-auto"
+          show={count > 0}
+          guard={guard}
+          message={count === 1 ? t("1 unsaved change", "تغيير واحد لم يُحفظ") : t("2 unsaved changes", "تغييران لم يُحفظا")}
+          onSave={() => {
+            guard.resume();
+            setSaved(draft);
+          }}
+          onUndo={() => {
+            guard.resume();
+            setDraft(saved);
+          }}
+          labels={{
+            save: t("Save", "حفظ"),
+            undo: t("Undo", "تراجع"),
+            saveAndGo: t("Save and continue", "احفظ وتابع"),
+            undoAndGo: t("Undo and continue", "تراجع وتابع"),
+            blocked: [
+              t("Wait, you have unsaved changes.", "انتظر، لديك تغييرات لم تُحفظ."),
+              t("Still not saved. Save or undo first.", "لم تُحفظ بعد. احفظ أو تراجع أولًا."),
+              t("Save or undo to leave this page.", "احفظ أو تراجع لتغادر الصفحة."),
+            ],
+          }}
+        />
       </div>
     </div>
   );
@@ -423,6 +560,9 @@ export const previews: Record<string, (p: PreviewProps) => ReactNode> = {
   toast: ToastPreview,
   "status-mark": MarkPreview,
   sweep: SweepPreview,
+  "reorder-list": ReorderPreview,
+  "stretch-switch": SwitchPreview,
+  "save-bar": SaveBarPreview,
   "flow-diagram": FlowPreview,
 };
 

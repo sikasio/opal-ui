@@ -41,12 +41,15 @@ If the Opal MCP server is connected (https://opalui.sikasio.com/mcp), its tools 
 - `panel`: A glass card with an optional title, description and action.
 - `pipeline-board`: A deals pipeline: drag cards between stages and the totals update.
 - `rating`: Five stars filled to the value, with an optional review count.
+- `reorder-list`: A list people put in order by dragging: the row lifts, the others glide out of its way and it lands softly.
 - `rise-text`: Text whose letters rise out of a mask one after another, like the dashboard titles.
+- `save-bar`: Rises when something is unsaved, shakes harder each time someone tries to leave, then turns the whole page red.
 - `search-input`: A round search field with a clear button.
 - `segmented-control`: Tabs with a sliding highlight, icons and counts.
 - `side-dock`: The dark icon rail: a light circle slides to the active item, with badges and tooltips.
 - `status-mark`: A tinted dot that settles into place, then draws its check, cross or sign.
 - `status-pill`: Tinted labels with a dot or an icon, for badges and table cells.
+- `stretch-switch`: An on and off switch whose thumb stretches to its new side while the colour spreads behind it.
 - `sweep`: A wave of soft light that crosses a card or the whole page and leaves the new content behind it.
 - `theme-toggle`: Light and dark switch: the new theme spreads out of the button as a soft wave.
 - `toast`: Dark pill toasts that rise in, with a tinted icon per tone, actions and loading states.

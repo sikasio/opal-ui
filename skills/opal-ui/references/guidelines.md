@@ -42,7 +42,7 @@ Opal is soft glass on a light mesh background.
 
 ## motion
 
-Opal motion is calm: things settle, fill, draw or slide, and nothing bounces. Every animation in an Opal screen uses the moves below, so the page feels like one piece.
+Opal motion is calm: things settle, fill, draw or slide, and nothing bounces. The one exception is Shake, for stopping someone who is about to lose work. Every animation in an Opal screen uses the moves below, so the page feels like one piece.
 
 - Components already animate: numbers count up, bars grow, cards land in order, the toast icon draws itself. Do not wrap them in extra animations or add another animation library.
 - When you add motion of your own, use Motion (`motion/react`), pick the closest move below and copy its values. Do not invent a new curve, and do not use springs, bounce or overshoot.
@@ -60,6 +60,9 @@ CALM is `[0.22, 1, 0.36, 1]`, in CSS `cubic-bezier(0.22, 1, 0.36, 1)`. EXPO is `
 | Slide | The highlight moves to another tab or item | one shared pill moves, never two that fade | 0.5 s EXPO | `nav-pills`, `segmented-control`, `side-dock` |
 | Count | A number changes | old value to new value | 1.2 s, curve `[0.33, 1, 0.68, 1]` | `count-up` |
 | Sweep | One big change: language, plan, finished step | a wave of soft light crosses from the press; with `gravity` the old content is pulled in first | 3 s, plus 0.9 s for the pull | `sweep` |
+| Stretch | A thumb or pill crosses to its other side | the front edge leaves first, the back edge catches up | front 0.26 s CALM, back 0.46 s DRAW | `stretch-switch` |
+| Lift | A row is picked up and dropped | `scale: 1` to `1.025` with a deep shadow; the others glide | 0.4 s CALM, neighbours 0.45 s | `reorder-list` |
+| Shake | Someone leaves with unsaved work, or presses something locked | side to side, fading out | 0.42 s for a locked control; 0.45 to 1.05 s in the save bar, stronger each try | `save-bar`, `stretch-switch` with `locked` |
 | Leave | A tooltip, menu or message closes | fade out in place | 0.12 to 0.3 s, quicker than it came | |
 | Drawer | A panel opens from an edge | in from its edge, back the same way | 0.5 s CALM, backdrop 0.3 s | `detail-drawer` |
 

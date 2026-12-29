@@ -8,6 +8,31 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    date: "2026-12-29",
+    title: "Settings screens that feel alive",
+    intro: "Three new components for the pages where people change things.",
+    changes: [
+      {
+        title: "Save bar",
+        text: "It rises when something is unsaved. Try to leave and it shakes, harder each time. The third try turns the whole page red in a wave, the fourth deep red. Save or undo, and you go on to where you were heading.",
+        href: "/components/feedback/save-bar",
+        link: "Try to leave",
+      },
+      {
+        title: "Reorder list",
+        text: "Hold the dots and the row lifts while the others glide out of its way. It works with a mouse, a finger and the arrow keys.",
+        href: "/components/inputs/reorder-list",
+        link: "Drag a row",
+      },
+      {
+        title: "Stretch switch",
+        text: "The thumb stretches to its new side and a cross turns into a check. A locked switch shakes and lets you say why.",
+        href: "/components/inputs/stretch-switch",
+        link: "Flip it",
+      },
+    ],
+  },
+  {
     date: "2026-12-23",
     title: "Opal now checks your AI's code",
     intro: "Two developers asked for the same thing after our launch, so we built it.",

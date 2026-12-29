@@ -141,6 +141,8 @@
   --op-up-soft: #d5eee4;
   --op-down: #b1412a;
   --op-down-soft: #f8e1da;
+  --op-alarm: #b3201f;
+  --op-on-alarm: #ffffff;
   --op-warn: #85580a;
   --op-warn-soft: #f5ead2;
   --op-sea: #1b6e78;
@@ -480,6 +482,87 @@
   }
 }
 
+/* ------------------------------------------------------------ alarm
+ * Someone keeps trying to leave with unsaved changes (save-bar). A layer over
+ * any palette and theme: 1 red, 2 deep red. Text stays readable on both. */
+:root[data-alarm],
+:root[data-alarm][data-theme="dark"] {
+  --op-bg: #b71c1c;
+  --op-mesh-a: #d93030;
+  --op-mesh-b: #a81218;
+  --op-mesh-c: #c9251f;
+  --op-glass: rgba(70, 0, 6, 0.34);
+  --op-glass-2: rgba(70, 0, 6, 0.42);
+  --op-glass-3: #57060b;
+  --op-rim: rgba(255, 205, 200, 0.2);
+  --op-float: #8a1216;
+  --op-surface: #8a1216;
+  --op-surface-2: rgba(70, 0, 6, 0.4);
+  --op-well: rgba(50, 0, 4, 0.3);
+  --op-line: rgba(255, 205, 200, 0.2);
+  --op-line-2: rgba(255, 205, 200, 0.36);
+  --op-shadow: 0 24px 48px -30px rgba(40, 0, 4, 0.8);
+  --op-text: #ffffff;
+  --op-muted: #ffe0dc;
+  --op-faint: #ffd3ce;
+  --op-primary: #ffd3ce;
+  --op-primary-2: #ffb3aa;
+  --op-primary-ink: #ffe6e3;
+  --op-primary-soft: rgba(70, 0, 6, 0.3);
+  --op-pill: #ffffff;
+  --op-on-pill: #86090f;
+  --op-dock: #6b0a0f;
+  --op-on-dock: #ffffff;
+  --op-alarm: #ffffff;
+  --op-on-alarm: #9c0d13;
+  --op-sky: #ffd9d4;
+  --op-mint: #ffd9d4;
+  --op-lemon: #f9cfc8;
+  --op-coral: #f7bdb4;
+  --op-c1: #ffffff;
+  --op-c2: #f08a80;
+  --op-c5: #f08a80;
+  --op-up: #8fe6c6;
+  --op-up-soft: rgba(143, 230, 198, 0.18);
+  --op-down: #ffd9d4;
+  --op-down-soft: rgba(255, 217, 212, 0.18);
+  --op-warn: #ffe3a3;
+  --op-warn-soft: rgba(255, 227, 163, 0.17);
+  color-scheme: dark;
+}
+:root[data-alarm="2"],
+:root[data-alarm="2"][data-theme="dark"] {
+  --op-bg: #4e0509;
+  --op-mesh-a: #8d0c12;
+  --op-mesh-b: #3a0205;
+  --op-mesh-c: #730a0f;
+  --op-glass: rgba(20, 0, 2, 0.38);
+  --op-glass-2: rgba(20, 0, 2, 0.46);
+  --op-glass-3: #93131a;
+  --op-float: #3b0407;
+  --op-surface: #3b0407;
+  --op-surface-2: rgba(20, 0, 2, 0.44);
+  --op-well: rgba(255, 170, 165, 0.1);
+  --op-on-pill: #5c070c;
+  --op-primary-soft: rgba(255, 170, 165, 0.12);
+  --op-dock: #240103;
+}
+/* Slow heartbeat at the edges, three beats and it rests. */
+:root[data-alarm="2"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(255, 30, 36, 0.5) 130%);
+  animation: op-alarm-beat 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s 3 both;
+}
+@keyframes op-alarm-beat {
+  0%, 100% { opacity: 0; }
+  35% { opacity: 1; }
+}
+
 /* ------------------------------------------------------------ surfaces */
 @utility pane {
   position: relative;
@@ -788,6 +871,22 @@
 }
 :root[data-theme-switch]::view-transition-new(root) {
   z-index: 2;
+}
+
+/* The page stays usable while the colours spread. */
+:root[data-theme-switch]::view-transition {
+  pointer-events: none;
+}
+/* The save bar is seen shaking above the red wave. */
+::view-transition-group(opal-save-bar) {
+  animation: none;
+  z-index: 3;
+}
+::view-transition-old(opal-save-bar) {
+  display: none;
+}
+::view-transition-new(opal-save-bar) {
+  animation: none;
 }
 
 /* Opal logo: the wavy ring turns slowly while its colours stay still. */

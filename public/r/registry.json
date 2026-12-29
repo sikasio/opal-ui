@@ -562,6 +562,67 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder list",
+      "description": "A list people put in order by dragging: the row lifts, the others glide out of its way and it lands softly.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/reorder-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stretch-switch",
+      "type": "registry:ui",
+      "title": "Stretch switch",
+      "description": "An on and off switch whose thumb stretches to its new side while the colour spreads behind it.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/stretch-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "save-bar",
+      "type": "registry:ui",
+      "title": "Save bar",
+      "description": "Rises when something is unsaved, shakes harder each time someone tries to leave, then turns the whole page red.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/save-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/opal/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -48,7 +48,7 @@ Opal is soft glass on a light mesh background.
 
 ## motion
 
-Opal motion is calm: things settle, fill, draw or slide, and nothing bounces. Every animation in an Opal screen uses the moves below, so the page feels like one piece.
+Opal motion is calm: things settle, fill, draw or slide, and nothing bounces. The one exception is Shake, for stopping someone who is about to lose work. Every animation in an Opal screen uses the moves below, so the page feels like one piece.
 
 - Components already animate: numbers count up, bars grow, cards land in order, the toast icon draws itself. Do not wrap them in extra animations or add another animation library.
 - When you add motion of your own, use Motion (`motion/react`), pick the closest move below and copy its values. Do not invent a new curve, and do not use springs, bounce or overshoot.
@@ -66,6 +66,9 @@ CALM is `[0.22, 1, 0.36, 1]`, in CSS `cubic-bezier(0.22, 1, 0.36, 1)`. EXPO is `
 | Slide | The highlight moves to another tab or item | one shared pill moves, never two that fade | 0.5 s EXPO | `nav-pills`, `segmented-control`, `side-dock` |
 | Count | A number changes | old value to new value | 1.2 s, curve `[0.33, 1, 0.68, 1]` | `count-up` |
 | Sweep | One big change: language, plan, finished step | a wave of soft light crosses from the press; with `gravity` the old content is pulled in first | 3 s, plus 0.9 s for the pull | `sweep` |
+| Stretch | A thumb or pill crosses to its other side | the front edge leaves first, the back edge catches up | front 0.26 s CALM, back 0.46 s DRAW | `stretch-switch` |
+| Lift | A row is picked up and dropped | `scale: 1` to `1.025` with a deep shadow; the others glide | 0.4 s CALM, neighbours 0.45 s | `reorder-list` |
+| Shake | Someone leaves with unsaved work, or presses something locked | side to side, fading out | 0.42 s for a locked control; 0.45 to 1.05 s in the save bar, stronger each try | `save-bar`, `stretch-switch` with `locked` |
 | Leave | A tooltip, menu or message closes | fade out in place | 0.12 to 0.3 s, quicker than it came | |
 | Drawer | A panel opens from an edge | in from its edge, back the same way | 0.5 s CALM, backdrop 0.3 s | `detail-drawer` |
 
@@ -1224,6 +1227,68 @@ Nothing to pass. Translate `label` for screen readers.
 - Do pass the real average with decimals.
 - Don't use it as an input.
 
+# Reorder list (`reorder-list`)
+
+A list people put in order by dragging: the row lifts, the others glide out of its way and it lands softly.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/reorder-list.json`
+
+## Use it for
+
+A short list where the order matters: payment methods, form fields, menu items, stages. The row lifts when held, the others glide out of its way, and it lands softly.
+
+## Not for
+
+Moving cards between columns (use `pipeline-board`) or sorting a table by a column (use `data-table`).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ id: string }[]` | required | The rows, in order. Any object with an `id` |
+| `onReorder` | `(items) => void` | required | Called with the new order while dragging and after a key press |
+| `children` | `(item, { held, index, move }) => ReactNode` | required | Draws one row; `move(-1)` and `move(1)` are for your own buttons |
+| `label` | `(item) => string` | required | The row's name for screen readers |
+| `handleLabel` | `(name) => string` | English text | Accessible name of the handle |
+| `movedLabel` | `(name, place, total) => string` | English text | Read out after a move with the keys |
+| `disabled` | `boolean` | `false` | Locks the order |
+| `className` | `string` | | Extra classes on the list |
+| `rowClassName` | `string` | | Extra classes on each row |
+| `dir` | `"ltr" \| "rtl"` | | Reading direction, follows the page when not set |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { ReorderList } from "@/components/ui/reorder-list";
+
+export function StageOrder() {
+  const [stages, setStages] = useState([
+    { id: "new", name: "New" },
+    { id: "proposal", name: "Proposal" },
+    { id: "won", name: "Won" },
+  ]);
+  return (
+    <ReorderList items={stages} onReorder={setStages} label={(s) => s.name}>
+      {(s) => <span className="text-sm font-semibold">{s.name}</span>}
+    </ReorderList>
+  );
+}
+```
+
+## Right to left
+
+**Flips.** The handle moves to the right; up and down stay the same.
+
+Follows the page. Translate `handleLabel` and `movedLabel`.
+
+## Do and don't
+
+- Do give every item a stable `id`, never its index.
+- Do save when the row is dropped or with a save button, since `onReorder` runs many times in one drag.
+- Do add move up and move down buttons with `move` when people can't drag or use a keyboard.
+- Don't use it for more than about 20 rows; dragging far is hard work.
+
 # Rise text (`rise-text`)
 
 Text whose letters rise out of a mask one after another, like the dashboard titles.
@@ -1269,6 +1334,81 @@ Nothing to pass. Never force `by="letter"` on Arabic.
 
 - Do use `by="word"` for long lines.
 - Don't use it on more than one or two lines per screen.
+
+# Save bar (`save-bar`)
+
+Rises when something is unsaved, shakes harder each time someone tries to leave, then turns the whole page red.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/save-bar.json`
+
+## Use it for
+
+Settings and long forms with a save button. The bar rises when something is unsaved. If someone tries to leave, it shakes, harder each time; the third try turns the whole page red in a wave and the fourth deep red. Then they save or undo, and go on to where they were heading.
+
+## Not for
+
+Settings that save by themselves (use a `toast`) or one risky action (use `confirm-dialog`).
+
+## Props
+
+Call `useLeaveGuard(active, options)` for the guard, then give it to `SaveBar`.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `show` | `boolean` | required | True while something is unsaved |
+| `message` | `string` | required | What is unsaved, such as "2 unsaved changes" |
+| `guard` | `LeaveGuard` | | From `useLeaveGuard`; without it the bar never blocks |
+| `onSave` | `() => void` | required | Call `guard.resume()` in it once saved |
+| `onUndo` | `() => void` | required | Call `guard.resume()` in it |
+| `canSave` | `boolean` | `true` | False while the form has errors |
+| `tint` | `boolean` | `true` | Turn the page red from the third try |
+| `labels` | `Partial<SaveBarLabels>` | English text | `save`, `undo`, `saveAndGo`, `undoAndGo`, `fix`, and `blocked` with one line per try |
+| `className` | `string` | | Extra classes; the bar is sticky at the bottom by default |
+| `area` | `RefObject<HTMLElement>` | closest `<main>` | The part of the page that shakes with the bar |
+| `dir` | `"ltr" \| "rtl"` | | Reading direction, follows the page when not set |
+
+`useLeaveGuard` options: `navigate`, your router's push, and `watch` (`true`), which stops links, page forms, the back button and reloads. The guard has `block(go)` for your own moves such as tabs, `stay()` for every edit, and `resume()` for a save or an undo.
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { SaveBar, useLeaveGuard } from "@/components/ui/save-bar";
+
+export function CompanyName({ saved, save }: { saved: string; save: (name: string) => Promise<void> }) {
+  const router = useRouter();
+  const [name, setName] = useState(saved);
+  const changed = name !== saved;
+  const guard = useLeaveGuard(changed, { navigate: router.push });
+  return (
+    <>
+      <input aria-label="Company name" value={name} onChange={(e) => { guard.stay(); setName(e.target.value); }} />
+      <SaveBar
+        show={changed}
+        guard={guard}
+        message="1 unsaved change"
+        onSave={async () => { await save(name); guard.resume(); }}
+        onUndo={() => { guard.resume(); setName(saved); }}
+      />
+    </>
+  );
+}
+```
+
+## Right to left
+
+**Flips.** The message starts on the right and the buttons sit on the left.
+
+Follows the page. Translate `message` and every line in `labels`.
+
+## Do and don't
+
+- Do call `guard.stay()` on every edit, so the page calms down and the old destination is forgotten.
+- Do install the current `opal-theme`; the red page lives in it. Without it the bar still shakes and turns red.
+- Do keep one save bar on a page.
+- Don't set `tint` for small things like a filter; keep the red page for work people would hate to lose.
+- Don't promise that nothing gets lost: browsers show their own warning on reload and let a second back press through.
 
 # Search input (`search-input`)
 
@@ -1527,6 +1667,62 @@ Nothing to pass.
 - Do map each status to one tone and keep it the same across the app.
 - Don't pass raw colours; pick a tone.
 - Do use `StatusDot` for a quieter version: text with a dot and no background.
+
+# Stretch switch (`stretch-switch`)
+
+An on and off switch whose thumb stretches to its new side while the colour spreads behind it.
+
+Install: `npx shadcn@latest add https://opalui.sikasio.com/r/stretch-switch.json`
+
+## Use it for
+
+Turning one setting on or off. The thumb stretches toward its new side, then settles, and a cross turns into a check, so the state never depends on colour alone.
+
+## Not for
+
+Choosing between views (use `segmented-control`) or agreeing to something in a form (use a checkbox).
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | required | On or off |
+| `onChange` | `(checked: boolean) => void` | required | Called with the new state |
+| `label` | `string` | required | Accessible name: what it turns on |
+| `disabled` | `boolean` | `false` | Greyed out, takes no press |
+| `locked` | `boolean` | `false` | Shows a lock; a press shakes it instead of switching |
+| `onLockedPress` | `() => void` | | Called when a locked switch is pressed, so you can say why |
+| `className` | `string` | | Extra classes |
+| `dir` | `"ltr" \| "rtl"` | | Reading direction, follows the page when not set |
+
+## Example
+
+```tsx
+import { useState } from "react";
+import { StretchSwitch } from "@/components/ui/stretch-switch";
+
+export function Reminders() {
+  const [on, setOn] = useState(true);
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <span className="text-sm font-semibold">Email reminders</span>
+      <StretchSwitch checked={on} onChange={setOn} label="Email reminders" />
+    </div>
+  );
+}
+```
+
+## Right to left
+
+**Flips.** On is at the left, and the thumb stretches that way. The check itself stays.
+
+Follows the page. Nothing to pass.
+
+## Do and don't
+
+- Do show what it turns on next to it, in words; `label` is only for screen readers.
+- Do use `locked` with `onLockedPress` when something else has to happen first, and show the reason near the switch.
+- Don't use `disabled` when people will wonder why; use `locked` and tell them.
 
 # Sweep (`sweep`)
 
