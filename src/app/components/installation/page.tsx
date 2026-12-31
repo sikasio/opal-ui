@@ -45,16 +45,9 @@ export default function Installation() {
             <CodeBlock title="app/globals.css" code={`@import "tailwindcss";\n@import "../styles/opal-font.css";\n@import "../styles/opal.css";`} />
             <p className="text-sm text-muted-foreground">
               Opal UI Sans covers English and Arabic, and its files stay in your project, so it works offline. Add{" "}
-              <code className="font-mono">tabular-nums</code> to numbers in tables and lists to line them up. For design
-              apps, download it:{" "}
-              {["Regular", "Medium", "SemiBold", "Bold"].map((w, i) => (
-                <span key={w}>
-                  {i > 0 && ", "}
-                  <a href={`/fonts/OpalUISans-${w}.ttf`} download className="font-medium text-primary hover:underline">{w}</a>
-                </span>
-              ))}
-              . It is based on Urbanist and Tajawal, under the{" "}
-              <a href="/fonts/OFL.txt" className="font-medium text-primary hover:underline">Open Font License</a>.
+              <code className="font-mono">tabular-nums</code> to numbers in tables and lists to line them up. See it next to Urbanist and
+              Tajawal, or download it for design apps, on the{" "}
+              <Link href="/components/font" className="font-medium text-primary hover:underline">font page</Link>.
             </p>
           </li>
           <li className="grid gap-2">

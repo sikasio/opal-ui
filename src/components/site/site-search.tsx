@@ -19,6 +19,7 @@ interface Hit {
 const index: Hit[] = [
   { group: "Pages", title: "Home", hint: "Landing page", href: "/" },
   { group: "Pages", title: "Installation", hint: "Set up shadcn and the Opal theme", href: "/components" },
+  { group: "Pages", title: "Font", hint: "Opal UI Sans, English and Arabic", href: "/components/font" },
   { group: "Pages", title: "Templates", hint: "Full dashboards", href: "/templates" },
   ...docs.map((d) => ({ group: "Components" as const, title: d.title, hint: `${d.group}. ${d.description}`, href: docPath(d) })),
   ...templates.map((t) => ({ group: "Templates" as const, title: t.title, hint: t.description, href: t.href })),

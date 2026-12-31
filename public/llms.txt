@@ -9,6 +9,7 @@ MCP server: https://opalui.sikasio.com/mcp (tools: list_components, get_componen
 - [Introduction](https://opalui.sikasio.com/components)
 - [Installation](https://opalui.sikasio.com/components/installation)
 - [Right to left](https://opalui.sikasio.com/components/right-to-left): what flips in Arabic and what does not
+- [Opal UI Sans](https://opalui.sikasio.com/components/font): the font for English and Arabic, compared with Urbanist and Tajawal
 - [MCP and AI](https://opalui.sikasio.com/components/mcp)
 - [Full text for AI](https://opalui.sikasio.com/llms-full.txt)
 

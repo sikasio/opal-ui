@@ -88,6 +88,7 @@ function writeTextFiles(data: ReturnType<typeof collect>) {
     `- [Introduction](${SITE}/components)`,
     `- [Installation](${SITE}/components/installation)`,
     `- [Right to left](${SITE}/components/right-to-left): what flips in Arabic and what does not`,
+    `- [Opal UI Sans](${SITE}/components/font): the font for English and Arabic, compared with Urbanist and Tajawal`,
     `- [MCP and AI](${SITE}/components/mcp)`,
     `- [Full text for AI](${SITE}/llms-full.txt)`,
     "",

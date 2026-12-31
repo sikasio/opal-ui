@@ -15,8 +15,8 @@ export const releases: Release[] = [
       {
         title: "Opal UI Sans",
         text: "Arabic is now the same height and thickness as the English beside it, in every weight. One command puts the font in your project, so it also works offline.",
-        href: "/components/installation",
-        link: "Add the font",
+        href: "/components/font",
+        link: "Compare it",
       },
       {
         title: "Numbers that line up",
