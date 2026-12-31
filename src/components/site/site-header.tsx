@@ -21,7 +21,7 @@ export function SiteHeader() {
         <div className="mx-auto flex w-full max-w-[90rem] items-center gap-2 rounded-full bg-glass-2 p-1.5 shadow-[inset_0_0_0_1px_var(--op-line-2),0_18px_40px_-30px_rgba(29,27,46,.55)] backdrop-blur-[18px] sm:gap-4">
           <Link href="/" className="inline-flex flex-none items-center gap-2 rounded-full py-1 pe-1 ps-1 sm:pe-2 sm:ps-2" aria-label="Opal UI home">
             <OpalMark className="size-8" />
-            <b className="text-base font-bold tracking-[-0.02em] max-sm:hidden">Opal UI</b>
+            <b className="text-base font-bold tracking-[-0.005em] max-sm:hidden">Opal UI</b>
           </Link>
           <SiteNav />
           <div className="ms-auto flex min-w-0 flex-1 items-center justify-end gap-1.5">

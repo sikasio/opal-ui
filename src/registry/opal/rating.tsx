@@ -29,8 +29,8 @@ export function Rating({
           ))}
         </span>
       </span>
-      <b className="font-semibold tabular-nums">{value.toFixed(1)}</b>
-      {count !== undefined && <span className="text-muted-foreground tabular-nums">({count})</span>}
+      <b className="font-semibold">{value.toFixed(1)}</b>
+      {count !== undefined && <span className="text-muted-foreground">({count})</span>}
     </span>
   );
 }

@@ -136,7 +136,21 @@ npx shadcn@latest add https://opalui.sikasio.com/r/opal-theme.json
 <html lang="en" data-palette="opal" data-theme="light">
 ```
 
-**3. Add any component**
+**3. Add the Opal font** (optional) and import it before the theme
+
+```bash
+npx shadcn@latest add https://opalui.sikasio.com/r/opal-font.json
+```
+
+```css
+@import "tailwindcss";
+@import "../styles/opal-font.css";
+@import "../styles/opal.css";
+```
+
+Opal UI Sans covers English and Arabic and works offline. It is based on Urbanist and Tajawal, under the SIL Open Font License. More in [font/README.md](font/README.md).
+
+**4. Add any component**
 
 ```bash
 npx shadcn@latest add https://opalui.sikasio.com/r/kpi-tile.json

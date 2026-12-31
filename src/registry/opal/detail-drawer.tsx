@@ -113,7 +113,7 @@ export function DetailDrawer({
           >
             <header className="flex items-start justify-between gap-4 border-b border-line px-6 pb-4 pt-5">
               <div className="grid gap-1">
-                <h2 className="text-xl font-semibold tracking-[-0.02em]">{title}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.005em]">{title}</h2>
                 {description && <p className="text-sm text-muted-foreground">{description}</p>}
               </div>
               <button type="button" onClick={onClose} aria-label={closeLabel} className="grid size-9 flex-none place-items-center rounded-full transition-colors hover:bg-well">

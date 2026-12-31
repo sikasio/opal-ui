@@ -40,7 +40,7 @@ export function LoginForm() {
 
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 py-12">
           <div className="flex flex-col gap-2">
-            <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.025em]">{d.title}</h1>
+            <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.01em]">{d.title}</h1>
             <p className="body-6 text-muted-foreground">{d.subtitle}</p>
           </div>
 
@@ -116,7 +116,7 @@ export function LoginForm() {
               ["11", "bg-white/10"],
             ].map(([v, c], i) => (
               <div key={i} className={`flex h-24 items-end rounded-2xl p-4 ${c}`}>
-                <span className="num heading-5">{v}</span>
+                <span className="heading-5">{v}</span>
               </div>
             ))}
           </div>

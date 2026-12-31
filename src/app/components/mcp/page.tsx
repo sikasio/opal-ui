@@ -35,7 +35,7 @@ export default function McpPage() {
     <article className="grid max-w-4xl gap-10 pt-6">
       <header className="grid gap-4">
         <p className="text-sm font-semibold text-primary">Get started</p>
-        <RiseText text="MCP and AI" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText text="MCP and AI" className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
           Opal has its own MCP server. Connect it once and your AI assistant reads Opal&apos;s components, props and
           design rules before it writes code, so what it builds looks like Opal and uses props that exist.
@@ -43,7 +43,7 @@ export default function McpPage() {
       </header>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Connect your AI</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Connect your AI</h2>
         <McpSetup />
         <p className="text-sm text-muted-foreground">
           The server is free and needs no account or key. Its address is <code className="font-mono" dir="ltr">{MCP_URL}</code>.
@@ -51,7 +51,7 @@ export default function McpPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">What your AI gets</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">What your AI gets</h2>
         <ul className="pane grid divide-y divide-[var(--op-line)] p-2">
           {tools.map(([name, what]) => (
             <li key={name} className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
@@ -67,7 +67,7 @@ export default function McpPage() {
       </section>
 
       <section id="check-code" className="grid scroll-mt-24 gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Wrong props get caught</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Wrong props get caught</h2>
         <p className="max-w-[680px] text-muted-foreground text-pretty">
           When your AI finishes a file, it sends it to <code className="font-mono text-sm text-ink">check_code</code>. The
           rules come from the components themselves, so they always match the code you install.
@@ -80,7 +80,7 @@ export default function McpPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Try asking</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Try asking</h2>
         <ul className="grid gap-2">
           {prompts.map((p) => (
             <li key={p} className="well rounded-[18px] px-4 py-3 text-sm text-ink">{p}</li>
@@ -89,7 +89,7 @@ export default function McpPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">For any AI</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">For any AI</h2>
         <p className="text-muted-foreground text-pretty">
           Assistants without MCP can read the whole kit as plain text. Paste this link into the chat, or point your
           tool at it.

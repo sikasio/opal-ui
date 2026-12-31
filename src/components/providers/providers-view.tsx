@@ -287,7 +287,7 @@ export function ProvidersView({ initialFilter }: { initialFilter: ProviderFilter
                   ].map(([label, value]) => (
                     <div key={label} className="flex flex-col gap-1 rounded-[16px] well p-4">
                       <span className="caption-4 text-muted-foreground">{label}</span>
-                      <span className="num heading-6 text-ink">{value}</span>
+                      <span className="heading-6 text-ink">{value}</span>
                     </div>
                   ))}
                 </div>

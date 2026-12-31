@@ -58,7 +58,7 @@ function AttentionRow({
         <p className="font-semibold">{title}</p>
         <p className="truncate text-xs text-faint">{detail}</p>
       </div>
-      <span className="text-[22px] font-semibold tracking-[-0.02em]">{count}</span>
+      <span className="text-[22px] font-semibold tracking-[-0.005em]">{count}</span>
       <ArrowLeft className="size-4 text-faint transition-transform duration-300 ease-soft ltr:rotate-180 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
     </Link>
   );

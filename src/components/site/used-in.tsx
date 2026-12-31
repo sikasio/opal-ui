@@ -26,7 +26,7 @@ function Product({ href, logo, cta, mirrored = false, children }: { href: string
       </a>
       <div className="grid justify-items-start gap-5 max-md:justify-items-center max-md:text-center">
         <p className="text-sm font-semibold text-muted-foreground">Used in</p>
-        <p className="max-w-[440px] text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-balance">{children}</p>
+        <p className="max-w-[440px] text-3xl font-semibold leading-[1.15] tracking-[-0.015em] text-balance">{children}</p>
         <a href={href} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 text-base font-semibold underline decoration-[var(--op-line-2)] underline-offset-[6px] transition-colors duration-300 hover:decoration-current">
           {cta}
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -118,7 +118,7 @@ export default async function ComponentPage({
             <span className="text-ink">{d.title}</span>
           </nav>
           <div className="flex flex-wrap items-center gap-3">
-            <RiseText key={slug} as="h1" by="word" text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
+            <RiseText key={slug} as="h1" by="word" text={d.title} className="text-4xl font-semibold tracking-[-0.015em]" />
             {badge && <span className={badge === "New" ? "rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-primary" : "rounded-full bg-info-soft px-2.5 py-0.5 text-xs font-semibold text-info"}>{badge}</span>}
           </div>
           <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
@@ -136,7 +136,7 @@ export default async function ComponentPage({
           id="installation"
           className="grid max-w-3xl scroll-mt-24 gap-5"
         >
-          <h2 className="text-2xl font-semibold tracking-[-0.02em]">
+          <h2 className="text-2xl font-semibold tracking-[-0.005em]">
             Installation
           </h2>
           <ol className="grid gap-6">
@@ -168,7 +168,7 @@ export default async function ComponentPage({
 
         {rtl && (
           <section id="right-to-left" className="grid max-w-3xl scroll-mt-24 gap-4">
-            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Right to left</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.005em]">Right to left</h2>
             <div className="pane grid gap-3 p-5">
               <span className={`inline-flex items-center gap-1.5 justify-self-start rounded-full px-2.5 py-1 text-xs font-semibold ${rtl.kind === "flips" ? "bg-brand-soft text-accent-foreground" : "bg-info-soft text-info"}`}>
                 {rtl.kind === "flips" ? <ArrowsLeftRight className="size-3.5" weight="bold" /> : <Lock className="size-3.5" weight="bold" />}
@@ -184,7 +184,7 @@ export default async function ComponentPage({
         )}
 
         <section id="do-and-dont" className="grid max-w-3xl scroll-mt-24 gap-4">
-          <h2 className="text-2xl font-semibold tracking-[-0.02em]">Do and don&apos;t</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.005em]">Do and don&apos;t</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               { title: "Do", lines: dos, Mark: Check, mark: "bg-success-soft text-success" },
@@ -211,7 +211,7 @@ export default async function ComponentPage({
 
         {d.updates?.length ? (
           <section id="changes" className="grid max-w-3xl scroll-mt-24 gap-4">
-            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Changes</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.005em]">Changes</h2>
             <ol className="grid gap-2">
               {d.updates.map((u) => (
                 <li key={u.date + u.note} className="flex gap-4 text-sm">
@@ -225,7 +225,7 @@ export default async function ComponentPage({
 
         <section id="built-with" className="grid max-w-3xl scroll-mt-24 gap-4">
           <div className="grid gap-1">
-            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Built with</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.005em]">Built with</h2>
             <p className="text-muted-foreground">The open source libraries under this component. Thank you to their authors.</p>
           </div>
           <ul className="pane grid gap-0.5 p-1.5">

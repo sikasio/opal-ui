@@ -20,7 +20,7 @@ export default function TemplatesPage() {
       <SiteHeader />
       <main id="main" className="mx-auto grid w-full max-w-[90rem] flex-1 gap-10 px-4 pb-16 pt-10 sm:px-6">
         <header className="grid max-w-[680px] gap-3">
-          <RiseText text="Templates" className="text-5xl font-semibold tracking-[-0.035em]" />
+          <RiseText text="Templates" className="text-5xl font-semibold tracking-[-0.02em]" />
           <p className="text-lg text-muted-foreground text-pretty">
             Whole dashboards made from Opal components, each with its own layout. Open one live, then copy its folder into your app as a starting point.
           </p>
@@ -38,7 +38,7 @@ export default function TemplatesPage() {
               </Link>
               <div className="grid gap-3 px-3 pb-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="me-auto text-2xl font-semibold tracking-[-0.02em]">{t.title}</h2>
+                  <h2 className="me-auto text-2xl font-semibold tracking-[-0.005em]">{t.title}</h2>
                   {t.tags.map((tag) => (
                     <span key={tag} className="rounded-full bg-well px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{tag}</span>
                   ))}

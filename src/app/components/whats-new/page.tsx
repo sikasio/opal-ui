@@ -16,13 +16,13 @@ export default function WhatsNew() {
     <article className="grid max-w-4xl gap-10 pt-6">
       <header className="grid gap-4">
         <p className="text-sm font-semibold text-primary">Get started</p>
-        <RiseText text="What's new" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText text="What's new" className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
       </header>
       {releases.map((r) => (
         <section key={r.date} className="grid gap-5">
           <div className="grid gap-2">
             <time dateTime={r.date} className="text-sm text-muted-foreground">{day.format(new Date(r.date))}</time>
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-balance">{r.title}</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.005em] text-balance">{r.title}</h2>
             <p className="max-w-[680px] text-muted-foreground text-pretty">{r.intro}</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">

@@ -42,7 +42,7 @@ export function RiseTitle({ text, arabic }: { text: string; arabic: boolean }) {
   return (
     <h1
       aria-label={text}
-      className="whitespace-nowrap text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] lg:text-[clamp(28px,2.4vw,38px)]"
+      className="whitespace-nowrap text-[28px] font-semibold leading-[1.15] tracking-[-0.01em] lg:text-[clamp(28px,2.4vw,38px)]"
     >
       {words.map((w, wi) => (
         <span key={`${text}-${wi}`} aria-hidden="true">

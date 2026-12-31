@@ -29,7 +29,7 @@ export default function Introduction() {
     <article className="grid max-w-3xl gap-12 pt-6">
       <header className="grid gap-4">
         <p className="text-sm font-semibold text-primary">Get started</p>
-        <RiseText text="Introduction" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText text="Introduction" className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
           Opal UI is a free, open source kit of React components for CRM and admin dashboards, made by Sikasio. It
           gives you glassy, colourful building blocks: KPI tiles, charts, tables, a pipeline board, toasts, drawers
@@ -58,7 +58,7 @@ export default function Introduction() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">How it works</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">How it works</h2>
         <ol className="grid gap-3 sm:grid-cols-3">
           {[
             ["Add the theme", "One command adds Opal's colours, glass and motion to your styles."],
@@ -81,7 +81,7 @@ export default function Introduction() {
 
       <section className="grid gap-4">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-[-0.02em]">New and updated</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.005em]">New and updated</h2>
           <Link href="/components/browse" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
             Browse all {docs.length}
             <ArrowRight className="size-4 rtl:rotate-180" />
@@ -97,7 +97,7 @@ export default function Introduction() {
       </section>
 
       <section className="grid gap-2">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Used in</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Used in</h2>
         <p className="max-w-[680px] text-muted-foreground text-pretty">
           Opal UI is a built-in kit in{" "}
           <a href="https://opal.makeitpretty.app" target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-primary/40 underline-offset-4 transition-colors duration-300 hover:decoration-primary">

@@ -17,6 +17,24 @@
       ]
     },
     {
+      "name": "opal-font",
+      "type": "registry:file",
+      "title": "Opal UI Sans",
+      "description": "Opal's own font for English and Arabic, based on Urbanist and Tajawal. The files are inside the stylesheet, so it works offline. SIL Open Font License 1.1.",
+      "files": [
+        {
+          "path": "src/styles/opal-font.css",
+          "type": "registry:file",
+          "target": "styles/opal-font.css"
+        },
+        {
+          "path": "public/fonts/OFL.txt",
+          "type": "registry:file",
+          "target": "styles/opal-font-license.txt"
+        }
+      ]
+    },
+    {
       "name": "count-up",
       "type": "registry:ui",
       "title": "Count up",

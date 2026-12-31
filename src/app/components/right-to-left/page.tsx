@@ -58,7 +58,7 @@ const kinds = { flips: "Flips", stays: "Stays", same: "Same in both" } as const;
 function Rules({ title, rows }: { title: string; rows: string[][] }) {
   return (
     <section className="grid content-start gap-4">
-      <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+      <h2 className="text-2xl font-semibold tracking-[-0.005em]">{title}</h2>
       <ul className="pane grid divide-y divide-[var(--op-line)] p-2">
         {rows.map(([what, why]) => (
           <li key={what} className="grid gap-1 px-4 py-3">
@@ -76,7 +76,7 @@ export default function RightToLeftPage() {
     <article className="grid max-w-4xl gap-10 pt-6">
       <header className="grid gap-4">
         <p className="text-sm font-semibold text-primary">Get started</p>
-        <RiseText text="Right to left" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText text="Right to left" className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
           Opal is built for both directions. Flipping the layout is the easy part; the harder question is what should
           not flip. Every component page has an English and Arabic switch, and this is the guide behind them.
@@ -91,7 +91,7 @@ export default function RightToLeftPage() {
       </div>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Set it up</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Set it up</h2>
         <p className="max-w-[680px] text-muted-foreground text-pretty">
           Set the direction once on the page. Charts, dials and numbers already know to stay. The flow diagram is the one
           to tell yourself.
@@ -112,7 +112,7 @@ export default function RightToLeftPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">If your team mirrors time</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">If your team mirrors time</h2>
         <p className="max-w-[680px] text-muted-foreground text-pretty">
           Some Arabic products run time from right to left, and that is a fair choice. Do it on every time chart in the
           product, because two directions in one place is how people misread a trend.
@@ -125,7 +125,7 @@ export default function RightToLeftPage() {
       <Rules title="Text, numbers and type" rows={text} />
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Every component</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Every component</h2>
         <ul className="pane grid divide-y divide-[var(--op-line)] p-2">
           {docs.map((d) => {
             const note = rtlNote(d.slug);
@@ -142,7 +142,7 @@ export default function RightToLeftPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Check before you ship</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Check before you ship</h2>
         <ol className="grid gap-2">
           {checks.map((c, i) => (
             <li key={c} className="well flex gap-3 rounded-[18px] px-4 py-3 text-sm text-ink">
@@ -154,7 +154,7 @@ export default function RightToLeftPage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Let your AI do it</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.005em]">Let your AI do it</h2>
         <p className="max-w-[680px] text-muted-foreground text-pretty">
           The <Link href="/components/mcp" className="font-semibold text-ink underline underline-offset-4">MCP server</Link>{" "}
           and the Opal skill know all of this. They tell your AI what each component does right to left, and check_code

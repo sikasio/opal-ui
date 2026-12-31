@@ -16,7 +16,7 @@ export default function BrowsePage() {
   return (
     <article className="grid gap-8 pt-6">
       <header className="grid gap-3">
-        <RiseText as="h1" text="Components" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText as="h1" text="Components" className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
           {docs.length} React components for dashboards and CRM apps. Search by name, filter by group, or see what is new.
         </p>

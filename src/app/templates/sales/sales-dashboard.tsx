@@ -55,7 +55,7 @@ export function SalesDashboard() {
         <div className="mx-auto flex w-full max-w-[90rem] items-center gap-3 px-4 py-3 sm:px-6">
           <Link href="/templates" className="inline-flex flex-none items-center gap-2.5" aria-label="Back to templates">
             <OpalMark className="size-8" />
-            <b className="text-base font-bold tracking-[-0.02em] max-sm:hidden">Northstar</b>
+            <b className="text-base font-bold tracking-[-0.005em] max-sm:hidden">Northstar</b>
           </Link>
           <div className="min-w-0 flex-1 lg:flex lg:justify-center">
             <NavPills
@@ -86,7 +86,7 @@ export function SalesDashboard() {
         <section className="flex flex-wrap items-end justify-between gap-4">
           <div className="grid gap-1.5">
             <p className="text-sm text-muted-foreground">Tuesday, December 8</p>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em]">Good morning, Shahd</h1>
+            <h1 className="text-4xl font-semibold tracking-[-0.015em]">Good morning, Shahd</h1>
             <p className="text-muted-foreground">7 deals need you today, and Merit Bank is waiting on pricing.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -113,7 +113,7 @@ export function SalesDashboard() {
                 <p className="text-[13px] text-muted-foreground">{k.label}</p>
                 <div className="flex items-end justify-between gap-3">
                   <div className="grid gap-1.5">
-                    <b className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">
+                    <b className="text-3xl font-semibold tracking-[-0.015em]">
                       <CountUp value={k.value} format={fmt[k.format]} />
                     </b>
                     <span className={cn("inline-flex w-fit items-center gap-0.5 rounded-full px-1.5 text-[11px] font-bold", good ? "bg-success-soft text-success" : "bg-danger-soft text-danger")}>

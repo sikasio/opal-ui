@@ -8,6 +8,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    date: "2026-12-31",
+    title: "Opal has its own font",
+    intro: "Opal UI Sans is one font for English and Arabic, based on Urbanist and Tajawal.",
+    changes: [
+      {
+        title: "Opal UI Sans",
+        text: "Arabic is now the same height and thickness as the English beside it, in every weight. One command puts the font in your project, so it also works offline.",
+        href: "/components/installation",
+        link: "Add the font",
+      },
+      {
+        title: "Numbers that line up",
+        text: "Numbers in tables and lists now have equal width, so columns are easy to compare. Big numbers on tiles keep their normal, tight spacing.",
+        href: "/components/data-display/data-table",
+        link: "See the table",
+      },
+    ],
+  },
+  {
     date: "2026-12-29",
     title: "Settings screens that feel alive",
     intro: "Three new components for the pages where people change things.",

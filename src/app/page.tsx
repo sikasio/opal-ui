@@ -82,7 +82,7 @@ export default function Landing() {
           <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
             <div className="grid gap-4 lg:col-span-7">
               <Label n="01">Components</Label>
-              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Live, not screenshots.</h2>
+              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-balance">Live, not screenshots.</h2>
             </div>
             <p className="text-lg text-muted-foreground lg:col-span-4 lg:col-start-9">Every block is the real component. Hover the chart, drag a deal, switch the theme.</p>
           </Reveal>
@@ -119,7 +119,7 @@ export default function Landing() {
           <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
             <div className="grid gap-4 lg:col-span-7">
               <Label n="02">Templates</Label>
-              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Whole dashboards, ready to copy.</h2>
+              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-balance">Whole dashboards, ready to copy.</h2>
             </div>
             <Link href="/templates" className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline lg:col-span-3 lg:col-start-10 lg:justify-self-end">
               All templates
@@ -151,12 +151,12 @@ export default function Landing() {
         <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6">
           <Reveal className="grid gap-4">
             <Label n="03">Install</Label>
-            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Three commands. Then it is yours.</h2>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-balance">Three commands. Then it is yours.</h2>
           </Reveal>
           <div className="grid gap-4 lg:grid-cols-3">
             {steps.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.08} className="grid min-w-0 content-start gap-4 border-t border-[var(--op-line-2)] pt-5">
-                <span className="text-6xl font-semibold leading-none tracking-[-0.05em] text-faint tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-6xl font-semibold leading-none tracking-[-0.035em] text-faint">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-lg font-semibold">{s.title}</h3>
                   <p className="text-muted-foreground">{s.text}</p>
@@ -171,7 +171,7 @@ export default function Landing() {
         <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6 lg:grid-cols-12 lg:items-center">
           <Reveal className="grid gap-4 lg:col-span-5">
             <Label n="04">Palettes</Label>
-            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Six palettes. One attribute.</h2>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-balance">Six palettes. One attribute.</h2>
             <p className="text-lg text-muted-foreground">
               Pick one and this whole page changes. In your app it is <code className="font-mono text-base">data-palette</code> on the html tag, and every colour is a token you can edit.
             </p>
@@ -189,7 +189,7 @@ export default function Landing() {
         <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6 lg:grid-cols-12">
           <Reveal className="grid content-start gap-4 lg:col-span-4">
             <Label n="05">Questions</Label>
-            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em]">Good to know.</h2>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.025em]">Good to know.</h2>
           </Reveal>
           <div className="grid border-t border-[var(--op-line-2)] lg:col-span-7 lg:col-start-6">
             {faqs.map((f, i) => (
@@ -216,7 +216,7 @@ export default function Landing() {
                 <span className="h-px w-10 bg-white/25" aria-hidden />
                 Start
               </p>
-              <h2 className="max-w-[640px] text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance sm:text-6xl">Build the dashboard your team will enjoy.</h2>
+              <h2 className="max-w-[640px] text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-balance sm:text-6xl">Build the dashboard your team will enjoy.</h2>
               <div className="flex flex-wrap gap-3">
                 <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-base font-semibold text-[#1d1b2e] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
                   Get started

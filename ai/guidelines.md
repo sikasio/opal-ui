@@ -15,8 +15,9 @@ Opal needs React 19, Tailwind CSS 4 and the shadcn CLI. Install the theme first,
 @import "../styles/opal.css";
 ```
 
-4. Pick a palette and a theme on `<html>`: `<html lang="en" data-palette="opal" data-theme="light">`. Palettes: `opal`, `mono`, `pastel`, `ocean`, `sage`, `teal`. Themes: `light`, `dark`.
-5. Add components by name: `npx shadcn@latest add https://opalui.sikasio.com/r/<name>.json`. They land in `components/ui/<name>.tsx` and import as `@/components/ui/<name>`. Each brings its own npm dependencies (usually `motion` and `@phosphor-icons/react`).
+4. Optional: install Opal's font with `npx shadcn@latest add https://opalui.sikasio.com/r/opal-font.json` and add `@import "../styles/opal-font.css";` before the `opal.css` import. It covers English and Arabic and works offline. Without it, the theme uses Urbanist and Tajawal if the project loads them.
+5. Pick a palette and a theme on `<html>`: `<html lang="en" data-palette="opal" data-theme="light">`. Palettes: `opal`, `mono`, `pastel`, `ocean`, `sage`, `teal`. Themes: `light`, `dark`.
+6. Add components by name: `npx shadcn@latest add https://opalui.sikasio.com/r/<name>.json`. They land in `components/ui/<name>.tsx` and import as `@/components/ui/<name>`. Each brings its own npm dependencies (usually `motion` and `@phosphor-icons/react`).
 
 ## colors
 
@@ -115,8 +116,9 @@ Text, numbers and type:
 
 - Letters join in Arabic. Never space them with `tracking-`, never animate them one by one, never use uppercase or italics for emphasis. Use weight.
 - Arabic letters have marks above and below, so give text at least `leading-normal` and avoid `overflow-hidden` on tight lines. A text mask needs `-m-[.5em] p-[.5em]`, or it cuts the dots under ي and the tail of ح.
-- Pick a font that has Arabic, such as Tajawal, and list it after the Latin one. With `next/font`, set `adjustFontFallback: false` on the Latin font: its automatic fallback is Arial, which has Arabic letters and hides the Arabic font.
+- Use `opal-font`, which has English and Arabic in one family. With other fonts, pick one that has Arabic, such as Tajawal, and list it after the Latin one. With `next/font`, set `adjustFontFallback: false` on the Latin font: its automatic fallback is Arial, which has Arabic letters and hides the Arabic font.
 - Use `dir="auto"` where people type or where the language is not known: names, messages, comments, search.
+- Put `tabular-nums` on numbers that sit in a column (tables, lists), so they line up. Leave it off big single numbers, such as KPI tiles.
 - Format dates and money with `Intl` and the locale, such as `ar-EG`. Choose one kind of digits, 123 or ١٢٣, for the whole product.
 - Inside a part that stays left to right, such as a chart, put `dir="auto"` on every label. Without it "15 ديسمبر" is drawn in the wrong order.
 - Build a sentence with a number in it as one translated text. Do not join pieces in code.

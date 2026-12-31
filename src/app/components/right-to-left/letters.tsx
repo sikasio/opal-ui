@@ -15,9 +15,9 @@ const problems: { title: string; why: string; wrong: ReactNode; right: ReactNode
   },
   {
     title: "The wrong font shows",
-    why: "The browser takes the first font in the list that has the letter. In Next.js, next/font adds a hidden fallback after your Latin font. It is usually Arial, and Arial has Arabic, so your Arabic font is never reached. Turn that fallback off on the Latin font.",
+    why: "The browser takes the first font in the list that has the letter. In Next.js, next/font adds a hidden fallback after your Latin font. It is usually Arial, and Arial has Arabic, so your Arabic font is never reached. Turn that fallback off on the Latin font, or use the Opal font, which has both.",
     wrong: <span style={{ fontFamily: "Arial, sans-serif" }}>طلبات اليوم</span>,
-    right: <span style={{ fontFamily: "var(--font-tajawal)" }}>طلبات اليوم</span>,
+    right: "طلبات اليوم",
     file: "app/layout.tsx",
     code: `const urbanist = Urbanist({
   variable: "--font-urbanist",
@@ -56,7 +56,7 @@ function Sample({ label, bad, children }: { label: string; bad?: boolean; childr
 export function BrokenLetters() {
   return (
     <section id="arabic-text" className="grid scroll-mt-24 gap-4">
-      <h2 className="text-2xl font-semibold tracking-[-0.02em]">When Arabic text looks wrong</h2>
+      <h2 className="text-2xl font-semibold tracking-[-0.005em]">When Arabic text looks wrong</h2>
       <p className="max-w-[680px] text-muted-foreground text-pretty">
         Three things break Arabic without any error, and they are easy to miss if you do not read it. The last two
         happened to us, so Opal now handles all three in its own components. In your own code, look for these.

@@ -84,7 +84,7 @@ function Dash({ ar, only }: { ar?: boolean; only?: number }) {
       </div>
       <div className="grid min-w-0 flex-1 content-start gap-4">
         <div className="flex items-center justify-between">
-          <p className="text-3xl font-semibold tracking-[-0.03em]">{t("Overview", "نظرة عامة")}</p>
+          <p className="text-3xl font-semibold tracking-[-0.015em]">{t("Overview", "نظرة عامة")}</p>
           <LivePill value={7} label={t("open deals now", "صفقات مفتوحة الآن")} />
         </div>
         <div className="grid grid-cols-4 gap-4">
@@ -192,7 +192,7 @@ function HeroStage({ lang, onLang }: { lang: Lang; onLang: (l: Lang) => void }) 
             <ArrowRight className="size-4 flex-none transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </Up>
-        <h1 aria-label="Ask for it. Watch it land." className="grid text-[clamp(2.75rem,4.7vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+        <h1 aria-label="Ask for it. Watch it land." className="grid text-[clamp(2.75rem,4.7vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
           <RiseText as="span" text="Ask for it." className="block" />
           <RiseText as="span" text="Watch it land." delay={0.2} letterClassName="op-iridescent" className="block" />
         </h1>
@@ -250,7 +250,7 @@ export function Hero() {
 function TryStrip({ lang, onLang }: { lang: Lang; onLang: (l: Lang) => void }) {
   const { theme, palette: pal, setTheme, setPalette } = useAppearance();
   const cell = "grid content-between gap-6 p-6";
-  const head = (a: string, b: string) => <div><p className="text-lg font-semibold tracking-[-0.02em]">{a}</p><p className="text-sm text-muted-foreground">{b}</p></div>;
+  const head = (a: string, b: string) => <div><p className="text-lg font-semibold tracking-[-0.005em]">{a}</p><p className="text-sm text-muted-foreground">{b}</p></div>;
   return (
     <section aria-label="Try Opal" className={`${wrap} pb-14`}>
       <div className="pane grid divide-[var(--op-line)] max-sm:divide-y sm:grid-cols-2 xl:grid-cols-4 xl:divide-x">

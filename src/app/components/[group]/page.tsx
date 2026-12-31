@@ -28,7 +28,7 @@ export default async function GroupPage({ params }: PageProps<"/components/[grou
           <CaretRight className="size-3.5 rtl:rotate-180" />
           <span className="text-ink">{g}</span>
         </nav>
-        <RiseText as="h1" text={g} className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
+        <RiseText as="h1" text={g} className="text-5xl font-semibold leading-none tracking-[-0.015em]" />
         <p className="text-lg text-muted-foreground">{list.length} {list.length === 1 ? "component" : "components"}</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

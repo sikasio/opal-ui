@@ -5,7 +5,7 @@ import { guides } from "@/lib/ai/generated";
 import { readExports } from "./props";
 
 const registry = JSON.parse(fs.readFileSync("registry.json", "utf8")) as { items: { name: string; files: { path: string }[] }[] };
-const items = registry.items.filter((i) => i.name !== "opal-theme");
+const items = registry.items.filter((i) => !["opal-theme", "opal-font"].includes(i.name));
 const SECTIONS = ["## Use it for", "## Not for", "## Props", "## Example", "## Right to left", "## Do and don't"];
 
 /** Props a guide lists that the component does not accept. */

@@ -88,7 +88,7 @@ export function KpiTile({
       </h2>
       <div className="flex items-end justify-between gap-3">
         <div className="grid min-w-0 gap-2">
-          <p className="whitespace-nowrap text-[26px] font-semibold leading-[1.1] tracking-[-0.025em] max-sm:text-[22px]">
+          <p className="whitespace-nowrap text-[26px] font-semibold leading-[1.1] tracking-[-0.01em] max-sm:text-[22px]">
             <Count value={value} format={format} duration={1.3} delay={0.45} />
           </p>
           <p className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-faint">
@@ -245,7 +245,7 @@ export function Gauge({ score, scoreD, label, of }: { score: number; scoreD: num
       </svg>
       <div className="absolute inset-x-0 bottom-0 grid justify-items-center gap-0.5">
         <p className="flex items-center gap-1.5">
-          <motion.b className="text-[34px] font-semibold leading-none tracking-[-0.035em]">{txt}</motion.b>
+          <motion.b className="text-[34px] font-semibold leading-none tracking-[-0.02em]">{txt}</motion.b>
           <span
             className={cn(
               "inline-flex h-5 items-center gap-0.5 rounded-full pe-[7px] ps-[5px] text-[11px] font-bold",

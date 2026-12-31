@@ -54,7 +54,7 @@ export function Gauge({ value, delta, label, caption }: { value: number; delta?:
       </svg>
       <div className="absolute inset-x-0 bottom-0 grid justify-items-center gap-0.5">
         <p className="flex items-center gap-1.5">
-          <motion.b className="text-[34px] font-semibold leading-none tracking-[-0.035em]">{txt}</motion.b>
+          <motion.b className="text-[34px] font-semibold leading-none tracking-[-0.02em]">{txt}</motion.b>
           {delta !== undefined && (
             <span className={cn("inline-flex h-5 items-center gap-0.5 rounded-full pe-[7px] ps-[5px] text-[11px] font-bold", delta < 0 ? "bg-danger-soft text-danger" : "bg-success-soft text-success")}>
               <ArrowUp weight="bold" className={cn("size-3", delta < 0 && "rotate-180")} />

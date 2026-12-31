@@ -438,7 +438,7 @@ export const previews: Record<string, (p: PreviewProps) => ReactNode> = {
   "palette-picker": PalettePreview,
   "rise-text": ({ t }) => (
     <div className="grid justify-items-center gap-4 text-center">
-      <RiseText text={t("Good morning, Shahd", "صباح الخير يا شهد")} className="text-5xl font-semibold tracking-[-0.03em]" />
+      <RiseText text={t("Good morning, Shahd", "صباح الخير يا شهد")} className="text-5xl font-semibold tracking-[-0.015em]" />
       <RiseText as="p" by="word" delay={0.4} text={t("Seven deals need you today.", "سبع صفقات تحتاجك اليوم.")} className="text-lg text-muted-foreground" />
     </div>
   ),

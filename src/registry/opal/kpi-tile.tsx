@@ -83,7 +83,7 @@ export function KpiTile({
       </h3>
       <div className="flex items-end justify-between gap-3">
         <div className="grid min-w-0 gap-2">
-          <p className="whitespace-nowrap text-[26px] font-semibold leading-[1.1] tracking-[-0.025em] max-sm:text-[22px]">
+          <p className="whitespace-nowrap text-[26px] font-semibold leading-[1.1] tracking-[-0.01em] max-sm:text-[22px]">
             <CountUp value={value} format={format} duration={1.3} delay={0.3} />
           </p>
           {(delta !== undefined || note) && (

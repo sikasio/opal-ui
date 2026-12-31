@@ -52,14 +52,14 @@ export function collect() {
   const registry = JSON.parse(read("registry.json")) as { items: { name: string; files: { path: string }[]; dependencies?: string[]; registryDependencies?: string[] }[] };
   const registryFiles: Record<string, { path: string; content: string }[]> = {};
   const registryDeps: Record<string, { dependencies: string[]; registryDependencies: string[] }> = {};
-  for (const item of registry.items) {
+  for (const item of registry.items.filter((i) => i.name !== "opal-font")) {
     const built = JSON.parse(read(`public/r/${item.name}.json`)) as { files: { path: string; content: string }[] };
     registryFiles[item.name] = built.files.map((f) => ({ path: f.path, content: f.content }));
     registryDeps[item.name] = { dependencies: item.dependencies ?? [], registryDependencies: item.registryDependencies ?? [] };
   }
   const rules = readRules(
     Object.fromEntries(
-      registry.items.filter((i) => i.name !== "opal-theme").map((i) => [i.name, (i.files.find((f) => f.path.endsWith(`/${i.name}.tsx`)) ?? i.files[0]).path]),
+      registry.items.filter((i) => !["opal-theme", "opal-font"].includes(i.name)).map((i) => [i.name, (i.files.find((f) => f.path.endsWith(`/${i.name}.tsx`)) ?? i.files[0]).path]),
     ),
   );
   return { guides, guidelines, templates, registryFiles, registryDeps, rules };

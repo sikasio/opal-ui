@@ -535,7 +535,7 @@ function Topbar() {
           <Logo className="size-5" />
         </span>
         <span className="grid min-w-0 leading-[1.2]">
-          <b className="truncate text-[17px] font-bold tracking-[-0.02em] max-md:text-[15px]">{t.meta.brand}</b>
+          <b className="truncate text-[17px] font-bold tracking-[-0.005em] max-md:text-[15px]">{t.meta.brand}</b>
           <small className="whitespace-nowrap text-xs text-muted-foreground max-xl:hidden">{t.nav.brandSub}</small>
         </span>
       </Link>

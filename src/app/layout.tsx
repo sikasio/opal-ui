@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Tajawal, Urbanist } from "next/font/google";
+import localFont from "next/font/local";
 import { OpalToaster as Toaster } from "@/registry/opal/toast";
 import { AppearanceProvider } from "@/lib/appearance-client";
 import { getAppearance } from "@/lib/i18n/server";
@@ -9,18 +9,15 @@ import "./globals.css";
 // Reads the theme and palette cookies on every request.
 export const instant = false;
 
-const tajawal = Tajawal({
-  variable: "--font-tajawal",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700"],
-});
-
-const urbanist = Urbanist({
-  variable: "--font-urbanist",
-  // Next's automatic fallback is Arial, which has Arabic letters and would sit in front of Tajawal.
-  adjustFontFallback: false,
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Opal's own font: English and Arabic in one family. Built in /font.
+const opalSans = localFont({
+  variable: "--font-opal",
+  src: [
+    { path: "../../public/fonts/OpalUISans-Regular.woff2", weight: "400" },
+    { path: "../../public/fonts/OpalUISans-Medium.woff2", weight: "500" },
+    { path: "../../public/fonts/OpalUISans-SemiBold.woff2", weight: "600" },
+    { path: "../../public/fonts/OpalUISans-Bold.woff2", weight: "700" },
+  ],
 });
 
 const DESCRIPTION =
@@ -50,7 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir="ltr"
       data-theme={theme}
       data-palette={palette}
-      className={`${urbanist.variable} ${tajawal.variable} h-full`}
+      className={`${opalSans.variable} h-full`}
     >
       <body className="min-h-full">
         <div className="mesh pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">

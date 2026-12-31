@@ -27,7 +27,7 @@ export function PageHeader({
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="grid max-w-2xl gap-1.5">
         {eyebrow && <motion.p {...rise(0)} className="text-sm text-muted-foreground">{eyebrow}</motion.p>}
-        <motion.h1 {...rise(0.05)} className="text-4xl font-semibold tracking-[-0.03em]">{title}</motion.h1>
+        <motion.h1 {...rise(0.05)} className="text-4xl font-semibold tracking-[-0.015em]">{title}</motion.h1>
         {description && <motion.p {...rise(0.12)} className="text-muted-foreground text-pretty">{description}</motion.p>}
       </div>
       {actions && <motion.div {...rise(0.18)} className="flex flex-wrap items-center gap-2">{actions}</motion.div>}

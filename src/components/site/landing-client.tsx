@@ -294,7 +294,7 @@ export function TaglineReveal({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      className="mx-auto max-w-[880px] text-center text-4xl font-semibold leading-tight tracking-[-0.03em] text-balance sm:text-5xl"
+      className="mx-auto max-w-[880px] text-center text-4xl font-semibold leading-tight tracking-[-0.015em] text-balance sm:text-5xl"
     >
       {words.map((w, i) => (
         <motion.span
